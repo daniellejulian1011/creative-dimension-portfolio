@@ -1,0 +1,237 @@
+episode E22 "No More Pretending"
+season 4
+day "Friday 23 October"
+summary "The afternoon before the storm. A brother decides. A librarian and a retired teacher each need someone to tell them the truth. Forty neighbours in a garage, and one chance to say a name out loud."
+
+node start
+scene street afternoon rain
+music unease
+card "Episode 22" "No More Pretending"
+narr: Two o'clock. The rain has stopped being polite. It comes sideways down Juniper Way in grey sheets, and the gutters are already full, and the playground drain you watched being cleared yesterday is swallowing a river.
+narr: The street lamps come on early, confused by the dark. Every porch light is on. Every curtain is open a crack.
+if flag.theoConsidering || rel.C02 >= 2 -> theo_comes else theo_window
+
+node theo_comes
+enter C02 walk walk exhausted
+narr: Theo comes up your path with no coat and no umbrella, soaked to the skin, as if he walked out of his house in the middle of a sentence and kept going.
+C02 (exhausted) [stop]: You said ask me tomorrow. It's tomorrow. I've been awake since you — since your kitchen. She was up all night too. I heard her on the stairs. Up and down. Up and down.
+C02 (crying) [distress]: I keep thinking about Ruth. Ruth taught me to ride a bike, on this street, outside No. 7. Ruth gave Mari her first job, doing her garden, when she was fourteen. Ruth would want me to — Ruth would want the truth. Even this one.
+choice "Theo is standing on your path in the rain, waiting for you to say it."
+- "“Tell Garrow what you told me. Twelve-thirty. Her hand. The washing.”" [has(ev_theo_timeline)] {theoTestifies = true; rel.C02 += 1} -> th_yes
+- "“Only you can decide that, Theo. I won't ask you.”" {rel.C02 += 1} -> th_choose
+- "“Go home. Keep your head down until it's over.”" -> th_home
+
+node th_yes
+C02 (crying) [listening]: Twelve-thirty. Her hand. The washing. And the — and the bag. The drawer of bags.
+narr: He takes out his phone with shaking hands and calls the number on Garrow's card, standing on your path, and says, "It's Theo Vance. I need to make a statement about my sister." His voice doesn't shake at all.
+memory theo_statement "Theo Vance gave a statement about his sister on the afternoon of the storm, standing on your path in the rain."
+goto theo_after
+
+node th_choose
+C02 (sad) [look_away]: Thank you. I think. Everyone else has told me what to do my whole life. Mostly her.
+narr: He stands for a while longer. Then he goes back across the street, slowly, and doesn't go into No. 5. He sits in his car in the drive with the engine off and the rain on the roof.
+goto theo_after
+
+node th_home
+C02 (withdrawn) [leave]: Head down. Yeah. I've had a lot of practice at that.
+goto theo_after
+
+node theo_after
+exit C02 walk
+goto simon
+
+node theo_window
+narr: Across the street, Theo is at the upstairs window of No. 5. He sees you. He doesn't wave. After a minute, he lets the curtain fall.
+think: Whatever he knows, he's carrying it on his own today. You weren't close enough to him to be asked to help carry it.
+goto simon
+
+node simon
+checkpoint
+narr: Three o'clock. You knock at the garage flat behind No. 12. Simon opens the door four inches on the chain. Behind him, his tiny living room is full of library books in stacks, like a city.
+enter C06 near door worried
+if scansHolder == simon -> simon_holder else simon_plain
+
+node simon_holder
+C06 (worried) [hold]: She came here this morning. With a clipboard. "Single occupant, rear flat." She asked if I had everything I needed for tonight. She asked it twice. She looked past me at the shelves.
+C06 (frightened) [look_away]: The stick is in the book. Nineteen ninety-four. Nobody has opened it in thirty years. I checked it was still there after she left. Then I checked again. That's eight times today.
+choice "Simon is holding the door on the chain."
+- "“Come to my house tonight. Bring a bag. Don't be here alone.”" {warnedSimon = true; rel.C06 += 1} -> si_come
+- "“Give me the stick. I'll get it to Garrow right now.”" {scansHolder = garrow; rel.C06 += 1} -> si_give
+- "“Lock the door and keep the chain on. You'll be fine.”" -> si_lock
+
+node simon_plain
+C06 (worried) [hold]: She came here this morning with a clipboard. "Single occupant, rear flat." I said I had a torch. She said, "Good. Good. You're on my list now."
+C06 (withdrawn) [look_away]: I don't like being on lists. I've spent my life putting other people on lists. It's different, being on one.
+choice "Simon is holding the door on the chain."
+- "“Come to my house tonight. Bring a bag. Don't be here alone.”" {warnedSimon = true; rel.C06 += 1} -> si_come
+- "“Lock the door and keep the chain on. You'll be fine.”" -> si_lock
+
+node si_come
+C06 (relieved) [relaxed]: Your house. With — people. Yes. Yes, all right. I'll bring the books. I'm not leaving the books. I'll bring the stick too, inside the books.
+narr: He shuts the door to take the chain off, and opens it again, and you realise he's already packed. A bag by the door, with a library book on top. He's been waiting for somebody to ask.
+goto simon_after
+
+node si_give
+narr: He takes the stick out of a 1994 county history, from between pages 212 and 213, and puts it into your palm and closes your fingers over it, as if it were a ring.
+narr: Garrow's car is at the end of the street. You run the length of Juniper Way in the rain with it in your fist and knock on her window. She takes it without a word, and nods, once.
+voice GARROW: Go home. Lock your door. Thank you.
+goto simon_after
+
+node si_lock
+C06 (neutral) [listening]: Chain on. Yes. I always have it on. Thirty-one years and I've never once taken it off at night.
+narr: The door closes. You hear the chain. Then the deadbolt. Then a second deadbolt, newer, which you didn't know he had.
+goto simon_after
+
+node simon_after
+exit C06 door
+goto june
+
+node june
+scene street afternoon storm
+narr: Four o'clock, and the storm proper is starting. The wind gets under everything. A recycling bin goes past you on its own, upright, at walking pace, like a commuter.
+enter C05 porch_door door angry
+narr: June is on the porch at No. 9 with Arthur's coat on and the sketchbook under it and an expression you've only seen on her once before: at the funeral, when the minister got Ruth's age wrong.
+C05 (angry) [speaking]: I'm going over there. Now. Before it's dark. I'm going to show her my drawing and look at her face while she looks at it. I'm seventy-nine. I've earned one look at one face.
+C05 (worried) [look_player]: Arthur says I mustn't. Arthur has said "mustn't" to me for fifty-one years and I have married him anyway. Are you going to say it too?
+choice "June has her hand on the porch gate."
+- "“Don't, June. Wait for Garrow. Stay at mine tonight, both of you.”" {warnedJune = true; rel.C05 += 1} -> ju_stay
+- "“Then I'm coming with you.”" {flag.juneWithYou = true; mariSuspects += 2} -> ju_with
+- "“It's your choice, June. It always was.”" {flag.juneAlone = true; mariSuspects += 1} -> ju_alone
+
+node ju_stay
+C05 (irritated) [arms_crossed]: Wait. Everybody says wait. Ruth waited a week for that woman to report herself. A week, out of kindness.
+C05 (sad) [look_away]: All right. Yours. Tonight. Arthur will bring his good brandy and complain that you haven't got the right glasses. I'll bring the book.
+narr: She puts the sketchbook back inside the coat. She doesn't open the gate.
+goto june_after
+
+node ju_with
+scene street evening storm
+enter C05 near walk angry
+enter C01 porch_door door neutral
+narr: You walk June across the street, her hand tight on your arm. Marisol opens the door before you knock. She's been watching.
+narr: June doesn't say anything at all. She opens the sketchbook to the kitchen window, the woman at the sink, and holds it up in the rain.
+C01 (neutral) [look_player]: That's a lovely drawing, June. You've got such a good eye. You should come in, both of you, you're soaking —
+C01 (forced_smile) [look_away]: No? Well. Another time. It's not a night to be out, June. Not at your age. Go home and lock up.
+narr: The door closes. June stands in the rain with the book still open, getting wet, and says, quite calmly, "Her hand. Did you see her hand? She put it behind her back."
+exit C01 door
+goto june_after
+
+node ju_alone
+C05 (gentle_smile) [speaking]: Thank you. You're the only person who has said that to me in about forty years.
+narr: She goes down the path and across the street with the sketchbook under her coat, small and straight, and knocks at No. 5. The door opens. She goes in. The door closes behind her.
+narr: She comes out twenty minutes later. She doesn't look at your house. She walks home very fast for a woman of seventy-nine, and her porch light goes off, and then on again, and then off.
+think: You should go and ask her what happened. You should. It's raining. You'll ask her tomorrow.
+goto june_after
+
+node june_after
+exit C05 door
+goto meeting
+
+node meeting
+scene street evening storm
+card "Friday" "5 p.m., the Whitlocks' garage"
+music dread
+narr: The church hall has flooded, so the emergency meeting is in the Whitlocks' double garage, with the door half up and the rain roaring on it, and forty people crammed between a Lexus and a chest freezer.
+enter C03 by_mailbox walk worried
+enter C01 lawn walk gentle_smile
+enter C11 near walk worried
+narr: Celeste has a laminated agenda. Item one: the phone tree. Item two: who has a generator. Item three: who checks on whom. Marisol stands at the front beside her with the clipboard, reading out names in her calm, warm voice.
+C01 (gentle_smile) [speaking]: — and No. 12 rear, Simon, I'll look in on myself. And the Penhallows. And No. 14 —
+narr: She looks at you, for a moment, over the clipboard. Forty heads turn with her.
+C03 (worried) [look_player]: Does anybody else have anything? Anything at all? Before we all go home and wait for the roof to come off?
+choice "Forty neighbours in a garage, and Celeste is looking at you."
+- "Stand up. Say the name you chose, out loud, in front of everyone." [accused != none] {accusedPublic = true} -> pub
+- "“Nobody should be on their own tonight. Not one person on this street.”" {community += 1} -> pub_street
+- "Say nothing." -> pub_silent
+
+node pub
+narr: You stand up between the Lexus and the freezer. Your voice comes out much louder than you meant it to, and the rain gets quieter, as if it's listening too.
+if accused == C01 -> pub_mari else pub_wrong
+
+node pub_mari
+narr: You say it. Marisol Vance. The garage is silent except for the rain. Then forty people all look at the woman with the clipboard.
+C01 (shocked) [startled]: I — what? I've lost two friends. I sat with Nadia. I've been knocking on every door on this street today. Are you — is this grief? I understand grief. I'm a nurse.
+narr: She looks around the garage for somebody to say "That's ridiculous". For a long few seconds, nobody does.
+if caseStrength >= 4 -> pub_mari_held else pub_mari_lost
+
+node pub_mari_held
+C11 (shocked) [look_player]: Garrow's car has been outside No. 5 twice this week. I wrote it down. I write everything down. Oh my God.
+narr: Somebody near the back says "the hospital bag" out loud. Somebody else says "the twelve-thirty". It goes round the garage like a draught. Marisol puts down the clipboard and walks out into the storm without her coat.
+set community += 1
+set mariSuspects = 5
+goto pub_after
+
+node pub_mari_lost
+C03 (angry) [arms_crossed]: That is a disgraceful thing to say. In my garage. To a woman who has done nothing but look after this street.
+narr: Somebody says "That's ridiculous". Somebody else says it louder. Marisol stands very still with her clipboard and a little hurt smile, and forty people decide, right there, what kind of person you are.
+set community -= 1
+set mariSuspects = 5
+goto pub_after
+
+node pub_wrong
+narr: You say the name. The garage is silent except for the rain. Forty people turn round, very slowly, and look for the person you've just named.
+narr: Somebody says "I always thought —" and stops. Somebody else steps away from them, just a little, the way you step away from someone with a cough.
+C01 (sad) [look_player]: Oh, that's — that's a terrible thing to say in front of everybody. I'm sure it's grief. We're all grieving. Let's not do this tonight. Let's just get everyone home safe.
+think: She's defending them. Marisol is the only person in the garage defending the person you named. You notice that, and then you don't let yourself notice it.
+set community -= 1
+goto pub_after
+
+node pub_street
+narr: You say it simply. Nobody alone tonight. Every single person on Juniper Way with somebody else in the house, or at the end of a phone, until the morning.
+narr: Dom says "Seconded" from the back, like a man at a union meeting. Imogen puts her hand up and says she'll take the phone tree, she's up anyway. Celeste writes it on the laminated agenda in dry-wipe pen: NOBODY ALONE.
+C01 (forced_smile) [listening]: That's — yes. That's a lovely idea. Nobody alone.
+goto pub_after
+
+node pub_silent
+narr: You say nothing. The meeting moves on to item four, which is about bins. Marisol reads out the last of the names, and ticks the last of her boxes, and the meeting ends at six with everybody going home to sit in their own houses in the dark.
+goto pub_after
+
+node pub_after
+exit C01 walk
+exit C03 walk
+exit C11 walk
+goto evening
+
+node evening
+scene home.living evening storm
+music last_night
+narr: Seven o'clock. The rain is a solid noise now, and the windows bow inward a little with every gust. You set out candles on the table, a torch on every windowsill, the cordless phone on its stand.
+prop cordless_phone on
+if warnedSimon && warnedJune -> ev_full else ev_partial
+
+node ev_full
+enter C05 behind_table door exhausted
+enter C06 by_tv door worried
+narr: June and Arthur arrive with the brandy and the sketchbook and a tin of shortbread. Simon arrives with a bag and forty-one library books in a box with a bin liner over it. Arthur goes back for his own torch, then comes back again in under ten minutes.
+C05 (exhausted) [sit]: Well. This is cosy. It's like the war, Arthur says. Arthur was four in the war.
+C06 (worried) [hold]: I've put the books in your hall. Alphabetically. I hope that's all right. I needed something to do with my hands.
+goto ev_end
+
+node ev_partial
+if warnedSimon -> ev_simon else ev_june
+
+node ev_simon
+enter C06 by_tv door worried
+narr: Simon arrives at half seven with a bag and a box of library books under a bin liner. He sets them down in your hall and stands in your living room as if he's waiting to be told where guests go.
+C06 (worried) [speaking]: Thank you for asking. People don't. I'll sit here. I'll read. You won't notice I'm here.
+goto ev_end
+
+node ev_june
+if warnedJune -> ev_june_here else ev_alone
+
+node ev_june_here
+enter C05 behind_table door exhausted
+narr: June and Arthur arrive at half seven with a torch each and a bottle of brandy and the sketchbook in a freezer bag. Arthur inspects your back door latch and says "Hmm" in a way you don't like.
+C05 (exhausted) [sit]: He'll sit up all night. He always does in a storm. He'll pretend he's reading and he'll be listening to the wind.
+goto ev_end
+
+node ev_alone
+narr: Nobody comes. You didn't ask anybody to. The house is very large around you in the candlelight, and every gust finds a new place in the walls to whistle through.
+think: Nobody alone, somebody said once. You're the somebody. You're alone.
+goto ev_end
+
+node ev_end
+voice RADIO: — power lines down on Route 9 and parts of Calloway, residents are advised to stay indoors and away from the creek —
+narr: Ten o'clock. The storm arrives the way the radio said it would: all at once, with a noise like the street being picked up and shaken.
+card "Friday 23 October" "10 p.m. The storm arrives."
+end
