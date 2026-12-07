@@ -157,7 +157,7 @@ Run the same commands in a terminal, and open `dist/index.html` with `open` or `
 ## Documentation
 
 * [Devlog and honest status](docs/DEVLOG.md): what is complete, tested, partial or missing.
-* [Asset manifest](docs/ASSET_MANIFEST.md): every image, its source and its licence.
+* [Asset inventory](docs/ASSET_INVENTORY.md): every image, its source and its licence.
 * [Narrative bible](docs/NARRATIVE_BIBLE.md): cast, timeline, the truth of the case.
 * [Script format](docs/NARRATIVE_FORMAT.md).
 

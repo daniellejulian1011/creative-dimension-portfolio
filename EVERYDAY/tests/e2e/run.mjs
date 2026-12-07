@@ -93,8 +93,14 @@ async function step(policy = 'first') {
     if (ex) {
       const list = ex.querySelector('.list');
       const leave = list?.querySelector('.btn.leave');
-      const unseen = [...(list?.querySelectorAll('.btn:not(.leave)') ?? [])].find((b) => !b.textContent.includes('✓'));
-      const b = unseen ?? leave;
+      // remember what this run has already looked at: labels like "(nothing new)" never get a tick
+      const looked = (globalThis.__e2eLooked ??= new Set());
+      const prompt = list?.querySelector('.prompt')?.textContent ?? '';
+      const key = (b) => prompt + '|' + b.textContent.replace(' ✓', '').trim();
+      const unseen = [...(list?.querySelectorAll('.btn:not(.leave)') ?? [])].find((b) => !b.textContent.includes('✓') && !looked.has(key(b)));
+      const all = [...(list?.querySelectorAll('.btn') ?? [])];
+      const b = unseen ?? leave ?? all[all.length - 1];
+      if (b) looked.add(key(b));
       if (b) { b.click(); return 'examine:' + b.textContent.trim().slice(0, 30); }
     }
     const box = document.querySelector('#dialogue:not([hidden]) .box');

@@ -76,6 +76,20 @@ public sealed class Explorer
             string.Join(',', s.Evidence), string.Join(',', s.Vars.Where(kv => kv.Key.StartsWith("flag.") && kv.Value == "true").Select(kv => kv.Key)));
     }
 
+    /// <summary>
+    /// Sampling stratum: everything the ending rules read (with community and allies capped at the
+    /// highest threshold any rule uses), plus the two story variables that gate late episodes.
+    /// Every ending-relevant combination that exists keeps at least one representative.
+    /// </summary>
+    private string Stratum(SimState s)
+    {
+        var i = EndingEvaluator.FromState(s, _rules);
+        return string.Join('/', i.Accused, i.AccusedPublic, i.WrongRetracted, i.LeftEarly, i.LeftAfter, i.PlayerDead, i.MarisolFate,
+            i.SimonAlive, i.JuneAlive, i.TheoTestifies, i.ToldGarrow, i.WarnedSimon, i.WarnedJune,
+            i.CaseStrength, Math.Min(i.Community, 4), Math.Min(i.Allies, 4),
+            Math.Min(int.Parse(_rules.Get(s, "mariSuspects"), System.Globalization.CultureInfo.InvariantCulture), 4), _rules.Get(s, "scansHolder"));
+    }
+
     private List<SimState> Sample(List<SimState> all)
     {
         var byBucket = new Dictionary<string, SimState>();
@@ -103,14 +117,16 @@ public sealed class Explorer
         // stratified fill: round-robin over (case strength, community, allies, evidence held) so the
         // weak-case corners survive as well as the strong ones; random order inside each stratum
         var strata = reps.OrderBy(_ => _rng.Next())
-            .GroupBy(x => (_rules.CaseStrength(x), Math.Min(Num(x, "community"), 4), Math.Min(_rules.Allies(x), 4), Math.Min(x.Evidence.Count / 3, 8)))
-            .OrderBy(g => g.Key)
+            .GroupBy(Stratum)
+            .OrderBy(g => g.Key, StringComparer.Ordinal)
             .Select(g => new Queue<SimState>(g)).ToList();
-        while (keep.Count < _cap && strata.Count > 0)
+        // one representative of every stratum even past the cap (bounded at 3x), then fill round-robin
+        int limit = Math.Max(_cap, Math.Min(strata.Count + keep.Count, _cap * 3));
+        while (keep.Count < limit && strata.Count > 0)
         {
             foreach (var q in strata)
             {
-                if (keep.Count >= _cap) break;
+                if (keep.Count >= limit) break;
                 while (q.Count > 0) { var s = q.Dequeue(); if (chosen.Contains(s)) continue; Add(s); break; }
             }
             strata.RemoveAll(q => q.Count == 0);

@@ -25,6 +25,16 @@ Some student and concept pieces reference real brands or public figures (for exa
 - **Vector art.** The fallback scene, studio window, luminous portal, blossom branch, icons and the Berry Vibes Studio mark are hand-written inline SVG.
 - **Sound.** The ambient soundscape is synthesised live with the Web Audio API (`assets/js/ui/sound.js`). The site contains no audio files.
 
+## EVERYDAY (the game in `EVERYDAY/`)
+
+The game is self-contained and keeps its own full inventory in [`EVERYDAY/docs/ASSET_INVENTORY.md`](EVERYDAY/docs/ASSET_INVENTORY.md), with a per-file manifest (source, SHA-256, author and licence) generated into `EVERYDAY/build-work/assets/manifest.json`. In short:
+
+| Asset | Used for | Source | Licence |
+|---|---|---|---|
+| Location paintings, cast line-up and portrait sheets, title artwork, prop and evidence sheets, and the character sprite pack | All game imagery (cutouts, portraits, locations, objects, title) | Supplied by the developer, Berry Vibes Studio, for this project | Proprietary, supplied for this project |
+| Music, ambience and sound effects | Game audio | Original, synthesised live with the Web Audio API (`EVERYDAY/src/audio/audio.ts`) | Original work |
+| esbuild, sharp, TypeScript, xUnit (build and test tools only, not shipped) | Building and testing | npm and NuGet registries | MIT / Apache-2.0 |
+
 ## Sources researched but not used
 
 - **Poly Haven, ambientCG, Sketchfab and Fab.** Network policy blocked direct access to these hosts in the cloud build environment, and Sketchfab and Fab models carry per-asset licences that could not be checked. Instead of guessing, the build uses CC0 Poly Haven HDRIs from a verified mirror plus procedurally generated geometry and materials.
