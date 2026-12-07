@@ -1,0 +1,266 @@
+episode E02 "Next Door"
+season 1
+day "Tuesday 15 September"
+summary "A contractor on your gutter, a bird-watcher in your maple, the HOA president with a newsletter, and a piano teacher carrying something wrapped in a tea towel."
+
+node start
+scene home.bedroom morning clear
+music off
+card "Episode 2" "Next Door"
+wait 0.8
+sfx footsteps
+narr: You are woken at 7:12 not by the garbage truck but by a ladder. Specifically, by a ladder being set against your house, and a man saying, very close to the window, "Okay. Okay. Don't move, you."
+narr: He is talking to the ladder.
+think: Arthur said he'd "have someone look at the gutter". Arthur did not say when. Arthur does not believe in warning people about good deeds.
+examine "There's a man on a ladder outside your window."
+- window "Look out of the window" -> b_window
+- mirror "Make yourself presentable" -> b_mirror
+- doorway! "Go out and say hello" -> b_out
+
+node b_window
+narr: A boot on the third rung. A tool belt. A hand the size of a paperback, holding a gutter bracket the way you'd hold a bird.
+narr: Below, a younger man in a delivery-company hoodie is steadying the ladder with one hand and eating a breakfast burrito with the other.
+goto start_hub
+
+node b_mirror
+narr: Hair: a decision. Face: still being loaded. You put on the sweater with no holes in it, because there is a stranger on your house.
+goto start_hub
+
+node start_hub
+examine "You should probably go out."
+- window "Watch a little longer" -> b_window2
+- doorway! "Go out" -> b_out
+
+node b_window2
+narr: The man on the ladder pulls out a fist-sized wad of wet leaves and drops it, without looking, exactly into the bin his nephew is holding up. They've done this before.
+goto start_hub
+
+node b_out
+scene street morning clear
+music juniper_theme
+enter C04 lawn walk neutral
+enter C10 near walk amused
+narr: Dom Castellano from No. 16, in a T-shirt that says CASTELLANO & SON though there is, so far, no son. His nephew Mateo is holding the ladder and the bin and the burrito, a job of three hands.
+C04 (neutral) [greet]: Morning. Arthur's orders. Your gutter's been pouring onto your back step since June. You noticed that?
+C10 (amused) [speaking]: He noticed. He's got the face of a guy who's been stepping in it.
+choice "Dom is waiting, mid-ladder."
+- "“I'd assumed it was a design feature.”" {rel.C04 += 1} -> d_design
+- "“Thank you. Can I help?”" {rel.C04 += 1; rel.C10 += 1} -> d_help
+- "“Arthur could have told me.”" -> d_arthur
+
+node d_design
+C04 (amused) [speaking]: A design feature. Yeah. It's a water feature. You've got a water feature on your back step. Very upscale.
+C10 (happy) [relaxed]: That's going on the invoice. "Water feature removal."
+goto d_after
+
+node d_help
+C04 (skeptical) [arms_crossed]: You can stand there and not touch anything. That's the most helpful thing anybody's ever done for me.
+C10 (gentle_smile) [hold]: Hold the bin. I'm going to finish this burrito like a civilised person.
+narr: You hold the bin. Mateo eats. Dom works fast and does not waste a single movement, and when a bracket won't sit he says something to it in Spanish that sounds like a reasonable negotiation.
+memory dom_gutter "You held the bin while Dom fixed your gutter. Two screws and an argument."
+goto d_after
+
+node d_arthur
+C04 (neutral) [look_away]: Arthur tells people things after. That's his whole move. He'll tell you about this at Christmas.
+goto d_after
+
+node d_after
+C04 (neutral) [speaking]: Two screws and a bracket. Not a big job. Arthur pays on the day, which on this street makes him a saint.
+C10 (skeptical) [look_away]: Some people on this street don't pay on the year.
+C04 (irritated) [arms_crossed]: Mateo.
+C10 (embarrassed) [nervous]: What? I didn't say a name.
+think: Nobody says a name. You notice nobody says a name.
+C04 (neutral) [leave]: Done. Don't let anyone hang anything off it. No flower baskets. No Christmas lights. No feelings.
+exit C04 walk
+C10 (gentle_smile) [wave]: If an app asks you to rate a guy called Mateo, five stars, okay? I'm saving for a car that doesn't sound like a dying goose.
+exit C10 walk
+checkpoint
+narr: You are standing on your own lawn in socks, which is how Theo Vance finds you.
+enter C02 walk walk happy
+C02 (happy) [speaking]: Don't move.
+narr: He isn't looking at you. He's looking past you, through a pair of binoculars older than he is, at your maple.
+C02 (happy) [hold]: Cedar waxwing. Three of them. No — four. Left of the big branch. They're eating your berries and they're drunk. They get drunk on fermented berries. It's the best thing in nature.
+choice
+- "Look where he's pointing." {rel.C02 += 1} -> t_look
+- "“Drunk birds. In my tree.”" -> t_drunk
+- "“Good morning, Theo.”" -> t_morning
+
+node t_look
+narr: Four small brown birds with black masks and a yellow edge to their tails, sitting in a row in your maple, looking extremely pleased with themselves.
+C02 (gentle_smile) [listening]: See the red tips on the wings? Like sealing wax. That's why "waxwing". People think birdwatching is boring because they've never looked at a bird for more than a second.
+goto t_after
+
+node t_drunk
+C02 (amused) [speaking]: In your tree, on your berries. You're basically running a bar. You should be proud.
+goto t_after
+
+node t_morning
+C02 (embarrassed) [nervous]: Oh — sorry. Morning. Hi. I do that. Mari says I greet birds before people. She's not wrong. Birds don't mind.
+goto t_after
+
+node t_after
+C02 (neutral) [speaking]: I do the September count for the Audubon thing. Every yard on the street. It's mostly sparrows, if I'm honest. It's ninety per cent sparrows.
+choice "Theo looks at you hopefully, then at the ground."
+- "“Put me down for the count. I'll tell you what's in my yard.”" {rel.C02 += 1} -> t_count
+- "“I wouldn't know a sparrow from a starling.”" -> t_dunno
+
+node t_count
+memory theo_birds "You agreed to help Theo with the September bird count."
+C02 (happy) [relaxed]: Really? Okay. Okay. I'll put you down. Don't panic, it's just ticking boxes. You'll tick "sparrow" a lot.
+goto t_end
+
+node t_dunno
+C02 (gentle_smile) [speaking]: Nobody does, until someone points. Then you can't stop. It's like learning a word and hearing it everywhere.
+goto t_end
+
+node t_end
+C02 (neutral) [look_away]: Mari's asleep. She's off this week, actually — first time in forever — so she's sleeping like it's her job. Which, I guess, it's not, this week.
+C02 (gentle_smile) [leave]: Okay. Waxwings. Remember. You'll see them everywhere now.
+exit C02 walk
+goto noon
+
+node noon
+scene street afternoon clear
+card "Tuesday" "Afternoon"
+enter C03 near walk forced_smile
+enter C08 lawn walk neutral
+narr: Early afternoon, a car pulls up and Celeste Whitlock from No. 12 gets out with a stack of pale-blue paper, followed by her husband Graham, who is carrying nothing, apologetically.
+C03 (forced_smile) [greet]: There you are. I've been meaning to drop these off. The autumn newsletter. Leaf collection dates, the block party date, and a short reminder about recycling contamination that is in no way aimed at anyone.
+C08 (gentle_smile) [listening]: It is aimed at the Jorgensons on Fern Street. Celeste wants that clear.
+C03 (neutral) [speaking]: Graham.
+C08 (neutral) [look_away]: I'm only providing context.
+choice "Celeste holds out a newsletter."
+- "Take it and thank her." {rel.C03 += 1} -> c_thank
+- "“You do all this yourself?”" -> c_herself
+- "“What happens if I contaminate the recycling?”" {rel.C08 += 1} -> c_joke
+
+node c_thank
+C03 (gentle_smile) [relaxed]: You're very welcome. It's lovely to have a tenant who reads things. Arthur's last one used the newsletter to line a hamster cage.
+goto c_after
+
+node c_herself
+C03 (forced_smile) [speaking]: Somebody has to. A street is like a house, darling. If nobody's in charge of it, it falls down slowly and everyone acts surprised.
+goto c_after
+
+node c_joke
+C08 (amused) [speaking]: Then you'll get a letter. On blue paper. I've had four.
+C03 (irritated) [arms_crossed]: You've had three. One was a reminder, which is different.
+goto c_after
+
+node c_after
+C03 (neutral) [look_away]: Ruth Ellery's hydrangeas are looking very well. That house would show beautifully, with those out front. I've told her. Twice.
+C03 (forced_smile) [speaking]: She told me she intends to die in it. I said, well, Ruth, not this year, I hope. She didn't laugh.
+C08 (neutral) [nervous]: Celeste has a client who likes the street.
+C03 (neutral) [speaking]: I have several clients who like the street. That's not a crime, Graham. It's the economy.
+C08 (gentle_smile) [leave]: I'll take these round to the others, shall I. Lovely to see you. Lovely day. The kind they put on brochures.
+exit C08 walk
+C03 (forced_smile) [leave]: Thursday night for the bins. Not Wednesday.
+exit C03 walk
+think: You've been told three times now. It's the only fact you are completely sure of on this street.
+goto evening
+
+node evening
+scene street evening clear
+card "Tuesday" "Evening"
+music off
+narr: On your way back from the corner shop with milk, you nearly collide with Nadia Kessler at the bottom of Ruth's front path.
+enter C07 near walk worried
+narr: She's holding something flat and rectangular wrapped in a striped tea towel, against her chest, the way people hold things they've been told are fragile.
+C07 (embarrassed) [startled]: Oh! Sorry — sorry, I wasn't looking. I'm never looking. It's a gift.
+choice
+- "“Are you all right? You look miles away.”" {rel.C07 += 1} -> nd_ok
+- "“What've you got there?”" -> nd_what
+- "“My fault. I was reading the milk.”" -> nd_milk
+
+node nd_ok
+C07 (worried) [look_away]: Miles. Yes. Ruth's asked me to mind something for her. That's all. She's being very — Ruth about it.
+C07 (gentle_smile) [nervous]: She said, "Don't read it, keep it." I said, "Then why give it to me?" She said, "Because you won't read it." Which is true. Which is annoying.
+goto nd_after
+
+node nd_what
+C07 (neutral) [hold]: Something of Ruth's. Paperwork. She's sorting her life out; she does that every September, like a squirrel.
+think: She holds it a little tighter when she says "paperwork".
+goto nd_after
+
+node nd_milk
+C07 (amused) [relaxed]: Reading the milk. That's very you, I'm learning. Half-fat, I hope. Ruth would approve. Ruth has opinions on milk.
+goto nd_after
+
+node nd_after
+C07 (neutral) [speaking]: Will you be at the window on Thursday? Ruth says she might ask you a favour. Some neighbourly thing. She asked me if you were "sensible".
+C07 (gentle_smile) [speaking]: I said yes. I'd only met you once. Don't make me a liar.
+C07 (gentle_smile) [leave]: Good night. The piano will start at eight. I'm sorry in advance.
+exit C07 walk
+goto kitchen
+
+node kitchen
+scene home.kitchen evening clear
+narr: At eight the piano starts. The same eight bars. Wednesday's boy is apparently also Tuesday's boy.
+sfx doorbell
+narr: At 8:20 someone rings the bell three times, very evenly spaced, the way a metronome would ring a bell.
+enter C06 doorway door worried
+C06 (embarrassed) [greet]: Hello. I'm sorry. I'm Simon. From the — behind the Whitlocks'. The garage flat. And the library. The branch on Elm.
+C06 (worried) [nervous]: You have two books on woodworking that were due on the ninth. I'm not here officially. I just walk past your house, and I know they're in there, and it's been keeping me up.
+choice "Simon looks like a man apologising to a door."
+- "Fetch the books and give them back." {rel.C06 += 1} -> s_books
+- "“You came to my house about library books?”" -> s_house
+- "“Come in. Do you want tea?”" {rel.C06 += 1} -> s_tea
+
+node s_books
+narr: You fetch them from the bedroom. He takes them in both hands, checks the spines, and visibly relaxes, like someone hearing that a plane has landed.
+C06 (relieved) [hold]: Thank you. I'll waive the fine. I'm not supposed to. I'll pay it myself. It's forty cents. It's fine.
+goto s_after
+
+node s_house
+C06 (embarrassed) [look_away]: Yes. I know how it sounds. I'm aware of exactly how it sounds. I rehearsed it on the walk and it sounded worse every time.
+C06 (gentle_smile) [speaking]: I keep everything. Receipts, tickets, the timetables for buses that don't run anymore. Overdue books are like a door left open.
+goto s_after
+
+node s_tea
+C06 (confused) [startled]: Oh. I — yes. If it's no trouble. Nobody's offered me tea on this street. Graham offers me "a word", occasionally, about the bins.
+narr: He drinks it standing up, by the doorway, as if he might need to leave quickly if the tea turns out to be a misunderstanding.
+goto s_after
+
+node s_after
+C06 (neutral) [speaking]: Mrs. Ellery came in on Saturday asking how the library's scanner works. I showed her. She said she might bring "a friend with a notebook". People bring me the strangest things to scan. Recipes. Letters from their mothers.
+C06 (gentle_smile) [leave]: Sorry again. About arriving. Good night.
+exit C06 door
+think: Everyone on this street apologises. You're starting to think it's in the water.
+goto night
+
+node night
+scene street night clear
+music off
+narr: You can't sleep. At ten to four you give up, put a coat over your pyjamas and sit on the porch steps, because the house is too quiet and the street is quieter in a way that feels less personal.
+narr: A car pulls in at No. 3. A woman gets out in a dark fleece with a lanyard, and stands for a moment in the dark looking at nothing, the way people do when they've been listening to voices all night.
+enter C09 far walk exhausted
+narr: Imogen Shaw. The dispatcher. The one the street talks about in a low voice, because she keeps "odd hours" and once, apparently, bought a lot of bleach.
+choice "She's seen you. You're a person in pyjamas on a porch at 3:52 a.m."
+- "“Good night. Or — morning. Whichever.”" {rel.C09 += 1} -> i_night
+- "Raise a hand and say nothing." -> i_hand
+- "Look away and pretend you're not there." -> i_away
+
+node i_night
+memory imogen_nod "You said 'good night' to Imogen at four in the morning. She laughed."
+move C09 near
+C09 (amused) [speaking]: Good night to you too. You're the first person on this street to say good night to me at the actual right time.
+C09 (neutral) [look_away]: Everyone else says "good morning" at four p.m. and looks at my bins.
+C09 (gentle_smile) [leave]: Go to bed, porch person.
+exit C09 walk
+goto night_end
+
+node i_hand
+pose C09 wave
+narr: You raise a hand. She raises one back. It's the most honest exchange you've had all day.
+exit C09 walk
+goto night_end
+
+node i_away
+narr: You look at your knees. She looks at you looking at your knees, then goes inside. Somewhere a sprinkler clicks on, on a timer, for nobody.
+exit C09 walk
+goto night_end
+
+node night_end
+narr: Across the road, the kitchen light at No. 7 is still on. Ruth, at her table. Still writing.
+card "Tuesday 15 September" "Ruth gave Nadia something to keep."
+end

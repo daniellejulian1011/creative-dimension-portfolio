@@ -1,0 +1,215 @@
+episode E04 "Unexpected"
+season 1
+day "Thursday 17 September"
+summary "Bin night. A message on the answering machine. A sound in the dark that could be anything at all."
+
+node start
+scene street morning clear
+music juniper_theme
+card "Episode 4" "Unexpected"
+narr: Thursday. You get up at 6:41 and, for once, act on Nadia's invitation: walking shoes, a sweater, the pavement at seven.
+enter C07 walk walk gentle_smile
+C07 (gentle_smile) [greet]: You came! I didn't think you would. Nobody comes. Ruth scares them off with the pace.
+C07 (neutral) [look_away]: She's not walking today. Audit at the hospital at seven-thirty — she said she wanted to "get there before anybody can tidy up". That's Ruth for "good morning".
+choice "Nadia sets off at a brisk walk."
+- "Keep up and listen." {rel.C07 += 1} -> w_listen
+- "“What's she auditing?”" -> w_audit
+- "“You two have been friends a long time?”" {rel.C07 += 1} -> w_friends
+
+node w_listen
+narr: You walk to the end of Juniper Way and down the creek path behind the gardens. Nadia names the houses by the people who used to live in them. The house with the swing was the Bauers'. The house with the new fence was a dentist who sang.
+C07 (gentle_smile) [speaking]: You're a good walker. You don't fill the silence. Ruth fills it with facts about drainage.
+goto w_after
+
+node w_audit
+C07 (neutral) [speaking]: The pharmacy. Counting things that are supposed to be there, checking things that are supposed to be gone. She's very good at it. She once found eleven missing paracetamol and wrote a four-page report.
+C07 (worried) [look_away]: This time it's not paracetamol. She won't say. She keeps saying "I gave her a week," and then looking cross that she said it out loud.
+think: Her. Not him. You notice, and file it, and don't know why.
+goto w_after
+
+node w_friends
+C07 (happy) [relaxed]: Twenty-two years. She was the first person who knocked when we moved in. She brought a pie and a list of the bin days.
+C07 (sad) [speaking]: When my husband died she came every morning at seven and made me walk. I hated her for a month. Then I didn't.
+goto w_after
+
+node w_after
+narr: At the playground Nadia stops to retie a shoe that doesn't need retying, and looks back up the gardens toward Ruth's house.
+C07 (worried) [nervous]: She's giving her statement tomorrow. That's all she'd tell me. "A statement." As if she were royalty, or a bank.
+C07 (gentle_smile) [speaking]: She gave me something to mind, on Tuesday. You saw. She said, if anything ever happens, I'd know what to do with it. I said, Ruth, what's going to happen? You're going to choke on a hydrangea?
+C07 (sad) [look_away]: She didn't laugh. She always laughs at that one.
+narr: The path runs behind the gardens, past the playground with its single lamp and its storm drain, past the bench where the creek turns. Your back gate is the one with the sticking latch. Of course it is.
+C07 (gentle_smile) [leave]: Same time tomorrow? I'll bring Ruth. She'll be unbearable about her audit. You'll love it.
+exit C07 walk
+checkpoint
+goto afternoon
+
+node afternoon
+scene street afternoon clear
+card "Thursday" "Afternoon"
+narr: You work from the kitchen table all afternoon, which means you watch the street. You learn its Thursday schedule without meaning to.
+narr: At 2:15 the post. At 3:30 the school bus, and Dom's saw. At 4:00, Imogen's blinds, opening, as she wakes up for the night shift that starts at ten.
+enter C01 near walk neutral
+narr: At 3:50 Graham Whitlock reverses out of No. 12 in his good suit, stops at the end of the drive, and sits there for a full minute with the engine running, like a man rehearsing a lie in the rear-view mirror.
+narr: Then he drives off toward the highway, not toward the high school.
+think: Thursday. Late meetings, probably. Vice principals have meetings.
+narr: At 4:20 Marisol walks past your gate in running gear, fast, earbuds in, without looking left or right. Then she stops, comes back, and knocks on your window.
+C01 (gentle_smile) [greet]: Sorry. Sorry. I'm just — Theo's working late, I'm going out for a run, and I don't have a key on me. If he comes looking, tell him I'm on the creek path. I need to clear my head.
+choice "She's bouncing on her toes, ready to go."
+- "“Is everything okay?”" {rel.C01 += 1} -> mr_ok
+- "“Sure. Enjoy the run.”" -> mr_run
+
+node mr_ok
+C01 (forced_smile) [look_away]: It's — fine. Work. Somebody's making a mountain out of a — out of a complicated molehill. It'll be fine by Friday. One way or another.
+C01 (gentle_smile) [speaking]: You're sweet to ask. Nobody asks the nurse. Everyone assumes the nurse is fine.
+goto mr_after
+
+node mr_run
+C01 (amused) [wave]: Enjoy is a strong word. Endure. I'll endure the run.
+goto mr_after
+
+node mr_after
+exit C01 walk
+narr: She goes, not toward the creek path, but up the street toward Ruth's house. She slows at the hydrangeas. Then she speeds up and keeps going, and turns the corner, and is gone.
+goto evening
+
+node evening
+scene street evening clear
+card "Thursday" "Evening"
+music off
+narr: Thursday night. Bins. You have been told three times. You put your bins out at 8:45 with a sense of civic triumph.
+enter C10 walk walk amused
+C10 (amused) [speaking]: Look at you. Bins on a Thursday. Celeste is going to put you in the newsletter. "Tenant of the Month."
+C10 (neutral) [look_away]: I'm out. Eight till whenever. Thursdays are good. People get pizza when they're tired of the week.
+choice
+- "“Drive safe. That car sounds like it's dying.”" {rel.C10 += 1} -> mt_safe
+- "“Doesn't Celeste complain about the noise?”" -> mt_celeste
+- "“How late's whenever?”" -> mt_late
+
+node mt_safe
+C10 (happy) [relaxed]: It's not dying. It's singing. It's a sad song. Thanks, though.
+goto mt_after
+
+node mt_celeste
+C10 (irritated) [arms_crossed]: Celeste complains about weather. I'm just weather with a licence plate.
+goto mt_after
+
+node mt_late
+C10 (neutral) [nervous]: Late. There's apps, and then there's — people who text me direct. Cash. Don't tell my uncle. He thinks it's not "official". He's right. It's also rent.
+set flag.mateoCashHint = true
+goto mt_after
+
+node mt_after
+exit C10 walk
+narr: The silver car coughs into life down the street. Mateo is gone by nine.
+goto living
+
+node living
+scene home.living evening clear
+prop cordless_phone on
+narr: Inside, the living room. You watch something on TV with the volume low, and a programme about people renovating a barn turns into a programme about people regretting renovating a barn.
+narr: At 9:30, while you are in the kitchen making tea, the phone in the living room rings four times and goes to the machine.
+sfx phone_ring
+phone ring
+wait 1.2
+phone off
+examine "The answering machine is blinking."
+- table! "Play the message" -> msg
+- tv! "Leave it until after the programme" -> msg_later
+
+node msg_later
+narr: You give it until the adverts. The barn is still being regretted. The light on the machine keeps blinking, patiently, red.
+goto msg
+
+node msg
+sfx click
+voice RUTH: Hello. It's Ruth Ellery, across the road. No. 7. I know it's late. I'm sorry.
+voice RUTH: I wondered if you'd do me a neighbourly favour tomorrow morning. I need someone to witness a signature. Someone sensible. Nadia says you're sensible.
+voice RUTH: It's — nothing dramatic. Nine o'clock, if you can. I'll be up late. Ring me back, or don't, and I'll knock in the morning. Thank you. Good night.
+think: "Nothing dramatic." Twice now.
+choice "It's 9:41. Ruth's kitchen light is on across the road."
+- "Ring her back now." {flag.calledRuth = true} -> call_back
+- "Walk over and knock." {flag.knockedRuth = true} -> knock
+- "It's late. Leave it until the morning." -> leave_it
+
+node call_back
+sfx phone_ring
+narr: It rings twice. She picks up on the third, like someone who has been sitting next to the phone deciding whether to pick it up.
+voice RUTH: Yes. Ellery.
+voice RUTH: Oh. You. Good. Thank you for calling back. Nine o'clock tomorrow. Bring a pen you like. It's — a statement. It's about work.
+voice RUTH: I'm sorry to drag you into it. I wanted a witness who doesn't work at Calloway General, and doesn't owe anybody there a thing. That's you. That's your great qualification.
+choice
+- "“Are you all right, Ruth?”" -> cb_ok
+- "“I'll be there at nine.”" -> cb_nine
+
+node cb_ok
+voice RUTH: I'm sixty-six and I'm angry, which in my family is how we stay alive. I'm fine. Go to bed. Nine o'clock.
+goto after_call
+
+node cb_nine
+voice RUTH: Good. Good. Thank you. Good night.
+goto after_call
+
+node knock
+scene street night clear
+narr: You cross the road in your slippers. The hydrangeas are black in the dark. You knock on No. 7, softly, the way you'd knock on a hospital door.
+sfx door_knock
+narr: A long pause. A chain. The door opens two inches and Ruth Ellery looks out at you over a pair of reading glasses: a small, upright woman in a green cardigan, with a pen still in her hand.
+voice RUTH: Oh. It's you. You got my message. You didn't have to come over; I said ring.
+voice RUTH: Nine o'clock tomorrow. A statement — about work. I want a witness who has nothing to do with the hospital. That's you. Don't look so worried. It's paperwork. Paperwork is how decent people fight.
+choice
+- "“Do you want me to stay a bit?”" -> kn_stay
+- "“Nine o'clock. I'll be there.”" -> kn_nine
+
+node kn_stay
+voice RUTH: No. Thank you. That's kind. I have a lot to write and I write faster angry and alone. Go home. Lock your back door. Lift, then turn — Arthur told me. Everyone knows about your latch.
+goto kn_after
+
+node kn_nine
+voice RUTH: Good.
+goto kn_after
+
+node kn_after
+narr: The door closes. The chain goes back on. Through the kitchen window you see her sit down at the table under the lamp, and pick up the pen, and bend over the notebook, like June bends over hers.
+goto after_call
+
+node leave_it
+narr: It's late. She said she'd knock in the morning. You'll be up at 6:41 anyway, because of the garbage truck.
+think: There'll be time tomorrow. There's always time tomorrow, on a street like this.
+goto after_call
+
+node after_call
+scene home.bedroom night clear
+music off
+narr: You go to bed at 10:30. You read the same page of a book three times and fall asleep on the fourth.
+wait 1.0
+narr: You wake once. The clock says 11:56.
+sfx glass
+narr: You don't know what woke you. A sound like something dropped, far away, glass on a hard floor, the kind of sound you only hear because the street is so quiet.
+narr: A dog barks three times, two gardens over, and stops.
+choice "It's 11:56. The house is silent."
+- "Get up and look out of the window." -> look
+- "It's nothing. Go back to sleep." -> sleep
+
+node look
+music dread
+narr: The street is orange and still. Every house is dark except two: the high window at No. 9, where June's desk lamp is on; and, for a second, the light over the back porch at No. 5, which goes off as you watch.
+narr: Ruth's kitchen is dark. That's right. It's midnight. Of course it's dark.
+narr: Behind the houses, down at the playground end of the creek path, the buzzing lamp goes orange, then white, then orange. Something passes in front of it, too quickly to be anything, and then there's just the lamp.
+think: A fox. A cat. A person walking home. Calloway has people in it. They walk home.
+set flag.sawLamp = true
+narr: You stand there long enough for your feet to get cold, and nothing else happens, so you go back to bed.
+goto night2
+
+node sleep
+narr: It's nothing. Streets make sounds. A recycling bin, a dropped bottle, a raccoon with ambitions. You turn the pillow to the cold side and close your eyes.
+goto night2
+
+node night2
+narr: Twenty minutes later — you don't know how you know it's twenty minutes, except that the clock is the only thing in the room with an opinion — a washing machine starts somewhere close. The low thump of a drum, the rush of water in a pipe.
+think: Somebody's doing laundry at midnight. Nurses. Night people. It's a street of night people.
+narr: At 12:40 you are half-woken again by a light moving across the ceiling. Slow. White. A car, going very slowly up the street with a spotlight on.
+narr: It pauses outside No. 7. The light rests on Ruth's front door for a few seconds. Then it moves on, and the engine fades, and it's dark again.
+think: Police. On Juniper Way. Probably for the Jorgensons on Fern Street. Probably about recycling.
+music off
+card "Thursday 17 September" "You slept through the rest of it."
+end

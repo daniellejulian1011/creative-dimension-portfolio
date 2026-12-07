@@ -219,6 +219,7 @@ export class Game implements Presenter {
     this.stage.fadeTarget = 1;
     await sleep(this.settings.reducedMotion ? 60 : 380);
     await this.stage.setScene(loc, time, weather);
+    this.ambienceExplicit = false; // a script's explicit 'ambience' line lasts until the next scene
     this.audio.ambience(this.ambienceFor(loc, time, weather));
     this.updateWhere();
     this.stage.fadeTarget = 0;

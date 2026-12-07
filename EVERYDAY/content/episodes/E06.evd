@@ -1,0 +1,227 @@
+episode E06 "Still Open"
+season 1
+day "Monday 21 September"
+summary "The police call it a burglary. The street tries to have a normal Monday. That night, there is a light moving inside a house that is supposed to be sealed."
+
+node start
+scene street morning overcast
+prop police_tape on
+music off
+card "Episode 6" "Still Open"
+narr: Monday. The tape is still across Ruth's path, sagging now, one end tied to a hydrangea stem because there was nothing else to tie it to.
+narr: The Ledger came out on Saturday. POLICE: SUSPECTED BURGLARY ON JUNIPER WAY. Underneath, smaller: Resident, 66, found by neighbour. Underneath that, a photograph of the street on a nicer day.
+inspect newspaper "Calloway Ledger, Sat 19 Sept: “Police believe the intruder entered through the rear kitchen door… A purse and a laptop computer were taken… A 19-year-old Juniper Way man was questioned and released.”"
+think: "A 19-year-old Juniper Way man." There is exactly one 19-year-old on Juniper Way.
+enter C09 far walk exhausted
+narr: Imogen Shaw is coming home off the night shift. She stops at the tape, as she has stopped at it every morning since Friday, and stands there with her car keys in her hand.
+choice "She doesn't seem to know you're there."
+- "Go and stand next to her." {rel.C09 += 1} -> im_stand
+- "“Rough night?”" -> im_rough
+- "Leave her be." -> im_leave
+
+node im_stand
+move C09 near
+narr: You stand next to her. You both look at the tape. Neither of you says anything for long enough that it becomes a kind of conversation.
+C09 (withdrawn) [look_away]: I work in a room with no windows. Twelve of us. Headsets. You listen to people on the worst night of their life, and you type, and you say "help is on the way."
+C09 (sad) [speaking]: And then you drive home and it's here. On your street. With the hydrangeas.
+choice
+- "“Did you know her?”" -> im_knew
+- "“Do you want a coffee? I've got a pot on.”" {rel.C09 += 1} -> im_coffee
+
+node im_knew
+C09 (neutral) [speaking]: To nod to. She told me off once for parking across her dropped kerb. She was right. I moved the car. That's the whole friendship.
+C09 (withdrawn) [arms_crossed]: I can't talk about work. Please don't ask me about work. I really, really can't.
+goto im_after
+
+node im_coffee
+C09 (confused) [listening]: A coffee. At seven in the morning. For the night-shift weirdo with the bleach.
+C09 (gentle_smile) [relaxed]: It was for a mould problem. In the bathroom. Thank you. Not today. But — thank you. Ask me again.
+set flag.imogenCoffee = true
+goto im_after
+
+node im_rough
+C09 (withdrawn) [arms_crossed]: They're all rough. I can't talk about work.
+goto im_after
+
+node im_leave
+narr: You let her be. After a while she goes inside, and her blinds go down, and stay down.
+exit C09 walk
+goto noon
+
+node im_after
+C09 (neutral) [leave]: Go to work, porch person. That's what people do. They go to work.
+exit C09 walk
+goto noon
+
+node noon
+scene street afternoon overcast
+prop police_tape on
+card "Monday" "Afternoon"
+narr: The afternoon has the strange, careful normality of a street that has decided to be normal on purpose. Dom's saw at three. The school bus. A man from the gas company reading meters, who does not know, and whistles.
+enter C05 near walk sad
+enter C04 lawn walk withdrawn
+narr: June has set up a folding table by the hydrangeas with a jar of pens and a ring binder labelled RUTH in pencil capitals. A memory book. Dom is fixing the wobbling leg of the table without being asked.
+C05 (sad) [speaking]: People can write things. For her family. She's got a nephew in Oregon who sends a card at Christmas. He should know who she was.
+C04 (withdrawn) [look_away]: There. It won't wobble. Don't put anything heavy on that end.
+choice "June offers you a pen."
+- "Write something in the book." {community += 1; rel.C05 += 1} -> mb_write
+- "“Dom — did you know Ruth well?”" -> mb_dom
+- "Help June put out more candles." {rel.C05 += 1} -> mb_candles
+
+node mb_write
+narr: You write: "She corrected my pronunciation of clematis. Twice. She was right both times. — your neighbour at No. 14."
+C05 (crying) [hold]: That's — sorry. That's very her. Sorry. I keep crying at completely normal sentences.
+goto mb_after
+
+node mb_dom
+C04 (irritated) [arms_crossed]: Barely. I waved. She waved. That's it.
+narr: He says it fast, to the table leg, and goes back to tightening a screw that is already tight.
+set flag.domBarely = true
+think: Arthur said Ruth paid every invoice the day it arrived. Mateo said some people on this street don't pay on the year. You don't know why those two things are standing next to each other in your head.
+goto mb_after
+
+node mb_candles
+narr: You light candles with June until the jars run out. She tells you about the time Ruth caught her sketching her house without permission and, instead of complaining, posed in the window for forty minutes.
+C05 (sad) [speaking]: She held a teacup the whole time so I could get her hands right. She said hands are the hardest part, so I should practise on someone who doesn't fidget.
+goto mb_after
+
+node mb_after
+exit C04 walk
+C05 (withdrawn) [look_away]: I haven't drawn since Friday. I open the book and I think about what I drew on Thursday night and I can't — I just shut it again.
+C05 (neutral) [speaking]: It's just the path and the lamp. It's always the path and the lamp. I don't know why it feels like I shouldn't look.
+choice
+- "“You don't have to look at it until you're ready.”" {rel.C05 += 1} -> j_ready
+- "“What did you draw on Thursday?”" -> j_what
+
+node j_ready
+C05 (relieved) [relaxed]: Thank you. Grandpa keeps saying "art is how we process". He has never processed anything in his life. He has a filing cabinet.
+goto j_after
+
+node j_what
+C05 (confused) [listening]: The path. The lamp. It was late — I was up, like always. I date them, remember. It's just a sketch.
+C05 (worried) [look_away]: I'll show you sometime. Not now. Is that okay?
+set flag.askedSketch = true
+goto j_after
+
+node j_after
+exit C05 walk
+goto evening
+
+node evening
+scene street evening overcast
+prop police_tape on
+card "Monday" "Evening"
+enter C01 walk walk gentle_smile
+enter C02 near walk withdrawn
+narr: At six, Marisol and Theo come down the street together carrying a casserole dish wrapped in two tea towels. They are taking it to Nadia, who hasn't left her house since Friday.
+C01 (gentle_smile) [hold]: The lasagne. I told you it was my whole personality. Now it's my whole personality in a time of grief.
+C01 (neutral) [speaking]: She won't eat. She'll let me in, though. She'll sit and let me talk. That's something. Theo, don't hover. You're hovering.
+C02 (withdrawn) [nervous]: I'm not hovering. I'm accompanying.
+choice
+- "“How's your hand?”" {mariSuspects += 1} -> mh_hand
+- "“It's kind of you, looking after everyone.”" {rel.C01 += 1} -> mh_kind
+- "“Can I help carry anything?”" {rel.C02 += 1} -> mh_carry
+
+node mh_hand
+C01 (neutral) [look_away]: My — oh. It's fine. It's healing. I'm a nurse, I'm a terrible patient, so it'll take twice as long out of spite.
+narr: She shifts the dish so the hand is underneath.
+C02 (confused) [listening]: I thought you said you did it gardening.
+C01 (forced_smile) [speaking]: I did it doing about six things, Theo. That's how hands get cut. Come on. It's getting cold.
+set flag.theoHeardHand = true
+goto mh_after
+
+node mh_kind
+C01 (sad) [relaxed]: Somebody has to be useful or everybody just stands at the tape. I'd rather be useful. I'm better at it than standing.
+goto mh_after
+
+node mh_carry
+C02 (gentle_smile) [hold]: You can carry the garlic bread. It's in my pocket. Don't ask. It's wrapped. Mostly.
+goto mh_after
+
+node mh_after
+exit C01 walk
+exit C02 walk
+narr: They go up Nadia's path. The door opens before they knock. Nadia, in a cardigan, a long way back in the hall, like someone standing at the far end of a tunnel.
+goto whitlocks
+
+node whitlocks
+enter C03 lawn walk irritated
+enter C08 near walk worried
+narr: On your way back from the corner, the Whitlocks are standing at the end of their drive having the kind of argument that is conducted entirely in a normal speaking voice.
+C03 (irritated) [arms_crossed]: The police asked where we were on Thursday. I told them we were home. I'd like to know if that was true, Graham.
+C08 (worried) [look_away]: Of course it was true. I was at the curriculum meeting until late and then I was home. You were asleep. You sleep like a — like a person who is asleep.
+C03 (neutral) [speaking]: I wasn't asleep at twenty to twelve. I was at the window. That boy's car. I told them about the car.
+narr: They both notice you at the same moment, and both arrange their faces into a single pleasant expression, like a couple on a Christmas card.
+choice "Celeste smiles at you as if you have arrived for a viewing."
+- "“Evening. I'll leave you to it.”" -> wh_leave
+- "“You saw Mateo's car on Thursday night?”" {rel.C03 -= 1} -> wh_car
+- "“Graham, are you all right? You look pale.”" {rel.C08 += 1} -> wh_graham
+
+node wh_leave
+C03 (forced_smile) [relaxed]: Good evening. Do lock your back door. We all should, now.
+goto wh_after
+
+node wh_car
+C03 (suspicious) [speaking]: I saw what I saw. I've told the police. I'm not going to discuss it on the pavement like a — like a reporter.
+C08 (worried) [nervous]: Celeste is very observant. It's one of her gifts.
+goto wh_after
+
+node wh_graham
+C08 (embarrassed) [startled]: Me? No. Fine. Tired. It's been — a long week at school. Long few weeks. Thank you for asking. Nobody asks.
+C03 (skeptical) [look_away]: Everybody asks you, Graham. You just never answer.
+goto wh_after
+
+node wh_after
+exit C08 walk
+exit C03 walk
+narr: They go in. Graham holds the door for Celeste, and she goes past him without touching it, which is the most violent thing you have ever seen anybody do with a door.
+think: Twenty to twelve. Celeste was awake at twenty to twelve on Thursday. So was everyone, it turns out, except the people who should have been.
+narr: The porch light at No. 12 goes off. A minute later the light in the garage flat behind it comes on, where Simon lives, and a figure at the window looks down at the drive and then pulls the curtain.
+goto night
+
+node night
+scene home.bedroom night overcast
+music off
+narr: You go to bed early, which on Juniper Way now means you lie awake listening to the street with your whole body.
+wait 1.0
+narr: At 11:20 you get up for water and, without deciding to, go to the window.
+music unease
+narr: Ruth's house is dark. The tape across the path. The candles at the hydrangeas burnt down to nothing.
+narr: And then, in the upstairs window of No. 7, a light. Small and white. Moving from left to right, slowly, and stopping, and moving again. A torch. Someone is inside Ruth's sealed house, going from room to room.
+choice "The torch beam crosses the bedroom window of No. 7."
+- "Keep watching." -> fl_watch
+- "Call the number on Garrow's card." {flag.reportedTorch = true} -> fl_call
+- "Get dressed and go over there." {flag.wentOver = true} -> fl_go
+- "Close the blinds. It isn't your business." -> fl_close
+
+node fl_watch
+narr: The beam stops in the room at the back. It goes low, as if whoever holds it is kneeling, or opening a drawer. It stays there a long time.
+narr: Then it goes out. A minute later the front door of No. 7 opens a crack, just wide enough for a person. Someone in a long pale coat with the hood up steps out, locks the door behind them with a key, and walks quickly away up the street, toward the Whitlocks' end.
+evidence ev_flashlight
+think: With a key. They locked it behind them. Burglars don't lock up.
+goto night_end
+
+node fl_call
+narr: You ring Garrow's mobile. It goes to voicemail. You leave a message that is mostly the word "torch" and the address, and then you go back to the window.
+narr: The beam goes out. A minute later the front door opens a crack. A figure in a long pale coat, hood up, steps out, locks the door with a key, and walks quickly away toward the Whitlocks' end of the street.
+evidence ev_flashlight
+narr: At 11:58 your phone buzzes. A text from an unknown number: "Patrol on the way. Do NOT go over there. — Garrow."
+goto night_end
+
+node fl_go
+narr: You get as far as your own front door before your body tells you this is a terrible idea. You stand on the porch in the dark.
+narr: Across the road, the front door of No. 7 opens a crack. A figure in a long pale coat, hood up, comes out, locks the door behind them with a key, looks once up and down the street — once directly at your porch — and walks quickly away toward the Whitlocks' end.
+evidence ev_flashlight
+think: Did they see you? You were in the dark. You think you were in the dark.
+goto night_end
+
+node fl_close
+narr: You close the blinds. You sit on the edge of the bed with your hands between your knees for a long time, listening for a sound that doesn't come.
+think: The police sealed it. If someone's in there, the police know. That's what police are for. You don't believe a word of it.
+goto night_end
+
+node night_end
+music off
+narr: In the morning, the tape is still there, the house still dark, the door still locked. Nobody on the street mentions lights.
+card "Season I" "Ordinary Days — End"
+end

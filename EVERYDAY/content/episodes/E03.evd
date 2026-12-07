@@ -1,0 +1,262 @@
+episode E03 "Familiar Faces"
+season 1
+day "Wednesday 16 September"
+summary "The mail carrier mixes up the street again. Delivering it puts a face to every name, and one note on your porch asks for a favour."
+
+node start
+scene street morning clear
+music juniper_theme
+card "Episode 3" "Familiar Faces"
+narr: Wednesday. The mail carrier is new, and has decided that Juniper Way is a single household with fourteen doors.
+narr: Your mailbox contains your water bill, and also a great deal of your neighbours' lives.
+examine "Your mailbox is fuller than it should be."
+- mailbox "Empty the mailbox" -> mail
+- door "Your porch" -> porch
+- hydrangeas "Ruth's hydrangeas" -> hyd
+- street_far! "Leave it all for later" -> mail_skip
+
+node hyd
+narr: The PLEASE DON'T PICK sign has been joined overnight by a third, smaller sign: THIS MEANS YOU, CELESTE.
+think: Ruth has a gift for signage.
+goto start_hub
+
+node start_hub
+examine "The mail won't deliver itself. Well. It already tried."
+- mailbox "Empty the mailbox" -> mail
+- door "Your porch" -> porch
+- street_far! "Leave it all for later" -> mail_skip
+
+node porch
+narr: On the porch, a small parcel you ordered two weeks ago and had given up on. It's been opened neatly along one edge and taped shut again with surgical precision.
+narr: A note is tucked under the tape, on lined paper torn from a notebook.
+inspect crumpled_note "“This came to me by mistake. I opened it before I saw the name — apologies. It is a phone charger, which I don't need. Could I ask you a neighbourly favour on Thursday evening? Nothing dramatic. I'll ring. — R. Ellery, No. 7”"
+think: "Nothing dramatic." People who write "nothing dramatic" have usually considered drama and decided against it, narrowly.
+set flag.ruthNote = true
+goto start_hub
+
+node mail
+narr: A bulb catalogue. A flat envelope from a sheet-music shop in Columbus. A small heavy box that rattles like pencils. Something soft in a padded bag, labelled "binocular strap — replacement".
+puzzle p_mail -> mail_done
+
+node mail_skip
+think: It can wait. It's been waiting since the mail carrier was born.
+narr: You leave it in a pile on the hall table. Ten minutes later you are back at the pile, because a pile of other people's mail has a way of looking at you.
+goto mail
+
+node mail_done
+narr: You do the rounds. It takes forty minutes to cover a hundred and fifty metres of pavement, because on Juniper Way nothing is delivered without a conversation attached.
+enter C07 porch_door door gentle_smile
+C07 (happy) [greet]: Oh, my music! They sent it to you? This street. Thank you. Wednesday's boy is getting a new piece. God help us all.
+C07 (neutral) [look_away]: Ruth's at the hospital today. Her audit days. She came back on Monday with a face like she'd found a mouse in the flour.
+choice
+- "“Did she say what's wrong?”" -> nm_wrong
+- "“She left me a note. Something about a favour.”" -> nm_note
+- "“I'll let you get on.”" -> nm_go
+
+node nm_wrong
+C07 (worried) [nervous]: Not to me. Ruth doesn't "say". She decides, then informs. I'll know when the newsletter comes out.
+C07 (gentle_smile) [speaking]: She's the most honest person I know. It makes her very tiring to be around, sometimes.
+goto nm_after
+
+node nm_note
+C07 (gentle_smile) [listening]: Then she's decided you're sensible. Congratulations. It's like being knighted, but you have to carry things.
+goto nm_after
+
+node nm_go
+C07 (gentle_smile) [wave]: Thank you for the music. Really.
+goto nm_after
+
+node nm_after
+exit C07 door
+enter C05 walk walk happy
+C05 (happy) [hold]: Are those my pencils? They're my pencils! The 6B. Do you know how hard it is to get a good 6B? It's like getting a good man.
+C05 (amused) [speaking]: Grandpa says that's not a thing I should say to the neighbours. I say the neighbours already think I'm the strange one, so I've got nothing to lose.
+choice
+- "“Draw anything good last night?”" {rel.C05 += 1} -> jm_draw
+- "“The strange one is a respectable job.”" {rel.C05 += 1} -> jm_strange
+- "Hand them over and keep walking." -> jm_go
+
+node jm_draw
+C05 (gentle_smile) [speaking]: The creek path. There's a lamp at the playground end that buzzes and goes orange and then white. I try to catch it between colours. I never do.
+C05 (neutral) [look_away]: Mrs. Ellery was up late. Her kitchen light's on till two these days. She writes at the table like she's doing homework.
+goto jm_after
+
+node jm_strange
+C05 (happy) [relaxed]: Thank you. Put it on a business card. June Penhallow, The Strange One, also coffee.
+goto jm_after
+
+node jm_go
+C05 (amused) [wave]: Rude. Efficient. I respect it.
+goto jm_after
+
+node jm_after
+exit C05 walk
+enter C02 near walk happy
+C02 (happy) [speaking]: My strap! The old one snapped at the reservoir and I've been holding the binoculars like a sandwich for two weeks.
+C02 (neutral) [look_away]: Mari's in the back, sorting the shed. She's off all week and she's — sorting things. She sorts things when she's worried. The whole shed's alphabetical now.
+choice
+- "“What's she worried about?”" -> tm_worry
+- "“Tell her I said hello.”" {rel.C02 += 1} -> tm_hello
+
+node tm_worry
+C02 (worried) [nervous]: Work. Money. The usual adult stuff they don't tell you about at school. She doesn't tell me either. She just says "it's handled" in her nurse voice.
+C02 (gentle_smile) [speaking]: I'm twenty-five. She still checks if I've eaten. It's nice. It's also — a lot.
+goto tm_after
+
+node tm_hello
+C02 (gentle_smile) [listening]: I will. She likes you. She said you've got "a good resting face". I think that's a compliment. It's a nurse compliment.
+goto tm_after
+
+node tm_after
+exit C02 walk
+narr: The bulb catalogue goes into Ruth's mailbox, which has a label in her careful capitals: R. ELLERY. NO FLYERS. NO EXCEPTIONS.
+checkpoint
+goto afternoon
+
+node afternoon
+scene street afternoon clear
+card "Wednesday" "Afternoon"
+enter C11 walk walk happy
+narr: In the afternoon a woman in running clothes stops at your gate, jogging on the spot, the way joggers do to prove they are still technically jogging.
+C11 (happy) [greet]: Hi! You're Arthur's tenant. Lena. No. 10. I work at the Ledger. Don't make the face. Everyone makes the face.
+C11 (amused) [speaking]: It's a very small paper. Last week's front page was a pumpkin. I'm told it was a remarkable pumpkin.
+choice
+- "“What's the face?”" -> l_face
+- "“Any big stories on Juniper Way?”" -> l_stories
+- "“I'll subscribe if you do another pumpkin.”" {rel.C11 += 1} -> l_pumpkin
+
+node l_face
+C11 (neutral) [speaking]: The face that goes, "Oh no, she'll put me in the paper." I won't. Unless you do something interesting. Then I absolutely will.
+goto l_after
+
+node l_stories
+C11 (skeptical) [arms_crossed]: Juniper Way? The biggest story on Juniper Way is Celeste versus everyone, and nobody will go on the record.
+goto l_after
+
+node l_pumpkin
+C11 (happy) [relaxed]: Deal. I'll tell my editor. He's been looking for a reason.
+goto l_after
+
+node l_after
+C11 (gentle_smile) [speaking]: If you ever see anything weird on this street, I'm No. 10. Weird is my beat. Weird and the zoning board, which is also weird.
+exit C11 walk
+narr: As she goes, a small silver car rattles past with its exhaust doing an impression of a sick goose. Mateo, at the wheel, lifts two fingers off the steering wheel at you.
+enter C03 near walk irritated
+C03 (irritated) [arms_crossed]: That car. At all hours. Eleven, midnight, one in the morning. You can hear it from my bedroom. I know that exhaust like I know my own doorbell.
+C03 (neutral) [speaking]: I'm not saying anything. I'm simply saying I'll know if anything happens, because I'll have heard him.
+choice "Celeste is looking at you for agreement."
+- "“He's delivering food. People get hungry at midnight.”" {rel.C10 += 1; rel.C03 -= 1} -> ce_defend
+- "“It is very loud.”" {rel.C03 += 1} -> ce_agree
+- "Say nothing." -> ce_none
+
+node ce_defend
+C03 (skeptical) [speaking]: Delivering. Yes. That's what Dom says. I've never once seen a bag.
+C03 (forced_smile) [relaxed]: You're new. You're kind. It's very becoming. It wears off.
+goto ce_after
+
+node ce_agree
+C03 (gentle_smile) [relaxed]: Thank you. Somebody on this street has ears.
+goto ce_after
+
+node ce_none
+C03 (neutral) [look_away]: Well. Not everybody wants to be involved. I understand. I'm involved enough for all of us.
+goto ce_after
+
+node ce_after
+exit C03 walk
+goto evening
+
+node evening
+scene street evening clear
+card "Wednesday" "Evening"
+music off
+enter C01 lawn walk gentle_smile
+narr: Marisol Vance is in her front garden in old scrubs and gardening gloves, cutting back roses that didn't need cutting back.
+C01 (gentle_smile) [greet]: Hey, neighbour. Don't look at the roses. They were fine. I've been sorting things all day and I've run out of things.
+C01 (amused) [speaking]: Theo says you helped him with his strap emergency. He's been holding those binoculars like a sandwich for two weeks.
+narr: She snips a perfectly healthy stem, looks at it, and drops it in the bucket.
+C01 (neutral) [speaking]: Can I ask you something nosy? Has Ruth said anything to you? This week?
+choice "Marisol's voice is light. Her hands have stopped moving."
+- "“She left me a note. She wants a favour on Thursday.”" {mariSuspects += 1; flag.toldMariFavour = true} -> mq_favour
+- "“Not really. Why?”" -> mq_why
+- "“Nothing. We've barely spoken.”" -> mq_nothing
+
+node mq_favour
+C01 (neutral) [listening]: A favour. Huh. What kind of favour?
+think: You tell her you don't know. Something about a signature, maybe. She nods slowly, the way she probably nods at patients who've told her the pain is "about a six".
+C01 (forced_smile) [speaking]: That's Ruth. Always got a project. Well — be nice to her. She's on her own over there. She doesn't like people knowing that she minds.
+goto mq_after
+
+node mq_why
+C01 (gentle_smile) [look_away]: Work thing. We had a — disagreement. Hospital politics. She audits the pharmacy; I'm on the floor. It's like a tax inspector and a waiter.
+C01 (neutral) [speaking]: She takes everything very seriously. It's a good quality. It's an exhausting quality.
+goto mq_after
+
+node mq_nothing
+C01 (relieved) [relaxed]: Good. Good. Don't let her recruit you to the hydrangea committee. It's a cult.
+goto mq_after
+
+node mq_after
+C01 (gentle_smile) [speaking]: Hey. Come to dinner sometime, when this week's over. I'll make the only thing I make. It's a lasagne. It's very good. It's my whole personality.
+exit C01 walk
+narr: She goes in. A moment later the shed light comes on in the back, and stays on.
+enter C08 near walk gentle_smile
+narr: Graham Whitlock comes up the pavement carrying a dry-cleaning bag and a lottery scratch card he is trying, unsuccessfully, to hide behind the dry-cleaning bag.
+C08 (embarrassed) [greet]: Ah. Evening. Don't — this is for a colleague. A staff collection. For a wedding.
+C08 (neutral) [speaking]: Celeste doesn't approve of chance. She says chance is what happens to people without a plan. She's not wrong. She's very rarely wrong. It's a lot to live with.
+choice
+- "“Your secret's safe with me.”" {rel.C08 += 1} -> gr_safe
+- "“Good luck with the wedding.”" -> gr_wedding
+
+node gr_safe
+C08 (relieved) [relaxed]: Thank you. There's no secret. But thank you. If there were a secret, I would appreciate its being safe.
+C08 (gentle_smile) [speaking]: I drive out to the county line sometimes, of an evening. There's a place with a buffet. I find the buffet very restful.
+goto gr_after
+
+node gr_wedding
+C08 (confused) [listening]: The wedding? Oh — yes. Yes. The wedding. Lovely couple. Teachers. They met over a fire drill.
+goto gr_after
+
+node gr_after
+exit C08 walk
+goto night
+
+node night
+scene street night clear
+enter C12 porch_door door neutral
+narr: Late. You take the long way back from the corner shop and find Arthur on his porch at No. 9, in a coat and slippers, not reading the book open on his knee.
+C12 (gentle_smile) [greet]: Ah. The night shift. Sit, if you like. June's upstairs drawing the lamp again. I'm told it does something.
+choice
+- "Sit with him." {rel.C12 += 1} -> ar_sit
+- "“I'll let you read.”" -> ar_read
+
+node ar_sit
+narr: You sit on the step below him. Across the road, Ruth's kitchen light is on. Arthur looks at it the way you look at a clock you are worried about.
+C12 (neutral) [look_away]: Ruth asked me a question last Friday. A hypothetical. I gave her a careful answer, because I'm a careful man.
+C12 (sad) [speaking]: I've been answering it again in my head ever since. Each time I'm less careful. That's the trouble with being retired. One has the time to be brave in theory.
+choice
+- "“What did she ask?”" -> ar_ask
+- "“You could go over and tell her.”" -> ar_tell
+
+node ar_ask
+C12 (skeptical) [arms_crossed]: Ah. No. That's the other trouble with being a lawyer: it never stops being a privileged conversation, even when you'd like it to.
+C12 (gentle_smile) [speaking]: You'll forgive me. I'm a vault with a cardigan.
+goto ar_after
+
+node ar_tell
+C12 (gentle_smile) [listening]: I could. I'll go tomorrow. I'll bring her something from the garden that she will tell me is the wrong colour.
+goto ar_after
+
+node ar_read
+C12 (gentle_smile) [wave]: Good night, then. Lift, then turn.
+goto night_end
+
+node ar_after
+C12 (neutral) [speaking]: Good night. Thank you for sitting. It's a kindness, sitting. People underestimate it.
+goto night_end
+
+node night_end
+exit C12 door
+narr: Up at No. 9's top window, a desk lamp, and June's shape bent over it. Across the road, Ruth's lamp. Two people awake, writing, a street apart.
+card "Wednesday 16 September" "“Nothing dramatic.”"
+end

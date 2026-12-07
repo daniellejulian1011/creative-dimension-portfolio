@@ -164,8 +164,7 @@ public sealed class Explorer
                     var ending = EndingEvaluator.Evaluate(EndingEvaluator.FromState(s, _rules));
                     report.EndingStateCounts[ending] = report.EndingStateCounts.GetValueOrDefault(ending) + 1;
                     report.Witness.TryAdd(ending, s.Trail);
-                    stack.Push((nid, oi + 1, s));
-                    break;
+                    break; // the game returns to the title screen after an ending: this path stops here
                 }
                 default:
                     stack.Push((nid, oi + 1, s));

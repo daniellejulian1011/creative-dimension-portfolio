@@ -1,0 +1,282 @@
+episode E05 "After the News"
+season 1
+day "Friday 18 September"
+summary "Seven o'clock. Nadia knocks on Ruth's door for their walk, and Ruth doesn't answer. By nine, Juniper Way has police tape across it."
+
+node start
+scene home.bedroom morning clear
+music off
+card "Episode 5" "After the News"
+narr: 6:41. The garbage truck on Linden. A beautiful week ahead, the radio said. Enjoy it while it lasts.
+think: Nine o'clock, Ruth's statement. Seven o'clock, the walk. Nadia said she'd bring Ruth.
+choice "It's Friday."
+- "Get up for the seven o'clock walk." {flag.onWalk = true} -> walk
+- "Sleep another hour. You'll see Ruth at nine." -> sleep_in
+
+node walk
+scene street morning clear
+enter C07 walk walk happy
+C07 (happy) [greet]: Two days in a row! Ruth will be insufferable. She'll say she converted you. Wait here — she's always late on audit weeks.
+exit C07 walk
+narr: Nadia goes up Ruth's path between the hydrangeas and knocks. Waits. Knocks again. Calls "Ruth!" in the voice of someone who has called it ten thousand times.
+narr: She goes round the side of the house, toward the back garden, where the kitchen door is.
+wait 1.5
+sfx sting
+narr: You hear her before you understand what you're hearing. Not a scream, exactly. A sound with no word in it at all.
+music grief
+narr: You run. You get as far as the side gate. Nadia is coming back toward you along the path with both hands over her mouth, walking very carefully, as if the ground has become something she might break.
+narr: Behind her, past her shoulder, the back door of No. 7 stands open, and on the porch boards there is a glitter of broken glass in the morning sun.
+think: Don't look. Don't look past her. Look at her.
+enter C07 near walk terrified
+C07 (terrified) [distress]: Don't. Don't go round. Don't — call someone. Please call someone. She's on the floor. She's on the kitchen floor.
+choice "Nadia is shaking so hard her teeth are knocking."
+- "Call 911 and hold on to her." {rel.C07 += 1; community += 1} -> w_call
+- "Run round the back to see if Ruth needs help." -> w_run
+
+node w_call
+narr: You call. You give the address. Your own voice sounds very calm and very far away, like someone reading a weather report.
+narr: You keep one hand on Nadia's arm the whole time. She doesn't seem to notice, and she doesn't let go.
+goto arrive
+
+node w_run
+narr: You get to the corner of the house. You see the porch, the door, the glass. You see one green cardigan sleeve on the kitchen tiles, past the door, and your body decides for you, and you are back at the gate holding the fence.
+think: She's past helping. You knew it from Nadia's face. You had to see it anyway, and now you have.
+narr: You call 911 with hands that won't work. Nadia sits down on the kerb as if someone has cut her strings.
+goto arrive
+
+node sleep_in
+narr: You turn over. You sleep the good, heavy sleep of a Friday.
+wait 1.2
+narr: At 7:20 you are woken by sirens. Not passing on Linden. Here. On Juniper Way. Stopping.
+music grief
+scene street morning clear
+narr: You go out in a coat over your pyjamas. Two police cars and an ambulance with its doors open and nobody hurrying to it. A uniformed officer is unrolling yellow tape across Ruth's front path, between the hydrangeas.
+enter C07 near walk terrified
+narr: Nadia Kessler is sitting on the kerb in her walking shoes with a foil blanket round her shoulders, staring at the hydrangeas.
+C07 (terrified) [distress]: I knocked. For our walk. She didn't answer, so I went round the back, and — the door. The glass. She was on the floor. Ruth was on the floor.
+goto arrive
+
+node arrive
+prop police_tape on
+prop police_car on
+checkpoint
+narr: By eight the street is full of people in dressing gowns standing on their own lawns, not crossing the road, as if the tape runs across all of Juniper Way.
+enter C01 walk walk shocked
+narr: Marisol Vance comes down the pavement at a run in a T-shirt and leggings, hair still wet, and kneels in front of Nadia without asking anybody anything.
+C01 (shocked) [distress]: Nadia. Nadia, it's Mari. Look at me. Breathe with me — in, two, three. Good. You're cold. You're in shock. That's okay. That's your body doing its job.
+C01 (sad) [speaking]: Theo just woke me. I didn't — I didn't hear a thing. Oh God. Ruth.
+narr: She takes off her own cardigan and puts it round Nadia over the foil, and rubs her back in slow circles, and she is very, very good at this.
+goto m_menu
+
+node m_menu
+choice "Marisol is kneeling at the kerb with Nadia."
+- "Look at Marisol's hands." [!flag.e5hand] {flag.e5hand = true} -> m_hand
+- "Look at the hydrangeas by the gate." [!flag.e5hyd] {flag.e5hyd = true} -> m_hyd
+- "Ask Marisol if she heard anything last night." -> m_ask
+
+node m_hand
+narr: Her right hand, on Nadia's back. Across the palm, a fresh cut, closed with three white steri-strips, the skin around it pink and new.
+evidence ev_mari_cut
+think: It's nothing. Nurses cut themselves. It's a nurse's hand.
+goto m_menu
+
+node m_hyd
+narr: Somebody has stepped on the hydrangeas by the gate. A whole stem is broken, the big blue head lying on the path, already being stepped around by an officer with a clipboard.
+narr: The sign is still standing. PLEASE DON'T PICK. I MEAN IT.
+goto m_menu
+
+
+node m_ask
+set flag.e5hand = false; flag.e5hyd = false
+C01 (sad) [look_away]: Nothing. I was off since Monday — three nights in a row before that, so I was dead to the world. Slept right through it. Theo had to shake me.
+evidence ev_mari_offshift
+C01 (worried) [speaking]: Did you? Hear anything? You're closer than us. Did you see anybody?
+choice "Marisol is watching you over Nadia's shoulder."
+- "“I heard glass, around midnight. I thought it was nothing.”" {mariSuspects += 1; flag.toldMariGlass = true} -> ma_glass
+- "“I didn't hear a thing either.”" -> ma_nothing
+- "“I'll tell the police whatever I know.”" {mariSuspects += 1} -> ma_police
+
+node ma_glass
+C01 (shocked) [listening]: Around midnight. God. If you'd — no. No. Don't do that to yourself. You couldn't have known. Nobody could have known.
+C01 (sad) [speaking]: Tell the police. Tell them everything. Even the stuff you think is nothing. Especially that.
+goto ma_after
+
+node ma_nothing
+C01 (relieved) [speaking]: No. Of course not. Who would. It's a quiet street. It was a quiet street.
+goto ma_after
+
+node ma_police
+C01 (neutral) [speaking]: Good. Good. That's the right thing. They'll want to talk to everyone. They'll want to talk to Mateo, I bet you anything. That car up and down all night.
+goto ma_after
+
+node ma_after
+C01 (gentle_smile) [leave]: I'm taking her inside. Into mine. Tea and sugar and a blanket and nobody asking her anything. Theo — Theo, get the door.
+exit C01 walk
+exit C07 walk
+goto noon
+
+node noon
+scene street afternoon clear
+prop police_tape on
+prop police_car on
+card "Friday" "Afternoon"
+narr: The afternoon is wrong. The sun is out. The sprinklers come on at two, on their timers, on every lawn, and water the grass round the police car.
+narr: A detective takes your statement on your own porch: Det. Ines Garrow, Calloway PD. Fifties, grey suit, tired eyes, a voice that has been patient with a great many people.
+voice GARROW: You were asleep at midnight? Anything at all. A car, a voice, a door. People leave things out because they think they're silly.
+choice "What do you tell her?"
+- "Everything: the glass, the lamp, the washing machine, the police car." [flag.sawLamp] {flag.toldGarrowNight = true} -> g_all
+- "The sound of glass at 11:56, and the police car at 12:40." {flag.toldGarrowNight = true} -> g_some
+- "“I didn't hear anything. I'm sorry.”" -> g_none
+
+node g_all
+voice GARROW: A light on the path. A washer at quarter past twelve. Okay. That's — okay. Thank you. That's more than the rest of the street put together.
+narr: She writes it down in a small notebook with a pencil, and looks at you for a second longer than she needs to, and gives you a card. GARROW. A direct line. A mobile number added by hand.
+goto g_after
+
+node g_some
+voice GARROW: Glass at 11:56. The patrol at 12:40 was ours — a hang-up call from this address. Nobody answered the door. They saw nothing. That's going to be a hard sentence for somebody to live with.
+narr: She gives you her card. GARROW. A direct line. A mobile number added by hand.
+goto g_after
+
+node g_none
+voice GARROW: Okay. If anything comes back to you, ring me. Things come back. Usually at three in the morning.
+narr: She leaves her card in your mailbox. GARROW. A direct line.
+goto g_after
+
+node g_after
+inspect clipboard "Det. I. Garrow — Calloway Police Department — Investigations"
+enter C11 walk walk worried
+narr: Lena Hart is on the pavement with her phone out and her running clothes swapped for a blazer that doesn't fit her mood.
+C11 (worried) [speaking]: Hey. You okay? Stupid question. Nobody's okay. I've been on the phone to the station all morning. I knew her. Everybody knew her.
+choice "Lena looks like she's been crying and working at the same time."
+- "“What are the police saying?”" -> l_police
+- "“Are you writing about this?”" -> l_writing
+- "“I can't talk about it. Sorry.”" -> l_no
+
+node l_police
+C11 (neutral) [speaking]: Off the record? They think burglary. Back door, glass broken, her purse and her laptop gone.
+C11 (confused) [look_away]: But — her jewellery's on the dresser. Her mother's rings. The TV's a new one. My source said the guy took a laptop and a purse and walked past a TV. Who walks past a TV?
+evidence ev_nothing_taken
+goto l_quote
+
+node l_writing
+C11 (sad) [speaking]: I have to. It's my street. If I don't, someone from Columbus will, and they'll spell her name wrong and call it "a quiet suburb", like that means anything.
+goto l_quote
+
+node l_no
+C11 (gentle_smile) [listening]: That's fair. That's completely fair. I'm sorry. I'll leave you alone.
+exit C11 walk
+goto evening
+
+node l_quote
+C11 (neutral) [hold]: Could I quote you? Not your name. Just "a neighbour". Something about who she was.
+choice
+- "“She put up signs to protect her flowers. She meant every one of them.”" {rel.C11 += 1} -> l_q_yes
+- "“No. Leave me out of it.”" -> l_q_no
+
+node l_q_yes
+memory lena_quote "You gave Lena a quote about Ruth's signs. She promised not to use your name."
+C11 (sad) [speaking]: That's perfect. That's — her. Thank you. I won't use your name. I promise.
+exit C11 walk
+goto evening
+
+node l_q_no
+C11 (neutral) [speaking]: Okay. Understood.
+exit C11 walk
+goto evening
+
+node evening
+scene street evening clear
+prop police_tape on
+card "Friday" "Evening"
+music off
+narr: The police have gone except for one car at the end of the street. Somebody has propped a candle in a jar by the hydrangeas. By seven there are nine.
+examine "Juniper Way, the evening after."
+- hydrangeas "The candles" -> e_candles
+- door "The tape at the side of No. 7" -> e_tape
+- street_far! "Walk to the end of the street" -> e_dom
+
+node e_candles
+narr: Nine candles. A card in Nadia's handwriting: FOR R., WHO WAS RIGHT ABOUT EVERYTHING. A bunch of supermarket roses still in their plastic, which Ruth would have hated, and a single hydrangea head in a glass of water, which she would have allowed.
+goto e_hub
+
+node e_tape
+narr: The side path to Ruth's back garden is taped, and an officer is standing at the far end of it with a phone, but from the creek path at the back, behind the gardens, you could see over her fence.
+choice
+- "Walk round to the creek path and look over the fence." -> e_fence
+- "Leave it. It's not yours to look at." -> e_hub
+
+node e_fence
+narr: The creek path in the dusk, the playground lamp starting to buzz. Ruth's fence is low at the back, hydrangeas along it too, because of course.
+narr: Her back door stands open into a lit kitchen full of people in white suits. The glass from the door panel is on the porch boards. On the outside. A bright fan of it across the boards and down onto the step.
+think: Outside. If someone broke in, wouldn't it be — inside? On the kitchen floor?
+evidence ev_glass_outside
+think: You don't know anything about glass. You're upset. Everyone's upset.
+goto e_hub
+
+node e_hub
+examine "Juniper Way, the evening after."
+- hydrangeas "The candles" -> e_candles
+- door "The tape at the side of No. 7" -> e_tape
+- street_far! "Walk to the end of the street" -> e_dom
+
+node e_dom
+prop police_car on
+enter C04 lawn walk angry
+enter C10 near walk frightened
+narr: At No. 16, the last police car is parked across Dom Castellano's driveway. Two officers are leaving. Mateo stands on the step with his arms wrapped round himself like he's cold, though it's sixty-five degrees.
+C04 (angry) [arms_crossed]: Of course. Of course they came here first. A woman gets robbed on this street and the first door they knock on is the kid with the car.
+C10 (frightened) [nervous]: I was home. I told them. I was home all night.
+narr: Dom looks at his nephew for half a second too long. Then he looks away.
+choice "Dom notices you watching."
+- "“That's not fair on him. I'll say so if anyone asks.”" {rel.C10 += 1; rel.C04 += 1; community += 1} -> dm_fair
+- "“They're talking to everyone. It's just routine.”" -> dm_routine
+- "Keep walking." -> dm_walk
+
+node dm_fair
+C04 (irritated) [speaking]: Yeah? Good. Say so loud. Say so to Celeste, she's the one who rang them.
+C10 (sad) [look_away]: Thanks. Seriously. Nobody says that.
+goto dm_after
+
+node dm_routine
+C04 (skeptical) [speaking]: Routine. Sure. Routine is they look at the brown kid with the loud car and then they look really hard.
+goto dm_after
+
+node dm_walk
+narr: You keep walking. Behind you, Dom says something low and furious in Spanish, and Mateo says "I know," over and over.
+goto dm_after
+
+node dm_after
+exit C04 door
+exit C10 door
+goto night
+
+node night
+scene home.kitchen night clear
+music grief
+narr: You don't eat. At ten there's a knock at the kitchen door, and it's Arthur, in his coat, holding a bottle of something brown by the neck.
+enter C12 doorway door sad
+C12 (sad) [hold]: I'm sorry. I didn't want to sit in that house with June. June's crying and I'm being useless at her. I thought I'd be useless at you instead, for a change.
+choice
+- "Get two glasses." {rel.C12 += 1} -> ar_glass
+- "“She asked me to witness something. At nine. This morning.”" {rel.C12 += 1} -> ar_nine
+
+node ar_glass
+narr: You get two glasses. He pours an inch in each, and doesn't drink his, and holds it.
+C12 (sad) [speaking]: Thirty years she was my client. Wills, deeds, a fight with the county about a tree. She paid every invoice the day it arrived, with a note correcting my grammar.
+goto ar_after
+
+node ar_nine
+C12 (shocked) [listening]: Witness. A statement. Nine o'clock today.
+C12 (sad) [look_away]: Then she'd decided. She'd decided to do it.
+narr: He doesn't say what. He looks at the glass in his hand like it's a question he's been asked under oath.
+set flag.arthurKnowsStatement = true
+goto ar_after
+
+node ar_after
+C12 (neutral) [speaking]: There are things I'm not permitted to say. Even now. Especially now. I've told the detective that I represented her. That's all the law lets me say, and I've said it.
+C12 (sad) [speaking]: The law is very sure of itself at ten o'clock at night. I'm less sure of it than I was yesterday.
+C12 (gentle_smile) [leave]: Lock your back door. Lift, then turn. I'm sorry. I'm going to keep saying that to people for some time.
+exit C12 door
+card "Friday 18 September" "Ruth Ellery, 66."
+end

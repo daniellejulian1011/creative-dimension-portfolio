@@ -12,6 +12,61 @@
       "examines": 4,
       "puzzles": 0,
       "evidence": 0
+    },
+    {
+      "id": "E02",
+      "nodes": 37,
+      "lines": 85,
+      "words": 1663,
+      "choices": 7,
+      "options": 20,
+      "examines": 2,
+      "puzzles": 0,
+      "evidence": 0
+    },
+    {
+      "id": "E03",
+      "nodes": 42,
+      "lines": 73,
+      "words": 1458,
+      "choices": 9,
+      "options": 23,
+      "examines": 2,
+      "puzzles": 1,
+      "evidence": 0
+    },
+    {
+      "id": "E04",
+      "nodes": 29,
+      "lines": 71,
+      "words": 1608,
+      "choices": 7,
+      "options": 17,
+      "examines": 1,
+      "puzzles": 0,
+      "evidence": 0
+    },
+    {
+      "id": "E05",
+      "nodes": 39,
+      "lines": 79,
+      "words": 1772,
+      "choices": 10,
+      "options": 25,
+      "examines": 2,
+      "puzzles": 0,
+      "evidence": 4
+    },
+    {
+      "id": "E06",
+      "nodes": 31,
+      "lines": 70,
+      "words": 1628,
+      "choices": 7,
+      "options": 20,
+      "examines": 0,
+      "puzzles": 0,
+      "evidence": 3
     }
   ]
 }
