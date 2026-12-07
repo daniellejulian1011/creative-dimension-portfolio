@@ -1,0 +1,267 @@
+episode E16 "Strangers"
+season 3
+day "Saturday 17 October"
+summary "A month since Ruth. Theo can't hold it any longer, Celeste is asked about the career she left, and Graham finally says where he really was."
+
+node start
+scene street morning overcast
+music off
+card "Episode 16" "Strangers"
+narr: Saturday the seventeenth. A month, to the day. Somebody — June, you think — has tied a blue ribbon round every hydrangea stem outside No. 7. The flowers have gone papery and violet and nobody has cut them.
+enter C02 walk walk withdrawn
+narr: Theo is on your path before you've finished your coffee. He hasn't brought the binoculars. You've never seen him outside without them.
+if has(ev_theo_timeline) -> theo_known else theo_new
+
+node theo_new
+C02 (withdrawn) [look_away]: Can I tell you something? I tried to tell you at the dinner and I couldn't. I've been carrying it like — I don't know what like. Like a bird in a box.
+if rel.C02 >= 1 -> theo_tells else theo_cant
+
+node theo_tells
+C02 (worried) [speaking]: The Thursday. Ruth's night. I got home about half twelve, from Jake's. The washer was going. She never does laundry at night. Never. She says it sounds like a heart attack.
+C02 (frightened) [nervous]: And then the next Tuesday — Nadia's night — she left for a seven o'clock shift at eight. She's never late. She's never been late for anything in her life.
+evidence ev_theo_timeline
+goto theo_choice
+
+node theo_cant
+C02 (sad) [look_away]: No. Sorry. I can't. Not to — I'm sorry. Forget I came.
+exit C02 walk
+goto noon
+
+node theo_known
+C02 (frightened) [speaking]: You remember the laundry thing. The thing I said. I asked her. I asked her where she was, on the Tuesday. She didn't say no. She said, "Do you really want to be a person who asks me that?"
+C02 (crying) [distress]: And I said no. I said no. I said sorry. I apologised to her. What's wrong with me?
+goto theo_choice
+
+node theo_choice
+choice "Theo is shaking. He's looking at you like you might know what a person does next."
+- "“Nothing's wrong with you. You love her. That's not the same as being blind.”" {rel.C02 += 1} -> th_love
+- "“Theo, you might have to tell Garrow what you told me.”" {flag.askedTheoGarrow = true} -> th_garrow
+- "“Stay at Jake's for a few nights. Please.”" {rel.C02 += 1; flag.theoAway = true} -> th_jake
+
+node th_love
+C02 (sad) [listening]: Not the same as being blind. Yeah. I'm — I'm trying not to be blind. It's so much easier being blind.
+goto theo_after
+
+node th_garrow
+C02 (frightened) [startled]: Garrow. Tell the police. About my sister. About laundry and being late for a shift.
+C02 (withdrawn) [arms_crossed]: It's not evidence. It's laundry. They'd laugh at me. Or worse — they wouldn't laugh.
+C02 (sad) [look_away]: Not yet. I can't — not yet. Ask me again. Maybe ask me again.
+goto theo_after
+
+node th_jake
+C02 (confused) [listening]: Jake's. Why? Why would — oh.
+C02 (frightened) [look_away]: You think I'm — no. She wouldn't. Not me. She raised me.
+narr: But he doesn't say no. He says he'll ask Jake. He says it twice.
+goto theo_after
+
+node theo_after
+exit C02 walk
+checkpoint
+goto noon
+
+node noon
+enter C04 lawn walk neutral
+narr: At noon Dom's van pulls up, and the silver car behind it. Mateo gets out of the car with a duffel bag and stands on the pavement looking at the street as if he's not sure it's the right one.
+enter C10 near walk withdrawn
+if flag.mateoToGarrow -> mt_back_good else mt_back
+
+node mt_back_good
+C10 (relieved) [speaking]: The receipts thing. Garrow called me back. She went through every screenshot with me for two hours. At the end she said, "Thank you, Mr. Castellano." Mister. First time a cop's called me mister.
+C04 (gentle_smile) [arms_crossed]: He's back. For good. They said he's "not a focus". That's cop for sorry.
+choice "Mateo looks at you, then at the ground."
+- "“Welcome home.”" {rel.C10 += 1; community += 1} -> mb_welcome
+- "“You did the hard thing. You told the truth.”" {rel.C10 += 1} -> mb_truth
+
+node mb_welcome
+C10 (embarrassed) [nervous]: Okay, don't. I'll cry on the street. I've cried enough this month to wash the car.
+goto mb_after
+
+node mb_truth
+C10 (sad) [look_away]: The hard thing. Yeah. I told her I lied. She said, "Everyone lies to me, son. You're the first one this month who came back to fix it."
+goto mb_after
+
+node mt_back
+C10 (withdrawn) [look_away]: I'm back. My aunt says I can't hide in Springfield forever. Watch me. No — I'm back. Whatever.
+C04 (neutral) [speaking]: He's back. People can look. He's done nothing. Let them look.
+choice "Dom has his hand on Mateo's shoulder."
+- "“Good. This is your street too.”" {rel.C10 += 1; rel.C04 += 1} -> mb_after
+- "Nod and keep walking." -> mb_after
+
+node mb_after
+exit C10 door
+exit C04 door
+goto afternoon
+
+node afternoon
+scene street afternoon overcast
+card "Saturday" "Afternoon"
+enter C03 lawn walk irritated
+narr: Celeste is standing at the end of her drive with her arms folded, apparently waiting for you specifically.
+if flag.lenaCeleste -> ce_angry else ce_normal
+
+node ce_angry
+C03 (angry) [arms_crossed]: Lena Hart rang me last night to ask why I left nursing. In her reporter voice. I wonder where she got the idea.
+C03 (irritated) [speaking]: Do you have any idea what it's like to have a twelve-year-old career dug up on a phone call at nine p.m. by a girl who covers pumpkins?
+choice "Celeste is furious, and underneath it, frightened."
+- "“I'm sorry. I shouldn't have sent her to you.”" {rel.C03 += 1} -> ce_sorry
+- "“Why did you leave, Celeste?”" -> ce_why
+
+node ce_sorry
+C03 (withdrawn) [look_away]: No. You shouldn't. But — fine. Fine. Since it's out.
+goto ce_why
+
+node ce_normal
+C03 (neutral) [speaking]: You've been talking to everyone. I'm told. Imogen, Simon, Mateo. The whole street's your confessional. I suppose it's my turn.
+choice "Celeste is waiting."
+- "“Why did you leave nursing, Celeste?”" -> ce_why
+- "“I'm only trying to understand what happened.”" -> ce_understand
+
+node ce_understand
+C03 (skeptical) [arms_crossed]: Aren't we all. The police are "understanding". The Ledger's "understanding". You're understanding. And still nobody understands anything.
+goto ce_why
+
+node ce_why
+C03 (withdrawn) [hold]: I was a nurse for nine years. Calloway General. I left in 2014. I haven't touched a chart in twelve years, darling. I sell houses.
+evidence ev_celeste_left
+C03 (sad) [speaking]: I left because I made a mistake with a dose — the wrong decimal place, at four in the morning, on a double — and a man nearly died. He didn't. I reported myself. They were very kind. I couldn't stand the kindness, so I left.
+C03 (neutral) [look_player]: So if you're wondering whether the woman who knows her way round a hospital is me — no. I can't even take an aspirin without reading the box three times.
+choice "Celeste is looking at you very directly."
+- "“Thank you for telling me.”" {rel.C03 += 1} -> ce_thanks
+- "“Then who on this street does know their way round a hospital?”" {flag.celesteThinks = true} -> ce_who
+
+node ce_thanks
+C03 (relieved) [relaxed]: You're welcome. Don't tell Graham I cried. I didn't cry. My eyes did something. It's allergies. It's October.
+goto ce_after
+
+node ce_who
+narr: Celeste looks down the street. Not at anyone's house. At the Vances' side passage, and the shed with its light, and the car in the drive.
+C03 (withdrawn) [look_away]: I don't know. I told someone about Nadia's notebook, in confidence, because I thought they could help. I keep thinking about that. I keep thinking about who I told.
+C03 (frightened) [speaking]: I'm not going to say a name. I've said enough names this month. Look where it got Mateo.
+set flag.celesteDoubts = true
+goto ce_after
+
+node ce_after
+exit C03 door
+goto evening
+
+node evening
+scene street evening fog
+card "Saturday" "Evening"
+music unease
+narr: At seven the dark blue sedan backs out of No. 12, but it doesn't turn toward the highway. It goes the short way, to the end of the street, and down the gravel track to the park lot at the creek end.
+narr: It stops. The lights go off. Nobody gets out.
+choice "Graham is sitting alone in his car in the park lot."
+- "Walk down and knock on his window." [flag.parkCar || flag.grahamOpening] -> gr_walk
+- "Leave him. Everyone's allowed to sit in a car." -> gr_leave
+
+node gr_leave
+narr: You leave him. From your bedroom window, later, you can see the faint glow of his phone in the dark of the car, for nearly an hour. Then the lights, and the car, coming slowly home.
+goto night
+
+node gr_walk
+scene street night fog
+enter C08 far walk withdrawn
+narr: He's sitting with both hands on the wheel. When you knock, he jumps, and then he winds the window down, and then he just looks at you, the way a man looks at a doctor who has come in holding the results.
+C08 (withdrawn) [look_away]: Of course it's you. Of course. You've been looking at my car all week.
+if flag.grahamRattled && rel.C08 < 1 -> gr_closed else gr_open
+
+node gr_closed
+C08 (angry) [arms_crossed]: I have nothing to say to you. I've told the police where I was. Go home. Please. Please just go home.
+narr: He winds the window up. You stand in the fog by the car for a while, and then you go home, and the car doesn't move for a long time.
+exit C08 walk
+goto night
+
+node gr_open
+choice "Graham's hands are white on the steering wheel."
+- "“You were here that night, weren't you? Not at a meeting. Here.”" -> gr_here
+- "“I'm not going to tell Celeste about the casino. I just need to know what you saw.”" {rel.C08 += 1} -> gr_casino
+
+node gr_here
+C08 (frightened) [startled]: I — yes. Yes. Here. I parked here at — at two minutes to midnight. I'd been at the casino. Out at the county line. I'd lost — a sum. A large sum. I didn't want the car in the drive waking Celeste.
+goto gr_tells
+
+node gr_casino
+C08 (sad) [listening]: The casino. Yes. You've known since the scratch card. You never said. I've been waiting for a month for somebody to say.
+goto gr_tells
+
+node gr_tells
+C08 (withdrawn) [speaking]: I sat here, like this, deciding how to lie to my wife. And I saw — I saw a woman. Pale scrubs. She came off the creek path, from the bench end, walking fast, and she cut through toward the side yard of the — of the Vance house.
+C08 (frightened) [look_away]: I thought: a nurse coming off shift. Nothing to do with anything. I thought that for a whole day. And then I heard about Ruth, and I thought — and I couldn't say anything, because I'd have to say why I was sitting in a car in the dark at midnight instead of at home.
+evidence ev_graham_sighting
+C08 (crying) [distress]: A month. I've let them put Mateo's name in the paper for a month because I didn't want my wife to know I'd lost eleven thousand dollars on a roulette table. What kind of man does that? What kind of man?
+choice "Graham is crying in his car in a gravel lot."
+- "“The kind who can still fix it. Tell Garrow. Tell Celeste.”" {rel.C08 += 1; flag.grahamToGarrow = true} -> gr_fix
+- "“Did you see her face?”" -> gr_face
+- "“You've done enough damage. I'll tell them myself.”" {rel.C08 -= 1} -> gr_hard
+
+node gr_fix
+C08 (sad) [listening]: Tell Celeste. Yes. I'll tell Celeste first. Then the police. In that order. The police will be easier.
+goto gr_after
+
+node gr_face
+C08 (withdrawn) [look_away]: No. It was dark and she was fast and her hair was tied back. Pale scrubs. A woman. Walking like she knew exactly where she was going.
+C08 (frightened) [speaking]: I didn't see her face. I want that understood. I didn't see her face, and I'm not going to say a name for a face I didn't see.
+goto gr_after
+
+node gr_hard
+C08 (crying) [hold]: Yes. Yes. You should. You should do that. I'm a coward. I'm a vice principal and a coward. Those are, it turns out, very compatible.
+goto gr_after
+
+node gr_after
+exit C08 walk
+goto night
+
+node night
+scene home.kitchen night fog
+music off
+if mariSuspects >= 3 -> mari_visit else night_end
+
+node mari_visit
+sfx door_knock
+narr: Ten-thirty. A knock at the back door. Not the front. The back, where the latch sticks, where the glass panel is.
+enter C01 doorway door gentle_smile
+C01 (gentle_smile) [greet]: Hey. Sorry. I saw your light. I'm going in for nights and I thought — I don't know. I thought I'd see how you're doing. Everybody's checking on everybody now. It's that kind of street.
+C01 (neutral) [look_player]: You've been talking to everyone lately. Simon. Imogen at four in the morning. Graham in a car park. That's kind of you. People need someone to talk to.
+narr: She's smiling. She's standing in your kitchen doorway with her bag on her shoulder and her lanyard on, exactly the way she stood at the kerb with Nadia, a month ago, being very, very good at this.
+choice "Marisol is in your doorway. The latch is behind her."
+- "“Just being a neighbour. Like you said. Everyone checks on everyone.”" -> mv_light
+- "“Where were you on the night Nadia died, Marisol?”" {mariSuspects += 2; flag.challengedMari = true} -> mv_challenge
+- "“I'm tired, Marisol. Good night.”" -> mv_tired
+
+node mv_light
+C01 (gentle_smile) [relaxed]: Right. Exactly. Exactly.
+C01 (neutral) [speaking]: Just — be careful who you sit in cars with, that's all. Not everyone on this street is as nice as they look. Lock your back door. Lift, then turn.
+exit C01 door
+goto night_end
+
+node mv_challenge
+narr: The smile doesn't go. That's the worst part. It stays exactly where it is, and something behind it moves, the way a curtain moves when someone steps back from a window.
+C01 (neutral) [speaking]: At work. Like I told Garrow. Like I told Theo. Like I'll tell anyone who asks, because it's true.
+C01 (gentle_smile) [look_player]: You're tired. You're grieving. You found her, didn't you — or you were there. That does things to people. I see it all the time. People start seeing patterns in the wallpaper.
+C01 (neutral) [leave]: Get some sleep. I mean that as a nurse.
+exit C01 door
+think: She said "found her". You never told her you went down the bank. You're almost sure you never told her.
+goto night_end
+
+node mv_tired
+C01 (gentle_smile) [leave]: Of course. Of course you are. Good night. Lock up behind me.
+exit C01 door
+narr: You lock up behind her. You stand with your hand on the latch for a long time after you hear her car go.
+goto night_end
+
+node night_end
+narr: You sit at the kitchen table with your notebook out of the bread bin. You write it down, because writing it down is the only way it stops moving.
+if has(ev_graham_sighting) -> reflect_full else reflect_short
+
+node reflect_short
+think: Pale figures, pale coats, pale scrubs. Half the street owns something pale. June said so. You keep writing the same words in different orders and they keep coming out the same.
+think: Somebody on this street saw something that night and is still keeping it. You can feel it, the way you can feel someone holding their breath in the next room.
+card "Saturday 17 October" "A month."
+end
+
+node reflect_full
+think: A woman in pale scrubs, from the bench end, toward the Vance side yard, at 11:58. June's pale figure on the path at 11:55. Two people who never compared notes.
+think: A woman's voice in Ruth's kitchen at 11:52. A washer at quarter past twelve. A cut on a palm from a shift that wasn't worked.
+think: You know. You've known for a while. Knowing isn't the hard part. The hard part is that knowing isn't enough, on a street that loves her.
+card "Saturday 17 October" "A month."
+end

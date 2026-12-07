@@ -1,0 +1,233 @@
+episode E15 "The Things We Know"
+season 3
+day "Wednesday 14 October"
+summary "A dispatcher breaks a rule at four in the morning. A librarian has had a visitor. Theo asks his sister where she was."
+
+node start
+scene street night clear
+music off
+card "Episode 15" "The Things We Know"
+narr: 4:10 a.m. You're on your porch in a coat, because you said you would be, because Imogen asked. The street is so quiet you can hear the creek.
+narr: Her car pulls in at No. 3. She sits in it for a while with the engine off. Then she gets out and walks to your gate with a folded sheet of paper in her hand, and stops there, as if the gate were a line on the floor.
+enter C09 near walk withdrawn
+C09 (withdrawn) [hold]: I printed something I'm not allowed to print. I've been carrying it round for two shifts. It's burning a hole in my fleece.
+if rel.C09 >= 2 -> trusted else wary
+
+node wary
+C09 (suspicious) [arms_crossed]: Before I give you this. Tell me why. Tell me why you, and not the Ledger and not the HOA phone tree. Why should I lose my job for you?
+choice "Imogen is holding the paper against her chest."
+- "“Because you can't carry it alone any more, and I'm not going to put it in a newspaper.”" {rel.C09 += 1} -> wary_ok
+- "“Because two women are dead and you heard one of them die.”" -> wary_hard
+- "“You shouldn't. Keep your job. Give it to Garrow.”" {rel.C09 += 1} -> wary_garrow
+
+node wary_ok
+C09 (sad) [listening]: Yeah. That's — yeah. That's the only reason that works. Okay.
+if rel.C09 >= 2 -> trusted else wary_no
+
+node wary_hard
+C09 (angry) [arms_crossed]: I know that. I know that better than anybody alive. You don't get to say it to me like it's an argument.
+goto wary_no
+
+node wary_garrow
+C09 (gentle_smile) [look_away]: Garrow has it. Garrow's had it for a month. I'm not telling you anything the police don't know. I'm telling you because the police know it and nothing's happening.
+if rel.C09 >= 2 -> trusted else wary_no
+
+node wary_no
+narr: She looks at you a long time. Then she folds the paper smaller and puts it back in her fleece.
+C09 (withdrawn) [leave]: Not yet. I'm sorry. I'm not there. Maybe I'm never there. Go to bed, porch person.
+exit C09 walk
+goto morning
+
+node trusted
+narr: She holds the paper out over the gate. You take it. Her hand is cold.
+inspect receipts "CALLOWAY COUNTY 911 — CAD EVENT 0917-2352-0441 — RCVD 23:52:14 — DUR 0:09 — ANI/ALI: LANDLINE, 7 JUNIPER WAY, ELLERY R. — OPEN LINE, NO VERBAL CONTACT W/ CALLER. BACKGROUND: FEMALE VOICE (NOT CALLER?) — ‘RUTH — PLEASE.’ — DISC. — CALLBACK 23:53 NO ANS — UNIT 14 DISP 00:31 — ARR 00:40 — NO ANS AT DOOR, NO SIGNS OF DISTURBANCE FRONT. 00:41 NOTE: VEH PARKED PARK LOT (CREEK END), UNOCC., SEDAN, DK BLUE, PART PLATE ...7GW. CLR 00:44."
+evidence ev_dispatch_log
+if has(ev_911_voice) -> trusted2 else tell_voice
+
+node tell_voice
+C09 (withdrawn) [speaking]: The line in the middle. "Female voice, not caller." That's me. I typed that. I heard a woman say "Ruth — please." Not Ruth. Another woman. Like she was asking Ruth to be reasonable.
+evidence ev_911_voice
+goto trusted2
+
+node trusted2
+C09 (sad) [speaking]: Nine seconds. That's what a life is, on my screen. Nine seconds and a line of capitals. We sent a car. They knocked on the front. They didn't go round the back. Nobody goes round the back at midnight.
+C09 (neutral) [look_away]: Read the bottom. Twelve forty-one. A car in the park lot at the creek end. Dark blue sedan, nobody in it. They wrote it down and drove away. It's nothing. It's probably nothing.
+think: Dark blue sedan. Partial plate, seven-G-W. You've seen a dark blue sedan reverse out of a drive on this street, in a good suit, on a Thursday afternoon, toward the highway.
+set flag.parkCar = true
+choice "Imogen is already stepping back from the gate."
+- "“Thank you. I know what this costs.”" {rel.C09 += 1} -> im_thanks
+- "“Would you tell Garrow you gave me this? So it's on record?”" -> im_record
+- "“The car in the lot. Do you know whose it is?”" -> im_car
+
+node im_thanks
+C09 (gentle_smile) [relaxed]: You don't. But you're the first one to say it like you're trying to. Good night. Good morning. Whichever.
+goto im_after
+
+node im_record
+C09 (frightened) [startled]: On record. Me. The dispatcher who leaked a CAD printout to a neighbour. That's my whole career on one sheet of paper.
+C09 (withdrawn) [look_away]: Ask me again when it's over. If it's ever over. I'll say yes, probably. Probably I'll say yes.
+set flag.imogenRecord = true
+goto im_after
+
+node im_car
+C09 (neutral) [speaking]: Plates aren't my department. I'm the one who types them. But you live here. You've got eyes. Look at the cars on this street, and look at which way they go at night.
+goto im_after
+
+node im_after
+exit C09 walk
+goto morning
+
+node morning
+scene street morning clear
+card "Wednesday" "Morning"
+music juniper_theme
+narr: You don't go back to bed. At six, in the first grey light, you walk the creek path end to end, because you've started to need to see things for yourself.
+narr: The bench, with a bunch of supermarket flowers zip-tied to the armrest and a laminated photo of Nadia at the piano. The reeds below it, flattened in one place and already standing up again.
+narr: The playground. The lamp, off now, just a lamp. The storm drain at the kerb, iron and leaves and the loud creek underneath.
+narr: And past it, the little gravel park lot at the creek end, where nobody ever parks, because it's the far side of everything. Three spaces. A bin. A sign about dogs.
+think: Park here, and you're thirty seconds from the back of every garden on Juniper Way, and nobody on the street hears your engine.
+think: Park here at midnight, and you'd walk home along the creek path. Past the playground. Past the bench. Past the backs of all the houses, with their kitchens and their back doors.
+enter C06 walk walk worried
+narr: At half past eight Simon stops at your gate on his way to open the library. He's walking faster than usual, and he's holding his bag in front of him instead of over his shoulder.
+C06 (worried) [greet]: Can I — sorry. Can I tell you something odd? I keep a list of odd things. This is on the list.
+C06 (neutral) [speaking]: Marisol came into the library yesterday. She's never been in. Not once in three years. She said Nadia's sister wanted to know if Nadia had any outstanding fines. Which is a strange thing to want to know.
+C06 (worried) [look_away]: And then she asked if Nadia ever used the scanner. Whether the library "keeps anything". I said we keep everything, it's a library. I said it as a joke. She didn't laugh.
+choice "Simon is clutching his bag."
+- "“Simon, don't tell anyone about the copy. Anyone. Even Marisol.”" {rel.C06 += 1; flag.simonCautioned = true} -> si_caution
+- "“What did you tell her?”" -> si_told
+- "“It's probably nothing. People do strange things in grief.”" -> si_nothing
+
+node si_caution
+C06 (confused) [listening]: Even Marisol? She's — she's a nurse. She brought me lasagne. She's the only person who's ever brought me lasagne.
+C06 (worried) [nervous]: Okay. Okay. I won't. I'm very good at not telling people things. People don't ask me things, mostly. It's a gift.
+goto si_after
+
+node si_told
+C06 (embarrassed) [speaking]: I said scanner records are confidential. Which they aren't, really — there aren't any records, it's a scanner. I said it in my library voice. She smiled and said, "Of course, Simon." She knows my name. I didn't know she knew my name.
+goto si_after
+
+node si_nothing
+C06 (relieved) [relaxed]: Probably. Yes. It's on the list, but most of the list is nothing. Most of the list is people who return books with bacon in them as bookmarks.
+goto si_after
+
+node si_after
+C06 (neutral) [leave]: I should open up. Nobody will come. I'll open anyway.
+exit C06 walk
+checkpoint
+goto afternoon
+
+node afternoon
+scene street afternoon clear
+card "Wednesday" "Afternoon"
+enter C08 lawn walk neutral
+narr: Graham Whitlock is washing his car in the drive of No. 12. He washes it every Wednesday, Celeste told you once, in the tone of someone describing a symptom.
+narr: It's a sedan. Dark blue. He's soaping the rear bumper with long, careful strokes, and you can read the plate from the pavement without trying.
+if flag.parkCar -> plate else gr_talk
+
+node plate
+inspect sedan "A dark blue sedan in the Whitlocks' drive. The plate ends 7GW."
+think: Seven-G-W. In the park lot at the creek end, at 12:41, on the night Ruth died. Nobody in it.
+goto gr_talk
+
+node gr_talk
+C08 (gentle_smile) [greet]: Afternoon. Don't mind me. Car-washing. It's very — it's a very orderly activity. You start at the top and you finish at the bottom and at the end something is clean.
+C08 (worried) [look_away]: There's not a lot of that, this month. Things you can finish.
+choice "Graham is pretending to inspect a wing mirror."
+- "“Graham — where do you park when you get home late? When you don't want to wake Celeste?”" [flag.parkCar] {flag.grahamRattled = true; rel.C08 -= 1} -> gr_park
+- "“The buffet out at the county line. Still restful?”" [rel.C08 >= 1] {rel.C08 += 1} -> gr_buffet
+- "“It looks very clean.”" -> gr_clean
+
+node gr_park
+narr: The sponge stops. Water runs off his wrist into his sleeve, and he doesn't notice.
+C08 (frightened) [startled]: I — the drive. I park in the drive. Where else would I — what an odd question.
+C08 (worried) [nervous]: Who's been — has someone said something? About my car? I've told the police where I was. I was at a meeting. I was home by — I was home.
+narr: He drops the sponge in the bucket, picks it up again, drops it again. He goes inside without finishing the bumper.
+exit C08 door
+goto lena
+
+node gr_buffet
+C08 (embarrassed) [look_away]: You remember that. Of course you do. Yes. The buffet. I've not been since — I've not been. I can't seem to drive out there now without thinking about what was happening here while I was eating crab legs.
+C08 (sad) [speaking]: That's a strange thing to say. Forget I said it. It's the soap. Soap makes me confessional. I'm told it's a known effect.
+set flag.grahamOpening = true
+goto gr_after
+
+node gr_clean
+C08 (gentle_smile) [relaxed]: Thank you. It's the only thing I'm good at, Celeste says. She says it as a joke. Mostly.
+goto gr_after
+
+node gr_after
+exit C08 door
+goto lena
+
+node lena
+enter C11 walk walk worried
+narr: Lena is at your gate before Graham's door has closed, with a coffee she holds out to you like a bribe, which it is.
+C11 (worried) [speaking]: My editor wants a name. Any name. He's got a theory about "the nurse on the street" because of the sedatives — don't look at me like that, I didn't print it, I said one source.
+C11 (neutral) [hold]: Is there a nurse on this street? Apart from the obvious one? Celeste used to be, she told me once at a party, and then told me to forget it. Who else?
+choice "Lena is holding out the coffee."
+- "“Don't print a profession. You'll hang it on the first nurse anybody can think of.”" {rel.C11 += 1} -> le_dont
+- "“Ask Celeste why she left nursing.”" {flag.lenaCeleste = true} -> le_celeste
+- "Take the coffee and say nothing." -> le_quiet
+
+node le_dont
+C11 (sad) [listening]: You're right. You're right, and my editor is going to put me on the pumpkin beat until I die. Okay. I'll hold. I'm holding. Look at me holding.
+goto le_after
+
+node le_celeste
+C11 (confused) [listening]: Celeste? Huh. She's on the HOA, she was at the bench search, she — okay. Okay, I'll ask. Carefully. As carefully as anybody's ever asked Celeste anything.
+goto le_after
+
+node le_quiet
+narr: You take the coffee. Lena watches you drink it. She's a good reporter: she knows exactly what it means that you took it and said nothing.
+C11 (neutral) [speaking]: Okay. Thanks for the silence. It's very informative.
+goto le_after
+
+node le_after
+exit C11 walk
+goto evening
+
+node evening
+scene street evening clear
+card "Wednesday" "Evening"
+music off
+narr: At dusk you're bringing the bins in, and you hear voices from the Vances' side passage, low and fierce. Theo. Marisol. You stop with your hand on the bin lid.
+choice "The voices carry in the cold air."
+- "Stay where you are and listen." {flag.overheardVances = true} -> listen
+- "Take the bins in. It's not yours to hear." -> no_listen
+
+node listen
+voice RADIO: — Calloway's weather tonight, clear and cold, first frost likely in low-lying areas —
+narr: Someone's radio, through an open window. Under it:
+narr: "— where were you, Mari? Last Tuesday. You left at eight for a seven o'clock shift. You never leave late. You're never late for anything."
+narr: "I told you. I was at work. Ask anyone. Ask the whole ER. What is this, Theo? What is this?"
+narr: "Nothing. It's nothing. It's the laundry. It's — that night, the laundry was going, and you never —"
+narr: "Theo. Stop. Look at me. I raised you. I sat up with you every night when Dad — look at me. Do you really want to ask me that? Do you really want to be a person who asks me that?"
+narr: A long silence. Then a door. Then nothing at all, except the radio, telling nobody about the frost.
+think: Do you really want to be a person who asks me that. Not: no. Not: how dare you. A question back. A choice handed to him, wrapped in everything she's ever done for him.
+goto night
+
+node no_listen
+narr: You take the bins in. You close your back door, lift-then-turn, and you put the radio on loud enough not to hear anything else, and you hate that you did it, and you leave it on.
+goto night
+
+node night
+scene home.kitchen night clear
+narr: Midnight. The kitchen table. You've started keeping it all in one place, a notebook of your own, from the drugstore, in a pack of three. Ruth would approve.
+narr: You put Thursday the seventeenth in order. Everything you know. Everything you've been told.
+puzzle p_timeline -> night_done
+
+node night_done
+think: 9:30, Ruth's message. 11:40, Mateo's car on his way to Fern Street. 11:52, an open line, a woman's voice. 11:55, June's pale figure on the path. 12:30, Theo home to a running washer.
+if flag.parkCar -> park else night_end
+
+node park
+think: And 12:41: a dark blue sedan in the park lot at the creek end, nobody in it. Someone who'd parked there to walk somewhere they didn't want their car to be seen. Or someone who'd parked there not to wake somebody up.
+think: Someone who was right there, at the end of the creek path, at the worst possible moment of the night, and has said nothing for a month.
+goto night_end
+
+node night_end
+narr: You close the notebook. You don't put it in a drawer. You put it inside the bread bin, behind the bread, and then you laugh at yourself, alone in your kitchen at one in the morning, hiding a notebook from a bread bin.
+narr: Then you don't take it out again.
+think: Ruth kept hers in the open, on her kitchen table, under the lamp, where anyone could see her writing. That was the bravest thing on this street, and nobody noticed.
+card "Wednesday 14 October" "The things we know."
+end
