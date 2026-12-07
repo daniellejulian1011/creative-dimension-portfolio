@@ -1,0 +1,234 @@
+episode E21 "In Plain Sight"
+season 4
+day "Friday 23 October"
+summary "Every piece you have, on one bed, in one morning. A name. A choice about who hears it first. And, all day, the person you named, being helpful in plain sight."
+
+node start
+scene home.bedroom morning rain
+music investigation
+card "Episode 21" "In Plain Sight"
+narr: Friday. The rain started at five, the polite kind, the kind the forecast calls "showery". The storm proper is still a smudge on the radar over Indiana.
+narr: You clear the bed. You lay it all out on the duvet the way Simon lays out returned books: by kind, in order, spines facing you. Photographs. Printouts. Your own notes, on the backs of receipts.
+think: Not what you feel. What you hold. What each thing actually says, and what it needs beside it before it says anything more.
+puzzle p_case -> case_done
+
+node case_done
+sfx page
+if caseStrength >= 5 -> case_strong else case_mid
+
+node case_mid
+if caseStrength >= 3 -> case_some else case_weak
+
+node case_strong
+think: It holds. Not every claim. Enough. Each piece leans on another piece someone else gave you, and none of them knew what the others had said.
+think: The glass. The call. The cut. The bag in the drain. Ruth's own handwriting. It doesn't need you to believe it. That's how you know it's real.
+goto who
+
+node case_some
+think: Some of it holds. Some of it is a shape you can see but can't prove. A judge would call half of this a feeling. Garrow would call it a start.
+goto who
+
+node case_weak
+think: It doesn't hold. Not really. A lot of moments that felt like something at the time. A lot of "she said" and "I thought". You can feel the shape of it. You can't put a hand on it.
+think: That's the most frightening thing about a street like this. You can know, and not be able to show anyone.
+goto who
+
+node who
+music unease
+narr: You sit on the edge of the bed among the paper. The rain gets heavier. Down the street, a car door, a cheerful voice calling "Morning!" to somebody, a dog barking twice.
+think: One name. You've been not-saying it for weeks, even in your own head. Say it now.
+choice "Who killed Ruth Ellery and Nadia Kessler?"
+- "Marisol Vance." {accused = C01} -> acc_mari
+- "Mateo Castellano." {accused = C10} -> acc_mateo
+- "Dom Castellano." {accused = C04} -> acc_dom
+- "Celeste Whitlock." {accused = C03} -> acc_celeste
+- "Graham Whitlock." {accused = C08} -> acc_graham
+- "Imogen Shaw." {accused = C09} -> acc_imogen
+- "I don't know. I won't guess." -> acc_none
+
+node acc_mari
+think: Marisol. The nurse who brought the lasagne. Who sat with you on your porch the second night and said "you can always come to me". Who pronounced Nadia dead on a bench by the creek, kneeling in the mud, very gently.
+think: Saying it in your head feels like a betrayal. Of her. Of the street. Of the person you were in September.
+memory named_marisol "You named Marisol Vance, alone, on a Friday morning with the rain coming."
+goto garrow_call
+
+node acc_mateo
+think: Mateo. The car on the street at 11:40. "Home all night." A kid with debts, and cash in envelopes, and a reason to be scared of everybody.
+think: It's the obvious answer. You wonder for a second why the obvious answer makes you feel safe, and then you stop wondering.
+goto garrow_call
+
+node acc_dom
+think: Dom. The invoice Ruth never paid. The shouting in August. A man who knows exactly how glass falls when you break it, and from which side.
+think: He fitted a back door without glass in it on Wednesday. Is that grief, or is that a man who knows what doors are for?
+goto garrow_call
+
+node acc_celeste
+think: Celeste. A nurse once, until 2014. A key to every lockbox on the street. A woman who knew about the notebook before almost anyone.
+think: She cried on your porch yesterday. People cry for all sorts of reasons.
+goto garrow_call
+
+node acc_graham
+think: Graham. A dark sedan in the park lot at 00:41. A month of saying nothing about what he saw. A man with secrets you've only half-heard through a kitchen wall.
+think: He said he saw a woman in scrubs. He's the only one who says so — apart from a sketch, and a sketch is just a picture.
+goto garrow_call
+
+node acc_imogen
+think: Imogen. Awake all night, every night. The dispatcher's voice on the line. The bleach. She knows the street at three in the morning better than anyone.
+think: She brought you the printout herself. Who brings you the evidence against themselves? Somebody very clever. Or somebody who didn't do it.
+goto garrow_call
+
+node acc_none
+think: You don't know. You won't guess. Guesses are how people end up in the paper.
+think: There's a kind of courage in that, maybe. There's also a kind of cowardice that looks exactly like it. You can't tell, this morning, which one you've got.
+goto garrow_call
+
+node garrow_call
+phone ring
+sfx phone_ring
+wait 1.2
+phone off
+voice GARROW: It's Garrow. I'm on the street at one, for the Penhallows. If you've got something to give me that's more than a feeling, give it to me today. Not tomorrow. I mean that.
+if accused == none -> no_name else name_choice
+
+node name_choice
+choice "Garrow will be on Juniper Way at one o'clock."
+- "Take her everything. The case, and the name." {toldGarrow = true} -> told
+- "Not yet. Not until I'm sure." -> not_told
+
+node no_name
+think: You've got no name to give her. You've got a bed covered in paper. You leave it all where it is and go out into the rain.
+goto midday
+
+node not_told
+think: Not yet. One more day. One more conversation. Nobody ever got arrested for waiting a day.
+think: Except that isn't what you're worried about, is it. You're worried about somebody who doesn't wait.
+goto midday
+
+node told
+scene street afternoon rain
+prop police_car on
+narr: One o'clock. You sit in the passenger seat of Garrow's car outside No. 9 with the rain loud on the roof and the folder on your knees, and you say the name out loud for the first time.
+if accused == C01 -> told_mari else told_wrong
+
+node told_mari
+voice GARROW: Okay.
+narr: That's all she says, for a long time. She doesn't write it down. She looks up the street at No. 5, where the porch light is on in the daytime and a bag of sand is propped against the door.
+if caseStrength >= 4 -> told_mari_strong else told_mari_weak
+
+node told_mari_strong
+voice GARROW: I'm going to say something I shouldn't, and then I'm going to deny I said it. What you've got here is most of what I've got. And you got a lot of it first.
+voice GARROW: I'm drafting the warrant application tonight. Judge Okafor reads them on Saturday mornings. Until then — nothing changes. You don't look at her house. You don't go near her. You lock your door.
+goto told_after
+
+node told_mari_weak
+voice GARROW: I believe you. I want you to know that before I say the next part. The next part is that "I believe you" isn't a thing I can take to a judge.
+voice GARROW: I need what she did, not what she's like. Get me something that stands up on its own, and I'll be at your door in ten minutes. Until then, you lock your door.
+goto told_after
+
+node told_wrong
+narr: Garrow listens all the way through. She doesn't interrupt. When you've finished she flips back through her own notebook, a long way back, to September.
+voice GARROW: Okay. I'll talk to them. I have to, now you've said it. That's how this works. I want you to understand that when I knock on that door, the whole street will see me knock.
+voice GARROW: I've been doing this nineteen years. The obvious answer is right about half the time. The other half, it's the answer that's easiest to live next door to.
+set community -= 1
+goto told_after
+
+node told_after
+narr: You get out of the car into the rain. Behind you, she sits for a while without starting the engine.
+prop police_car off
+goto midday
+
+node midday
+scene street afternoon rain
+checkpoint
+music juniper_theme
+enter C05 porch_door door withdrawn
+narr: June is on her own porch at No. 9, out of the rain, in Arthur's enormous waxed coat, with the sketchbook inside it against her chest like a hot-water bottle.
+C05 (withdrawn) [hold]: I finished it. Last night. I drew it from Ruth's step, every evening this week, from memory and from the window. I want you to see it before anyone else does.
+narr: She opens the book. It's the Vances' kitchen window, from across the street, at night. A woman at the sink, very still, looking out. Not a face, just the set of the shoulders, the hair tied back, the right hand held a little away from the body.
+C05 (worried) [look_player]: I've watched that woman stand like that for thirty years. At the school gate. At the church. At Ruth's funeral, by the urn. I'd know those shoulders in the dark. I did know them, in the dark. On the seventeenth.
+choice "June closes the sketchbook."
+- "“Keep the book safe, June. Don't show it to anyone else yet.”" {rel.C05 += 1} -> ju_safe
+- "“Has Garrow seen this?”" -> ju_garrow
+
+node ju_safe
+C05 (gentle_smile) [listening]: Safe. Yes. In the bread bin. Arthur says that's the first place a burglar looks. I said a burglar doesn't want a drawing of a kitchen.
+goto ju_after
+
+node ju_garrow
+C05 (neutral) [speaking]: She's seen the one from the seventeenth. She was very polite about it. She called it "a valuable impression". I taught for forty years. I know what "valuable impression" means. It means "B-minus".
+goto ju_after
+
+node ju_after
+exit C05 door
+enter C06 walk walk worried
+narr: Simon goes past at a half-run with his collar up and the library's spare key on a lanyard round his neck. They've closed early for the storm. He's been sent home with a box of returned books that nobody could shelve in time.
+C06 (worried) [speaking]: Forty-one books. I can't leave them in the van. The van leaks. I'll have them in my flat all night, like guests. I don't like guests.
+exit C06 walk
+narr: The whole street is out in it, in the rain, getting ready. Sandbags along the low end. Gutters. Garden furniture dragged into garages. Juniper Way has a hundred small chores and nobody standing still.
+enter C01 by_mailbox walk gentle_smile
+enter C04 lawn walk neutral
+narr: And in the middle of all of it, Marisol. Hood up. A clipboard. A list of which houses have older people in them, and which have torches, and which have somebody to sit with them when the power goes.
+C01 (gentle_smile) [speaking]: Dom, can you check the Penhallows' sump pump? Arthur says it's fine. Arthur also said the hydrangeas would survive the frost.
+C04 (amused) [listening]: On it. You should run the HOA, you know that? Instead of the cheese plate.
+examine "Juniper Way in the rain. Marisol is going door to door with her clipboard."
+- mailbox "Watch Marisol at the mailboxes" -> ex_mail
+- blue_house "Look at No. 7" -> ex_seven
+- car "The cars along the kerb" -> ex_cars
+- door! "Go and get ready yourself" -> ex_done
+
+node ex_mail
+narr: She stops at every mailbox and writes something. Name. Number. A tick. At No. 12 rear she writes for longer, and underlines something. Then at No. 9. Then, for a moment, at yours.
+think: A list of who lives alone. Who's old. Who has a torch. Who someone should sit with. It's the kindest list on the street. You can't stop looking at it.
+goto midday_look
+
+node ex_seven
+narr: Ruth's house. The sister has had the porch boarded for the storm. Somebody has written on one of the boards in marker: RUTH — WE REMEMBER. The rain is making the letters run.
+goto midday_look
+
+node ex_cars
+narr: The Vances' car is backed into their drive nose-out, the way you park if you might need to leave fast in the dark. Every other car on the street is parked nose-in, the way people park when they mean to stay.
+think: Or the way a nurse parks before a night shift. You don't know. You don't know anything for certain about any of them. That's the whole problem.
+goto midday_look
+
+node midday_look
+examine "Marisol moves on to the next house."
+- mailbox "Watch Marisol at the mailboxes" -> ex_mail
+- blue_house "Look at No. 7" -> ex_seven
+- car "The cars along the kerb" -> ex_cars
+- door! "Go and get ready yourself" -> ex_done
+
+node ex_done
+exit C04 walk
+move C01 near
+C01 (gentle_smile) [look_player]: There you are. You're on my list. Single occupant, no basement, back door onto the creek path. Have you got a torch? Batteries? Somewhere to go if the creek comes up?
+choice "Marisol is holding her pen over your address."
+- "“I'll be fine. Thank you, Marisol.”" -> mc_fine
+- "“Who's checking on you tonight?”" {mariSuspects += 1} -> mc_you
+- "“I'll have people with me.”" -> mc_people
+
+node mc_fine
+C01 (gentle_smile) [listening]: Good. I'll tick you. Ring me if anything happens. Anything. I'm up all night anyway, it's what nurses do.
+goto mc_after
+
+node mc_you
+narr: The pen stops. For a moment she doesn't smile. Then she does.
+C01 (forced_smile) [speaking]: Theo. Theo's checking on me. That's what brothers are for.
+goto mc_after
+
+node mc_people
+C01 (neutral) [listening]: Oh? Who? I'll put it down, so we know where everyone is. That's the point of the list. So we know where everyone is.
+think: You don't tell her who. She writes something anyway.
+goto mc_after
+
+node mc_after
+exit C01 walk
+narr: She crosses to No. 3 and knocks, clipboard under her arm, hood up, a good neighbour in the rain. Imogen opens the door and lets her in.
+narr: Ten minutes later, your phone buzzes. Imogen.
+think: "She asked what time my shift starts tonight. I said I swapped it. She asked who swapped with me. Why would she want to know who's on dispatch?"
+think: You read it three times. You type an answer and delete it. You type "Lock your door" and send that, because it's the only true thing you can say.
+narr: Across the street, Graham is lifting the Whitlocks' garden chairs into the garage one by one, watching No. 3 over the top of each chair. When he sees you see him, he nods, once, slowly, the way men nod in films about wars.
+narr: Then he goes inside and you hear the garage door come down and lock.
+voice RADIO: — upgraded to a storm warning, landfall over the county expected around ten tonight —
+think: She's right there. She's been right there all along. On every porch, at every door, with a list. That's what in plain sight means. You thought it meant hidden.
+card "Friday 23 October" "Midday"
+end
