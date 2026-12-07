@@ -1,0 +1,267 @@
+episode E23 "The Last Night"
+season 4
+day "Friday 23 – Saturday 24 October"
+summary "The storm. The power goes. The phones go. Somewhere on Juniper Way a torch is moving where no torch should be, and somebody knocks at a back door at a quarter past three."
+
+node start
+scene home.living night storm
+music last_night
+card "Episode 23" "The Last Night"
+narr: Eleven o'clock. The storm has found its rhythm: a long roar, a pause, a crack like a door slammed in the sky. The maple in your front garden is bending in ways you didn't know a maple could.
+if warnedSimon || warnedJune -> start_company else start_alone
+
+node start_company
+narr: Your living room is full of other people's coats. Candles on every surface. Arthur in your armchair with the brandy, pretending to read. Simon or June, or both, pretending to sleep.
+think: Nobody alone. You said it, or somebody did. It feels different when the room is full of breathing.
+goto power
+
+node start_alone
+narr: Your living room is full of candles and nothing else. You've moved the armchair so it faces the hall, so you can see both doors. You didn't decide to do that. Your hands did it.
+think: Nobody alone, somebody said. You're on your own with a torch and a cordless phone that won't work when the power goes.
+goto power
+
+node power
+wait 1.0
+light flicker
+sfx thunder
+light lightning
+narr: At twenty past midnight, the lights stutter, recover, stutter again — and go.
+light off
+sfx power_out
+narr: The fridge stops humming. The router's green light dies. The street outside is suddenly, completely black: every porch light, every lamp, the playground lamp, all at once.
+phone ring
+sfx phone_ring
+narr: Your mobile, not the house phone. Imogen, on the phone tree, her voice tiny under the rain: she's calling every house. Everybody all right? Everybody inside? Everybody stay inside.
+phone off
+think: Somebody on this street isn't inside. You can feel it, the way you can feel a door open somewhere in a house.
+goto threat_simon
+
+node threat_simon
+if scansHolder == simon && !warnedSimon -> simon_danger else threat_june
+
+node simon_danger
+checkpoint
+music dread
+light lightning
+sfx thunder
+narr: Ten past one. Lightning, and in it, for half a second, the whole street in black and white. And behind No. 12, in the Whitlocks' back garden, a torch.
+narr: Not a household torch, swinging. A small one, held low, pointed at the ground, moving steadily across the lawn toward the garage flat. Toward Simon's door.
+think: Simon. With the chain on, and the deadbolt, and the second deadbolt. And a stick inside a book from 1994 that she asked him about twice.
+choice "The torch is almost at Simon's door."
+- "Run. Out the front, across the street, now." {flag.wentSimon = true; mariSuspects = 5} -> simon_run
+- "Call 911." -> simon_call
+- "Stay inside. It could be anyone. It could be Graham." -> simon_stay
+
+node simon_run
+scene street night storm
+light off
+sfx footsteps
+narr: The rain hits you like a wall. You run with your own torch jerking ahead of you, across the black street, down the side of No. 12, shouting Simon's name into wind that takes it away.
+narr: The flat door is open. The chain is hanging. In your torch beam a figure in a dark raincoat turns — just a shape, a hood, a pale hand — and then is gone, over the back fence, into the creek trees.
+narr: Simon is on the floor among his library books with blood in his hair, sitting up, holding his head, saying "Ow" in a tone of mild complaint, as if he'd walked into a shelf.
+enter C06 near appear terrified
+C06 (terrified) [distress]: She said "Phone tree". Through the door. She said "Phone tree, Simon, just checking". I took the chain off. Thirty-one years and I took the chain off.
+C06 (frightened) [hold]: She took the book. The 1994. She went straight to it. She knew where it was. She took the whole book.
+narr: You get him across the street with his arm over your shoulders and his library bag over yours. He insists on the bag.
+exit C06 walk
+goto threat_june
+
+node simon_call
+narr: You dial with shaking hands. It rings for a long time. When it's answered, the dispatcher's voice is calm and very tired.
+narr: Lines down across the county. Trees on Route 9. Every unit committed. Somebody will come as soon as they can. Is anyone hurt? You don't know. Then stay inside, the dispatcher says. Please. Stay inside.
+narr: You watch from the window. The torch reaches Simon's door. It goes out. Nothing happens for a long time. Then the torch comes back across the lawn, faster, and vanishes toward the creek.
+kill C06
+set simonAlive = false
+think: Forty minutes later, a patrol car's lights in the rain. Then an ambulance, which doesn't hurry. You know what that means. You've lived here long enough to know.
+goto threat_june
+
+node simon_stay
+narr: You stand at the window and watch. The torch reaches Simon's door. It goes out. The rain comes down on a black garden.
+narr: Some time later — you couldn't say how long — the torch comes back across the lawn, faster, and is gone toward the creek path.
+kill C06
+set simonAlive = false
+think: It could have been anyone. Graham. Celeste. A man checking a fence. You tell yourself that for the rest of the night, and it gets thinner every time.
+goto threat_june
+
+node threat_june
+if flag.juneAlone -> june_danger else door_check
+
+node june_danger
+checkpoint
+music dread
+narr: Twenty past two. Your mobile, again. Not Imogen. Arthur. Arthur has never once rung your mobile.
+voice RADIO: — flood warning for the creek corridor, residents near the water should move to higher ground —
+narr: His voice is thin and very precise. June isn't in bed. Her coat is gone. Her sketchbook is gone. She said, at about two, half asleep, that there was a light on at Ruth's. He thought she was dreaming.
+choice "Arthur is waiting on the line."
+- "“Stay there, Arthur. I'm going now.”" {flag.wentJune = true; mariSuspects = 5} -> june_run
+- "“Call 911, Arthur. Don't go out in this. Wait for them.”" -> june_wait
+
+node june_run
+scene street night storm
+light off
+sfx footsteps
+narr: You run up Juniper Way in the black with the rain going through your coat. Ruth's house. The boarded porch. The words on the board, RUTH — WE REMEMBER, running down the wood in the torch beam.
+enter C05 porch_door appear terrified
+narr: June is on the top step of Ruth's porch, soaked, with the sketchbook clutched to her chest. Below her on the path there's a torch, held low, and a hood. It turns when your beam finds it.
+narr: For a second, nobody moves. The rain. Three people on a dead woman's porch. Then the hood turns away, unhurried, and walks off down the path toward the creek, and the small torch goes out.
+C05 (terrified) [distress]: She said Ruth's light was on. She came to my door and said, "June, there's a light on at Ruth's, come and see." And I came. Seventy-nine and I came. Like a child.
+C05 (crying) [hold]: I drew her face in the lightning. While she was talking to me. I don't know why. My hands just — I've got her face. I've got her face.
+exit C05 walk
+narr: You walk June home to No. 9, where Arthur is standing in the open doorway in his dressing gown in the storm, and has clearly been standing there since he put the phone down.
+goto door_check
+
+node june_wait
+narr: You hear him put the phone down. You stand at your front window, watching No. 9. Nothing. The rain. No light.
+narr: At ten past three, through the rain, a patrol car's lights at the top of the street. Then another. Then, at the end of the creek path, where the water is loudest, many torches, moving slowly in a line.
+kill C05
+set juneAlive = false
+think: You don't know yet. You won't know until the morning, when you see Arthur on his lawn. But some part of you knows already, the part that heard his voice on the phone.
+goto door_check
+
+node door_check
+if scansHolder == player || mariSuspects >= 4 || (accusedPublic && accused == C01) -> door else quiet
+
+node door
+scene home.kitchen night storm
+light off
+music off
+narr: A quarter past three. You're in the kitchen, in the dark, filling a glass of water by touch, when someone knocks at the back door.
+sfx door_knock
+jumpscare sting
+narr: Three knocks. Soft. The way you'd knock if you didn't want the street to hear.
+narr: Then a voice through the glass panel, warm and low and kind, the voice from your porch on the second night.
+think: "It's only me. It's Marisol. The phone tree. I'm checking on everyone. Are you all right in there? Open up, I've brought you a torch."
+choice "Marisol is on the other side of your back door, in the storm."
+- "Open the door." -> open
+- "Don't open. Call 911, and Garrow." -> call
+- "Say nothing. Stand in the dark until she goes." -> silent
+
+node open
+if warnedSimon || warnedJune || flag.wentSimon -> open_company else open_alone
+
+node open_company
+sfx door
+enter C01 doorway door gentle_smile
+narr: You open the door. Marisol is on the step with the rain pouring off her hood. A torch in one hand. The other hand in her coat pocket.
+narr: Behind you, a chair scrapes in the living room. Arthur's voice, very clear: "Who is it?" Then Simon's, or June's, or both, coming into the hall with torches.
+C01 (forced_smile) [look_away]: Oh — you've got company. Good. That's good. Nobody alone. That was your idea, wasn't it?
+narr: She looks past you at the people in your hall, in the torchlight, for a long moment. Then she steps back off the step into the rain.
+C01 (neutral) [leave]: I'll — I've got other houses. Lock up.
+exit C01 walk
+sfx door
+goto after_door
+
+node open_alone
+sfx door
+enter C01 doorway door gentle_smile
+narr: You open the door. Marisol is on the step with the rain pouring off her hood. A torch in one hand. The other hand in her coat pocket.
+narr: She steps in before you've asked her to, the way she stepped into Ruth's kitchen on the seventeenth, and closes the door behind her, and the storm goes quiet.
+C01 (gentle_smile) [look_player]: You should have come to me first. I asked you. At your gate. One neighbour to another. I asked you so nicely.
+C01 (sad) [speaking]: Ruth gave me a week. Did you know that? A week to report myself. As if I'd done something wrong. I was helping people. I was helping people who were in pain.
+music dread
+light lightning
+narr: In the lightning, her right hand comes out of her pocket. You see the scar across the palm, white. You see what she's holding.
+choice "Marisol is between you and the back door."
+- "Run. Through the house, out the front, into the street. Shout." -> ran
+- "“I know what you did, Marisol. Ruth. Nadia. I know.”" {playerDead = true} -> dead
+
+node ran
+sfx footsteps
+narr: You run. Through the dark hall, into the edge of the coffee table, through the front door into the rain, shouting — you don't know what. Names. Help. Fire. Anything.
+narr: Up and down Juniper Way, torches come on in windows. A door opens at No. 16. Dom's voice, enormous: "Who's that? Who's out there?"
+narr: When you turn round, your back door is open and banging in the wind, and the kitchen is empty, and there are wet footprints going out across the garden toward the creek.
+if accused == C01 && toldGarrow -> ran_garrow else ran_fled
+
+node ran_garrow
+narr: Blue lights, at the end of the street, inside four minutes. Garrow never went home. She's been parked at the top of Juniper Way since ten, with the engine running and the heater on.
+set marisolFate = arrested
+goto after_door
+
+node ran_fled
+set marisolFate = fled
+goto after_door
+
+node dead
+narr: You say it. You've been waiting a month to say it to her face, and you say it, in your own kitchen, in the dark.
+narr: She looks at you with something that's almost pity. She says, "I know you know. That's why I came."
+light lightning
+sfx heartbeat
+narr: The candle on the table goes over. The last thing you see clearly is the photograph on your fridge: the lake, with nobody in it.
+music off
+hide_ui
+wait 2.0
+ending
+
+node call
+narr: You back away from the door into the dark, and dial, and hold the phone against your chest so the light doesn't show through the glass.
+if toldGarrow && accused == C01 -> call_garrow else call_slow
+
+node call_garrow
+narr: Garrow answers on the first ring. She isn't asleep. She isn't at home. She's in her car at the top of Juniper Way, where she's been since ten.
+voice GARROW: Don't open it. Don't speak to her. I'm two minutes away. Stay on the line.
+narr: Blue light floods the street. On the other side of the glass, the shape on your step turns sharply, toward the light, and then away, toward the garden, the fence, the creek.
+choice "Marisol is running for the creek path. Garrow's car is pulling up outside."
+- "Go after her. Don't let her get away." [accused == C01] -> chase
+- "Stay. Let Garrow do it." {marisolFate = arrested} -> stay_arrest
+
+node stay_arrest
+narr: You stay in your kitchen in the dark with the phone in your hand. Torches go past your window. Shouts. A dog, somewhere. Garrow's voice, very loud and very calm, saying a name.
+narr: At ten to four, Garrow knocks on your front door and says: "We've got her. At the creek path gate. She stopped running when she saw the water." She sits down on your stairs, soaked, and doesn't get up for a while.
+goto after_door
+
+node call_slow
+narr: It rings for a long time. A dispatcher, calm and exhausted: lines down, trees across Route 9, every unit committed, someone will come. Is she threatening you? You don't know. You only know she's knocking.
+narr: Then the knocking stops. Through the glass, the shape turns away from your step, and goes across the garden toward the fence, and the creek.
+choice "Marisol is walking away into the storm."
+- "Go after her into the dark." [accused == C01] -> chase
+- "Lock the door. Wait for morning." {marisolFate = fled} -> after_door
+
+node chase
+scene street night storm
+light off
+sfx footsteps
+music dread
+narr: You go out of the back door after her, into the rain, with your torch. Over your own back fence. Down the slope to the creek path, which isn't a path any more. It's a river with trees in it.
+narr: Her torch is ahead of you, on the bank. She's running along the edge of the water, where the bench was, where Nadia was, toward the culvert, as if she's going somewhere, as if there's anywhere to go.
+light lightning
+sfx thunder
+narr: In the lightning you see her turn and look back at you. You see the bank under her move. You see her see it.
+narr: Then the torch goes into the water, and stays lit for a second under the brown, turning over and over, and then it's gone.
+set marisolFate = dead
+think: You stand on the path in the rain and shout her name, and then Theo's, and then nobody's. The creek takes all of it.
+goto after_door
+
+node silent
+narr: You stand in the dark. You don't breathe. She knocks again, three times. Then the latch moves — slowly, testing — and holds. Arthur's latch. Arthur fixed it on Wednesday.
+narr: A long silence. Then her voice, quite close to the glass, very gentle: "Good night, then. Lock up." Footsteps going away across the garden, toward the creek.
+if accused == C01 && toldGarrow -> silent_garrow else after_door
+
+node silent_garrow
+narr: Ten minutes later, blue lights at the creek path gate. Garrow never went home. Whoever walked down your garden walked straight into her.
+set marisolFate = arrested
+goto after_door
+
+node quiet
+scene home.living night storm
+light off
+narr: A quarter past three. Nobody knocks at your door. You sit in the dark and listen to the storm and to the house, and the house is only the house.
+narr: Somewhere far up the street, once, a car door. Then nothing. Then, very late, a siren on the main road that doesn't turn into Juniper Way.
+think: She didn't come here. You don't know if that means you're safe, or only that you're not important. You realise you're not sure which you'd rather be.
+if accused == C01 && toldGarrow -> quiet_garrow else after_door
+
+node quiet_garrow
+narr: At four, blue lights at No. 5. No sirens. Just lights, turning, washing the wet street blue and black and blue. Front door. Voices. A woman's voice, calm, saying "I'll need my coat."
+set marisolFate = arrested
+goto after_door
+
+node after_door
+scene home.living night storm
+music last_night
+narr: Twenty to five in the morning. The storm has blown itself out to a heavy, ordinary rain.
+light flicker
+light on
+sfx soft_sting
+narr: At 4:38, the power comes back. The fridge hums. The router's green light. Every porch light on Juniper Way comes on at once, on its timer, as if nothing has happened.
+think: Every porch light. Two of them are on houses where nobody will ever switch them off again. You don't know yet if it's two. You don't know yet if it's more.
+card "Saturday 24 October" "4:40 a.m."
+end
