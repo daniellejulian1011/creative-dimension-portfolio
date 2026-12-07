@@ -1,0 +1,230 @@
+episode E14 "Second Thoughts"
+season 3
+day "Monday 12 October"
+summary "Mateo comes back for his things and his phone is full of receipts. Celeste is asked about a pale coat and a key. Some people were lying about the wrong things."
+
+node start
+scene street morning overcast
+music off
+card "Episode 14" "Second Thoughts"
+narr: Monday. The TV van has gone to a fire in Lancaster. The street exhales.
+narr: Theo is out on the Vances' lawn with his binoculars, pointed not at your maple but at the sky over the creek, where a hawk is turning slow circles above the playground.
+think: Something up there is looking for something down here. You know the feeling. You've had it for three weeks.
+narr: He sees you and lifts one hand, the way Imogen does, and goes back to the hawk. He doesn't come over. He hasn't come over since the night in your kitchen. A FOR SALE sign has gone up outside a house at the far end that nobody has ever met anyone from.
+prop for_sale_sign on
+narr: At eight, the silver car pulls into Dom's drive, without its exhaust singing. Somebody has fixed it. It sounds like any car now. It sounds like it's trying to be nobody.
+enter C10 near walk withdrawn
+C10 (withdrawn) [look_away]: Hey. I'm getting clothes. Two days. Then back to my aunt's. My aunt makes me go to church. Twice. I've been to church more this week than in my whole life.
+C10 (frightened) [nervous]: They had me in again on Saturday. About Nadia. Because I took her groceries on Tuesday. Because I'm the last person who "had contact". I was on her porch for forty seconds.
+if rel.C10 >= 1 || mem.mateo_defended || flag.mateoScreens -> m_trust else m_closed
+
+node m_trust
+C10 (neutral) [speaking]: Can I show you something? You're the only one who — you said it out loud, at Celeste's thing. Or you talked to me like a person. Same thing, this month.
+narr: He holds out his phone. Screenshots, dozens of them, every job, every time, because his uncle made him. Thursday the seventeenth: 23:20, Alder Court. 23:31, Fern Street. 23:45, Fern Street again — "leave at side door, cash under mat". Texts. A photo of a pizza on a step with a timestamp.
+narr: And Tuesday the sixth: 19:10, Juniper Way, No. 11, "groceries, porch". Then 19:40, the mall end. 20:15. 21:05. 21:30, out by the ring road. All night, all over town, nowhere near a creek bench.
+evidence ev_mateo_records
+choice "Mateo is watching you read."
+- "“Mateo, this clears you. Both nights. Take it to Garrow.”" {rel.C10 += 1; flag.mateoToGarrow = true} -> mt_garrow
+- "“Why didn't you show the police this weeks ago?”" -> mt_why
+- "“Can I photograph these?”" {rel.C10 -= 1; flag.photographedReceipts = true} -> mt_photo
+
+node mt_garrow
+C10 (frightened) [startled]: And tell her I lied the first time? That I said "home all night" and I was two streets over doing cash jobs off the app?
+C10 (sad) [speaking]: Yeah. Yeah, okay. I'll call her. My uncle'll kill me. Better him than — okay. I'll call her today.
+goto mt_after
+
+node mt_why
+C10 (angry) [arms_crossed]: Because the first thing I said was "I was home", and the second I change my story I'm the kid who lied to the cops. You know what they do with that? They frame it. Literally. In the paper.
+C10 (withdrawn) [look_away]: And because the app would fire me for off-app jobs. And because cash jobs are, like — tax stuff. Everything I did right that night is something I could get in trouble for.
+goto mt_after
+
+node mt_photo
+C10 (suspicious) [arms_crossed]: Why? So you can give them to Lena? No. They're mine. I'm giving them to Garrow myself or not at all.
+narr: He puts the phone back in his pocket. But you've read them. You know they exist.
+goto mt_after
+
+node mt_after
+C10 (neutral) [leave]: Thanks. For — reading it. Nobody's read anything of mine since high school.
+exit C10 door
+if has(ev_celeste_car) && has(ev_mateo_records) -> delivery else street2
+
+node delivery
+narr: Back inside, you lay it out in your head. Celeste at her window, a silver car at 11:40. Mateo's screenshots. Two things that sounded, for a month, like an accusation.
+puzzle p_delivery -> delivery_done
+
+node delivery_done
+think: The car was on the street at 11:40 because Mateo was driving through on his way to Fern Street. Celeste told the truth. Mateo, finally, told the truth. Both truths together point away from him.
+goto street2
+
+node m_closed
+C10 (angry) [arms_crossed]: And don't ask me anything. Everyone asks me things. I'm getting my stuff and I'm going.
+exit C10 door
+narr: He comes back out ten minutes later with a duffel bag and doesn't look at anybody, and the car that sounds like nobody drives away.
+goto street2
+
+node street2
+checkpoint
+if has(ev_glass_outside) && !has(ev_dom_glass) -> dom_glass else afternoon
+
+node dom_glass
+enter C04 lawn walk withdrawn
+narr: Dom is standing in his driveway looking at the empty space where the silver car was. You go over. You don't know how to start, so you start with glass.
+C04 (neutral) [listening]: Glass. On her porch. Outside.
+C04 (worried) [speaking]: Glass goes away from whatever hits it. Hit it from the yard, it's all over the kitchen floor. If it's on the porch boards, somebody hit it from inside the kitchen.
+evidence ev_dom_glass
+C04 (angry) [arms_crossed]: I fitted that door. You don't break that panel from inside unless you want people to think you came in from outside. Unless you want them to think it was some kid.
+exit C04 walk
+goto afternoon
+
+node afternoon
+scene street afternoon overcast
+card "Monday" "Afternoon"
+enter C03 lawn walk neutral
+narr: Celeste is planting bulbs in her front bed, on her knees on a kneeling pad, in gardening gloves that match her scarf. On the step behind her, folded neatly, a long pale raincoat.
+C03 (neutral) [greet]: Daffodils. One plants for the spring one intends to have. It's an act of faith, gardening. Or of stubbornness. I've never been able to tell them apart.
+choice "Celeste presses a bulb into the earth with her thumb."
+- "“I saw someone leave Ruth's house with a key, the Monday after. In a pale coat.”" [has(ev_flashlight)] -> cl_torch
+- "“How are you holding up?”" {rel.C03 += 1} -> cl_holding
+- "“You said you used to be a nurse?”" -> cl_nurse
+
+node cl_torch
+narr: Celeste's hand stops in the soil. She doesn't look at the raincoat on the step. She very carefully doesn't look at it.
+C03 (suspicious) [stop]: I beg your pardon?
+narr: You tell her. The torch, room to room. The figure in the long pale coat, locking the front door behind them. Walking quickly toward the Whitlocks' end.
+C03 (withdrawn) [look_away]: Who else have you told?
+choice "Celeste is very still."
+- "“Nobody. Yet.”" {rel.C03 += 1} -> cl_nobody
+- "“The police.”" [flag.reportedTorch] {rel.C03 -= 1} -> cl_police
+
+node cl_nobody
+C03 (sad) [listening]: Yet. Yes. That's fair.
+goto cl_confess
+
+node cl_police
+C03 (terrified) [distress]: Oh, God. Oh — then they'll — fine. Fine. Then you may as well have the rest of it.
+goto cl_confess
+
+node cl_confess
+C03 (withdrawn) [hold]: I have a lockbox key. Every realtor in the county does; we can open any house that's listed with the board. Ruth's isn't listed. But the key doesn't know that.
+C03 (embarrassed) [speaking]: I went in on the twenty-first. I was looking for her will. I have a client — a developer — who'd pay double for that lot, and I thought, if she's left it to the nephew in Oregon, he'll sell, and I'll be first to call.
+C03 (sad) [look_away]: There. That's me. I let myself into a dead woman's house to look for her will so I could make a phone call before anybody else. The log will show it. Twenty-one September, twenty-three oh four.
+evidence ev_lockbox
+C03 (crying) [speaking]: I didn't find it. I didn't find anything. I stood in her kitchen and saw the — where she'd been — and I left, and I've been sick about it every day since.
+choice "Celeste is crying into her gardening gloves."
+- "“Tell Garrow yourself. Before she finds the log.”" {rel.C03 += 1; flag.celesteToGarrow = true} -> cl_garrow
+- "“That's ugly, Celeste. But it isn't murder.”" {rel.C03 += 1} -> cl_ugly
+- "“How do I know you were only looking for a will?”" {rel.C03 -= 1} -> cl_doubt
+
+node cl_garrow
+C03 (sad) [listening]: Yes. Yes, I will. I'll ring her tonight. I'll — Graham will be thrilled. Something else for the curriculum meeting.
+goto cl_after
+
+node cl_ugly
+C03 (relieved) [relaxed]: No. It isn't. Thank you for knowing the difference. Most people on this street wouldn't, this month.
+goto cl_after
+
+node cl_doubt
+C03 (angry) [arms_crossed]: Because I'm telling you. Because if I'd done anything worse, do you really think I'd have kept that coat on my step? I'm a realtor, not an idiot.
+goto cl_after
+
+node cl_after
+exit C03 door
+goto june
+
+node cl_holding
+C03 (withdrawn) [look_away]: Badly. Thank you for asking. Graham's sleeping in the den. I'm planting daffodils at two in the afternoon on a Monday. One copes.
+goto cl_after
+
+node cl_nurse
+C03 (neutral) [speaking]: Twelve years ago. Medical-surgical, at Calloway General. I left. People leave things. I don't talk about it.
+C03 (withdrawn) [look_away]: I wasn't good at it. You have to be able to stop caring at the end of a shift, and I couldn't. So I sell houses. You can care about a house all night and it never dies on you.
+goto cl_after
+
+node june
+enter C05 near walk angry
+narr: June catches you on your way home, coming fast down the pavement from No. 9 with her sketchbook under her arm like a shield.
+C05 (angry) [arms_crossed]: Grandpa's being weird. Weirder. He keeps reading the same file in his study with the door shut, and when I go in he closes it like I'm twelve and it's a Christmas present.
+C05 (worried) [speaking]: I keep looking at the drawing. The figure. I keep thinking I know the walk. You know how you know people by their walk, from far away, before their face? I keep almost knowing it.
+C05 (frightened) [look_away]: And then I think: if I know it, then it's someone I know. And I shut the book.
+choice "June is holding the sketchbook very tight."
+- "“Don't try to name it. Not yet. Not alone.”" {rel.C05 += 1; flag.juneCautioned = true} -> ju_careful
+- "“Whose walk, June? Who does it look like?”" {flag.junePushed = true} -> ju_push
+- "“Your grandfather's carrying something heavy. Go easy on him.”" {rel.C12 += 1} -> ju_arthur
+
+node ju_careful
+C05 (sad) [listening]: Not alone. Okay. You keep saying things like that. Like you think something's going to happen to me.
+narr: You don't answer. She looks at you for a long moment and then nods, slowly, as if you've answered after all.
+goto ju_after
+
+node ju_push
+C05 (frightened) [startled]: I don't — no. I'm not doing that. I said I wasn't going to make a list of my neighbours. Don't make me make a list.
+C05 (angry) [arms_crossed]: If I say a name out loud I can't take it back. That's how names work on this street. Ask Mateo.
+goto ju_after
+
+node ju_arthur
+C05 (withdrawn) [look_away]: He's carrying a filing cabinet. He's been carrying it since 1979. But — okay. Okay. I'll make him tea instead of yelling. He hates being made tea. It'll be a whole thing.
+goto ju_after
+
+node ju_after
+exit C05 walk
+goto evening
+
+node evening
+scene home.kitchen evening overcast
+card "Monday" "Evening"
+music off
+narr: In the evening, Arthur comes over with a pie June baked and can't eat. He sits at your kitchen table and looks at it.
+enter C12 behind_chair door withdrawn
+C12 (withdrawn) [sit]: June's angry with me. She says I know something. She's right. She's always right; it's genetic, from her grandmother.
+C12 (sad) [speaking]: There is a rule, in my profession, that what a client tells you dies with them. It's a good rule. It's the rule that lets people tell lawyers the truth. Without it, nobody would ever say anything to anybody.
+C12 (withdrawn) [look_away]: And then a client dies. And another woman dies. And you sit at a neighbour's kitchen table with a pie, and you think: what exactly is the rule protecting now?
+choice "Arthur is turning the pie dish round and round."
+- "“Ruth asked you something, didn't she? The Friday before.”" -> ar_ask
+- "“The rule protects the next person who needs to tell someone the truth.”" {rel.C12 += 1} -> ar_rule
+- "“You'll know when, Arthur. You'll know.”" {rel.C12 += 1} -> ar_when
+
+node ar_ask
+C12 (withdrawn) [speaking]: She did. And I gave her a careful answer. And I'm not going to give you the question, not tonight. I'm not there yet. I'm seventy-two and I'm still deciding what kind of man I am. Can you imagine.
+goto ar_after
+
+node ar_rule
+C12 (sad) [listening]: Yes. That's the argument. It's the right argument. I've made it in court, very persuasively, to a judge who agreed with me.
+C12 (gentle_smile) [speaking]: It's a different argument at a kitchen table. Thank you for making it anyway. It's what she'd have said. She'd have been furious about it, and said it.
+goto ar_after
+
+node ar_when
+C12 (gentle_smile) [look_player]: "You'll know when." Ruth's phrase. Nadia used it too. It's a terrible phrase; it puts all the weight on the person. I'll know. God help me, I think I'm going to know quite soon.
+goto ar_after
+
+node ar_after
+C12 (neutral) [speaking]: Eat the pie. June put an apple in it shaped like a heart. She'll ask.
+exit C12 door
+goto night
+
+node night
+scene home.bedroom night overcast
+narr: You lie in bed and make a list in your head, because it's the only way you get to sleep now.
+think: Mateo lied about Thursday because the truth was cash jobs. Celeste lied about the house because the truth was greed. Dom lied about Ruth because the truth was an argument about a door.
+think: Everyone on this street is lying about something. Most of them are lying about the wrong thing. The one who's lying about the right thing — that one's very good at it.
+if rel.C09 >= 1 -> imo_text else night_mari
+
+node imo_text
+narr: At ten to eleven, a car outside. Imogen's, leaving for her shift. It stops at the end of your path, engine running, for almost a minute.
+narr: Then your phone buzzes. A number you've never saved.
+inspect phone "Unknown — 22:51: “Wednesday. After my shift. I've got something you should see. It's a printout. Don't tell anyone. — I.”"
+goto night_mari
+
+node night_mari
+if mariSuspects >= 2 -> mari_door else night_end
+
+node mari_door
+sfx doorbell
+narr: Eleven-fifteen. The doorbell. You go down in your dressing gown. On the porch, a foil-covered dish, still warm, and a note in neat capitals: SOUP. YOU'RE NOT EATING. I CAN TELL. — M.
+narr: Across the road, at No. 5, the porch light goes off as you look up. A figure in the window. Then just the window.
+think: She brought soup to Arthur for nine days when he had pneumonia. She brings soup to everyone. That's who she is. That's exactly who she is.
+narr: You put the soup in the fridge. You don't eat it. You lie awake knowing it's there, the way you'd know somebody was standing in the hall.
+goto night_end
+
+node night_end
+card "Monday 12 October" "Some people were lying about the wrong things."
+end

@@ -1,0 +1,271 @@
+episode E13 "Different Now"
+season 3
+day "Friday 9 October"
+summary "Toxicology comes back. The HOA meets in a church hall Ruth would have hated. Marisol volunteers to pack up Nadia's house."
+
+node start
+scene home.bedroom morning overcast
+music off
+card "Season III" "No Longer Familiar"
+card "Episode 13" "Different Now"
+narr: Friday. You wake at 6:41 because of the garbage truck, and then remember, all at once, like falling.
+narr: Your phone is ringing on the dresser. A number you know now without looking.
+phone ring
+choice "Garrow is calling."
+- "Answer it." -> g_answer
+- "Let it go to voicemail. You can't. Not yet." -> g_voicemail
+
+node g_answer
+phone off
+voice GARROW: You're up. Good. I'm going to tell you something I shouldn't, because you're going to hear a version of it from the Ledger by lunchtime and I'd rather you heard the true one.
+voice GARROW: Toxicology on Nadia Kessler. I begged the lab; they did it overnight. Lorazepam. A sedating dose, in tea. It wasn't prescribed to her. She'd have been drowsy within twenty minutes, then very, very compliant.
+evidence ev_lorazepam
+voice GARROW: Somebody sat on that bench and poured her a cup of tea that would put her to sleep, and then made sure she went into the water. That's not a fall. That's not a burglar. That's somebody who knew what they were doing with a medicine cabinet.
+choice "Garrow waits."
+- "“Lorazepam. Who has access to that?”" -> g_who
+- "“Why are you telling me this?”" -> g_why
+- "“Is it the same person? Ruth and Nadia?”" -> g_same
+
+node g_who
+voice GARROW: Anyone with a prescription, a friend with a prescription, a medicine cabinet, a pharmacy, a hospital, a care home. It's not rare. It's just not hers.
+goto g_after
+
+node g_why
+voice GARROW: Because you keep turning up in my notebook. The glass. The torch. The calendar. You notice things. People who notice things are useful, and people who notice things on a street where people are dying should probably also lock their back doors.
+goto g_after
+
+node g_same
+voice GARROW: I don't say "same". I say "connected". Ruth had a notebook. Nadia had Ruth's notebook. Nadia's dead and the notebook's gone. You can do that sum. Do it quietly.
+goto g_after
+
+node g_after
+voice GARROW: Keep this to yourself. I mean it. Anyone who learns "lorazepam" this morning learns that I know it's not a burglary. I'd like to be the only one who knows that for a little longer.
+set flag.garrowTalks = true
+goto street
+
+node g_voicemail
+phone off
+narr: It rings out. A minute later the voicemail icon. You don't play it. You lie and look at the ceiling for ten minutes, then get up.
+set flag.garrowVoicemail = true
+goto street
+
+node street
+scene street morning overcast
+prop police_tape on
+narr: Juniper Way has changed overnight. Not physically: the lawns are still lawns. But everybody is out on them, early, doing small jobs nobody needs doing, so that they can see who else is out.
+narr: And there are cars. Strangers' cars, parked badly, a van from a Columbus TV station, a man in a good coat doing a piece to camera in front of Nadia's house with the hydrangeas at No. 7 carefully in shot.
+enter C04 near walk angry
+C04 (angry) [arms_crossed]: Look at him. "Terror on a quiet street." He asked me if I was "the contractor". I said I was the neighbour. He said, "Which is the house with the boy?"
+C04 (withdrawn) [look_away]: Mateo's at my sister's in Springfield till this blows over. I drove him at five this morning. He cried in the car. He's nineteen.
+choice "Dom is watching the TV crew like a man watching a fire."
+- "“He'll come back. People will remember who stood up for him.”" [mem.mateo_defended] {rel.C04 += 1} -> dm_remember
+- "“Do the police think it's connected? Ruth and Nadia?”" -> dm_connected
+- "“I'm sorry, Dom.”" {rel.C04 += 1} -> dm_sorry
+
+node dm_remember
+C04 (sad) [listening]: Yeah. You did. At Celeste's thing. He talks about that. "The guy from No. 14 said it out loud." It's like a thing he keeps in his pocket.
+goto dm_after
+
+node dm_connected
+C04 (neutral) [speaking]: Police don't tell me nothing. But two women on one street in three weeks, and both of them close? Come on. Nobody's that unlucky.
+goto dm_after
+
+node dm_sorry
+C04 (sad) [look_away]: Yeah. Me too. I'm sorry about a lot of things this month. I'm working through a list.
+goto dm_after
+
+node dm_after
+exit C04 walk
+enter C11 walk walk worried
+enter C02 lawn walk withdrawn
+narr: Lena crosses the road to you with her phone face down against her chest, like a card she isn't ready to play. Theo is sitting on the Vances' front step with his binoculars in his lap, not using them.
+C11 (worried) [speaking]: I'm hearing things. A source at the county lab. "Sedatives in the tea." Is that true? You were there. You found her. Did anyone say anything about the tea?
+choice "Lena is watching your face, not your words."
+- "“I can't talk about it, Lena.”" -> le_no
+- "“Don't print anything you can't stand behind.”" {rel.C11 += 1} -> le_careful
+- "Tell her what Garrow told you." [flag.garrowTalks] {rel.C11 += 1; flag.leakedLoraz = true; mariSuspects += 1} -> le_tell
+
+node le_no
+C11 (neutral) [look_away]: That's an answer, you know. "I can't talk about it." Everybody who knows something says it. Everybody who knows nothing says "what tea?"
+goto le_after
+
+node le_careful
+C11 (sad) [listening]: I'm trying. I'm trying so hard I'm getting yelled at in a meeting every morning. Okay. One source. I'll wait for two.
+goto le_after
+
+node le_tell
+narr: You tell her. Lorazepam. Not prescribed. In the tea. She writes it on her hand, the way Garrow wrote "M." on hers, and you realise you've just given away something somebody asked you to keep.
+C11 (shocked) [speaking]: Lorazepam. That's — that's a hospital drug. That's a nurse drug. Okay. Okay. Thank you. I won't use your name. I'll never use your name.
+goto le_after
+
+node le_after
+exit C11 walk
+C02 (withdrawn) [speaking]: Everybody's asking everybody things. Mari says stay off the street. She says people are looking for someone to blame and I've got "a face for it". I don't know what that means. I've got a face for birds.
+choice
+- "“You've got a face for birds, Theo. That's all.”" {rel.C02 += 1} -> th_birds
+- "“Why does she think people would blame you?”" -> th_blame
+
+node th_birds
+C02 (gentle_smile) [relaxed]: Thanks. That's — yeah. I'll put that on my headstone. "He had a face for birds."
+narr: He hears what he's said, and stops smiling, and looks down the street at the tape on No. 11.
+goto th_after
+
+node th_blame
+C02 (confused) [look_away]: I don't know. Because I'm out at night? I walk to Jake's along the creek. I've done it for years. She said, "Not any more, Theo. Not till this is over." Like she knows when it'll be over.
+goto th_after
+
+node th_after
+exit C02 walk
+checkpoint
+goto meeting
+
+node meeting
+scene street afternoon overcast
+card "Friday" "4 p.m., St. Brendan's church hall"
+narr: The emergency HOA meeting is in the church hall, because Celeste says the lawn "no longer feels appropriate". Forty chairs. Weak coffee. A trestle table with a cloth. Ruth would have stood at the back with her arms folded.
+narr: You come out afterwards onto Linden with a headache and a phone tree and the memory of forty people trying to talk at once.
+think: Some wanted cameras on every porch. Some wanted a petition about the creek path lamp. One man wanted to know if property values would be affected, and Celeste, to her credit, told him to be quiet.
+enter C03 near walk withdrawn
+enter C08 lawn walk worried
+C03 (withdrawn) [hold]: That was a disaster. I'm aware it was a disaster. Nobody listens when they're frightened. They just repeat the last thing they heard, louder.
+C08 (worried) [speaking]: Somebody said "the nurse should check us all for — for tranquillisers". I don't know where that came from.
+think: From the Ledger, already. Garrow was right: by lunchtime.
+choice "Celeste looks wrecked under her make-up."
+- "“It went better than you think. People came. That's the start.”" {community += 1; rel.C03 += 1} -> ce_better
+- "“People need facts, not cameras.”" {community += 1} -> ce_facts
+- "“Maybe the street should just stay indoors for a while.”" -> ce_indoors
+
+node ce_better
+C03 (relieved) [relaxed]: You're very kind, and you're lying, and I'm going to choose to believe you. I need a win this week.
+goto ce_after
+
+node ce_facts
+C08 (neutral) [listening]: Facts. Yes. I've been saying that for — well. I haven't. But I've been thinking it.
+C03 (neutral) [speaking]: Then go and get some. Somebody on this street knows something, Graham. Somebody always does.
+narr: Graham goes very still, the way a man goes still when a car he hoped he'd outrun appears in the rear-view mirror.
+goto ce_after
+
+node ce_indoors
+C03 (sad) [listening]: Maybe. That's what frightens me. That we'll all just go inside and lock the doors and it'll be over and nobody will have done anything.
+goto ce_after
+
+node ce_after
+exit C08 walk
+exit C03 walk
+goto packing
+
+node packing
+scene street evening overcast
+card "Friday" "Evening"
+enter C01 porch_door door sad
+prop police_tape off
+narr: At six, the tape comes off No. 11. By half past, Marisol is carrying flat-packed boxes up Nadia's path.
+C01 (sad) [hold]: Her sister can't face it. She rang me from Dayton crying. I said I'd pack the personal things — photos, the music, the jewellery — so she doesn't have to walk into it like that.
+C01 (exhausted) [speaking]: Somebody has to. I've done it for patients' families a hundred times. You fold things. You don't look at them too hard. You fold things.
+choice "Marisol has a roll of packing tape round her wrist like a bracelet."
+- "“Let me help. You shouldn't do this alone.”" {flag.helpedPack = true} -> pk_help
+- "“Should anybody be in there yet? The police—”" {mariSuspects += 1} -> pk_police
+- "“That's good of you.”" {rel.C01 += 1} -> pk_good
+
+node pk_police
+C01 (neutral) [speaking]: Garrow said it's released. They've had two days. They took what they wanted — her phone, her laptop, the calendar off the wall. I'm only doing photos and clothes.
+C01 (gentle_smile) [look_player]: You keep an eye on everything, don't you? It's all right. I'd be the same, if I were new. Come and help if you want to keep an eye on me.
+goto pk_help_q
+
+node pk_help_q
+choice "She holds the door open."
+- "Go in and help." {flag.helpedPack = true} -> pk_help
+- "“Another time.”" -> pk_leave
+
+node pk_good
+C01 (sad) [relaxed]: It's not good. It's just what's left. Go home. Eat something. You look like I feel.
+goto pk_leave
+
+node pk_leave
+exit C01 door
+goto night
+
+node pk_help
+scene home.living night overcast
+narr: Nadia's house is laid out exactly like yours, mirrored, and it's the strangest feeling, standing in your own living room turned inside out, full of someone else's photographs.
+narr: Marisol works fast. Photographs into one box, wrapped in tea towels. Sheet music into another. She talks the whole time, softly, about Nadia — the cookies, the eight bars, the time Nadia played at the hospital and the whole ward went quiet.
+enter C01 by_tv walk sad
+C01 (sad) [speaking]: She played Sundays in the hospital lobby. Did you know that? Volunteers. Everybody knew her there. Everybody.
+examine "Nadia's front room. Marisol is packing photographs."
+- photos "The photographs on the piano" -> pk_photos
+- table "The piano bench" -> pk_bench
+- window "Look at Marisol, not the room" -> pk_watch
+- hallway! "“I think I've done enough for tonight.”" -> pk_done
+
+node pk_photos
+narr: Nadia and a man with a beard on a beach. Nadia and Ruth in rain hats on the creek path, both laughing at the photographer. Nadia at the hospital piano, Sunday-best, with a nurse leaning on the lid, both mid-laugh.
+narr: The nurse is Marisol. She sees you looking. She takes the photograph out of your hands gently and wraps it in a tea towel and puts it in the box, face down.
+goto pk_hub
+
+node pk_bench
+narr: The piano bench. Its lid is up already. Inside, sheet music, a lot of it — the Chopin, Für Elise in a child's edition with stars on it.
+narr: It's been gone through. Not packed. Gone through. The pages are fanned, like someone ran a thumb down the stack looking for something thicker than paper.
+think: "I've put it in the piano bench, under the Chopin. It's the only place nobody ever looks."
+set flag.sawBench = true
+goto pk_hub
+
+node pk_watch
+narr: Marisol, kneeling by the box, folding a cardigan. Folding it again. Again. Her hands are very steady and she can't get it right, and she keeps folding it.
+narr: When she sees you watching, she smiles, and puts it in the box half-folded, and says, "Muscle memory. Hospital corners. I can't turn it off."
+goto pk_hub
+
+node pk_hub
+examine "Nadia's front room."
+- photos "The photographs on the piano" -> pk_photos
+- table "The piano bench" -> pk_bench
+- window "Look at Marisol, not the room" -> pk_watch
+- hallway! "“I think I've done enough for tonight.”" -> pk_done
+
+node pk_done
+C01 (gentle_smile) [look_player]: Thank you. Really. You're good company for a sad job.
+C01 (neutral) [speaking]: Did Nadia ever give you anything? To keep? She was giving people things, at the end. Little things. Her sister wants to know where everything went.
+choice "Marisol is taping a box shut. She doesn't look up."
+- "“No. Nothing.”" -> pd_no
+- "“She told me about Ruth's notebook.”" {mariSuspects += 2; flag.toldMariNotebook = true} -> pd_notebook
+
+node pd_no
+C01 (gentle_smile) [relaxed]: No. Of course. She was very private. Go home. I'll finish up.
+exit C01 door
+goto night
+
+node pd_notebook
+C01 (neutral) [stop]: Ruth's notebook.
+C01 (gentle_smile) [speaking]: Right. Celeste mentioned something like that. Some diary. I don't think it was anything — Ruth wrote down the weather. She'd have written down what she had for lunch.
+narr: She tapes the box shut with one long pull. The tape screams.
+C01 (neutral) [look_player]: If it turns up, let me know, would you? For her sister. Go home. Lock your back door.
+exit C01 door
+goto night
+
+node night
+scene home.bedroom night overcast
+music unease
+narr: From your bed you can see Nadia's windows. The lights go off at No. 11, one at a time, in the order you'd walk through the house to leave it.
+narr: Then nothing. Then, a minute later, the side gate of No. 5, and Marisol's shape, crossing her own back garden in the dark, carrying a box.
+think: Photos and clothes. For her sister.
+if flag.garrowVoicemail -> vm else end_ep
+
+node vm
+narr: You remember the voicemail. You play it, finally, in the dark, with the phone pressed against your ear.
+choice "Garrow's voice says: “Call me back. It's about the tea.”"
+- "Call her back now." -> vm_call
+- "Not tonight." -> end_ep
+
+node vm_call
+voice GARROW: Late. Fine. Lorazepam. In the tea. Not hers. That's what it's about. Don't tell anyone. Go to sleep.
+evidence ev_lorazepam
+set flag.garrowTalks = true
+goto end_ep
+
+node end_ep
+music off
+narr: You lie awake and do the sum Garrow told you to do quietly.
+think: Ruth had a notebook about the hospital. Nadia had Ruth's notebook. Someone who knew a medicine cabinet sat on a bench with Nadia and poured the tea.
+think: Someone who knew Nadia had the notebook. Celeste told "a friend at the hospital". Nadia told the whole lawn after two sherries. You were on the lawn.
+think: You were on the lawn. So was half the street. That's the trouble. Everyone was on the lawn.
+card "Friday 9 October" "Different now."
+end

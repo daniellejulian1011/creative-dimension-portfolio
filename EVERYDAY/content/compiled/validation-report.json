@@ -133,6 +133,28 @@
       "examines": 4,
       "puzzles": 1,
       "evidence": 1
+    },
+    {
+      "id": "E13",
+      "nodes": 41,
+      "lines": 70,
+      "words": 1765,
+      "choices": 10,
+      "options": 25,
+      "examines": 2,
+      "puzzles": 0,
+      "evidence": 2
+    },
+    {
+      "id": "E14",
+      "nodes": 37,
+      "lines": 70,
+      "words": 1838,
+      "choices": 6,
+      "options": 17,
+      "examines": 0,
+      "puzzles": 1,
+      "evidence": 3
     }
   ]
 }
