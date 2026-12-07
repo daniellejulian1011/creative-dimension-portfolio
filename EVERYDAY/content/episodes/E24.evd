@@ -1,0 +1,260 @@
+episode E24 "Everyday"
+season 4
+day "Saturday 24 October"
+summary "The morning after the storm. Branches in the road, water in the cellars, and a street that has to decide what kind of street it is going to be from now on."
+
+node start
+scene street morning fog
+music off
+card "Episode 24" "Everyday"
+narr: Saturday. The storm has gone east and left fog behind it, thick and white and still. Juniper Way is full of branches. The maple outside No. 14 has lost a limb the size of a car, and it lies across your lawn like something that fell asleep there.
+narr: Everything drips. Somewhere a gutter is still emptying itself, one note, over and over. A bird you don't know the name of is singing as if nothing whatever has happened.
+if !juneAlive -> june_gone else check_simon
+
+node june_gone
+prop police_tape on
+enter C12 lawn walk crying
+narr: There is police tape across the end of the creek path. A patrol car. And on the lawn of No. 9, in his dressing gown, in the fog, Arthur Penhallow, standing quite still, looking at nothing.
+C12 (crying) [distress]: They found her at the culvert. At six. She had the sketchbook inside her coat. Buttoned in. It was dry. The only dry thing.
+C12 (crying) [look_away]: Fifty-one years. I said "mustn't" to her for fifty-one years and she married me anyway. I didn't say it last night. I was asleep. I was asleep.
+narr: You stand with him on the wet grass. There's nothing to say, so you don't say it. After a long time he puts his hand on your shoulder, and leaves it there, and you both understand it isn't forgiveness, and isn't blame.
+exit C12 walk
+goto check_simon
+
+node check_simon
+if !simonAlive -> simon_gone else check_fate
+
+node simon_gone
+prop police_tape on
+enter C03 near walk crying
+enter C08 lawn walk exhausted
+narr: Tape round the garage flat behind No. 12. Two officers carrying library books out in evidence bags, one at a time, as if they were something precious. Which they were.
+C03 (crying) [hold]: He was so quiet. Thirty-one years in our back garden and I don't think I ever asked him in for dinner. I asked him to take the bins down. I asked him to stop parking the van in front of the garage.
+C08 (exhausted) [look_away]: He gave me a book once. On waxwings. Because Theo said I'd asked about them. I hadn't. I read it anyway. I never told him I read it.
+exit C03 walk
+exit C08 walk
+goto check_fate
+
+node check_fate
+if marisolFate == arrested -> fate_arrested else fate_other
+
+node fate_other
+if marisolFate == dead -> fate_dead else fate_free
+
+node fate_arrested
+prop police_car on
+enter C02 walk walk exhausted
+narr: Garrow's car is outside No. 5 with two others. The Vances' front door is open. An officer is carrying out a bag of clothes, a pair of nurse's clogs, a box from under the sink.
+C02 (exhausted) [stop]: She asked for her coat. That's all she said. "I'll need my coat." Like she was going to work. She said it to me, not to them. She didn't say anything else.
+C02 (withdrawn) [look_away]: I keep waiting to feel something. Relief. Grief. Anything. I feel like I've been holding a heavy door open for a month and somebody's finally walked through it.
+choice "Theo is standing on his lawn in the fog."
+- "“You're not alone in this, Theo.”" {rel.C02 += 1; community += 1} -> fa_alone
+- "“Do you want to come inside? Coffee. Nothing else.”" {rel.C02 += 1} -> fa_coffee
+
+node fa_alone
+C02 (sad) [listening]: Everyone keeps saying that. You're the first one I believe. I don't know why. Maybe because you were alone in it for a while too.
+goto fa_after
+
+node fa_coffee
+C02 (gentle_smile) [listening]: Coffee. Nothing else. That's the nicest thing anybody's offered me in a month.
+goto fa_after
+
+node fa_after
+exit C02 walk
+prop police_car off
+goto morning_street
+
+node fate_dead
+prop police_tape on
+enter C02 lawn walk withdrawn
+narr: The creek is still a brown roaring thing, over its banks, full of branches. There are people in waders along the edge of it at the culvert, and a police boat, absurd on a creek you could jump across in August.
+narr: Theo stands on his lawn and watches them. A police officer talks to him for a long time. He nods, and nods, as if he's being given directions.
+C02 (withdrawn) [look_player]: You were there. They said you were there. Did she — did she say anything? At the end? Anything at all?
+choice "Theo is asking what his sister's last words were."
+- "“She looked back. I think she was looking for you.”" {rel.C02 += 1} -> fd_kind
+- "“No. Nothing. I'm sorry.”" -> fd_true
+
+node fd_kind
+C02 (crying) [look_away]: Looking for me. Yeah. She always did that. At every road. She'd look back to see if I was holding on.
+goto fd_after
+
+node fd_true
+C02 (sad) [listening]: Nothing. Okay. That's — I think I'd rather know it was nothing. Then I don't have to wonder what it meant.
+goto fd_after
+
+node fd_after
+exit C02 walk
+goto morning_street
+
+node fate_free
+enter C01 by_mailbox walk gentle_smile
+narr: And at the mailboxes, in a rain jacket, dragging a branch off the pavement, Marisol Vance. Pink-cheeked from the cold. Hair tied back. Clipboard tucked under one arm.
+C01 (gentle_smile) [greet]: Morning! You survived. We all survived, it's a miracle. Dom's got a chainsaw going at the bottom, if your maple needs doing. I've got a list.
+narr: She smiles at you. Exactly the way she smiled on your porch in September, with the lasagne. There is nothing in it. That's what you notice. There's nothing in it at all.
+think: Whatever happened last night, it happened somewhere she has already folded up and put away. This morning she's a nurse with a list, and the list has your name on it, ticked.
+exit C01 walk
+goto morning_street
+
+node morning_street
+checkpoint
+music juniper_theme
+scene street afternoon overcast
+narr: By noon, the whole street is out. Not because anybody organised it. Because there are branches in the road and water in the cellars and you can't sit in your house looking at a tree on your lawn forever.
+enter C04 lawn walk exhausted
+enter C10 near walk neutral
+narr: Dom with a chainsaw. Mateo with the wheelbarrow, narrating. Imogen, at noon, which is the middle of her night, in pyjama bottoms and wellies, carrying a bin bag of leaves she doesn't seem to know what to do with.
+C10 (neutral) [speaking]: Uncle Dom has cut up four trees today. He hasn't said a word. It's the most at peace I've ever seen him.
+C04 (exhausted) [look_player]: Your maple. I'll do it after the Penhallows'. Don't touch it. You'll lose a hand. I'm not doing another back door this year.
+choice "Juniper Way is clearing up after the storm."
+- "Grab a pair of gloves and work the street with them until dark." {community += 1; rel.C04 += 1; rel.C10 += 1} -> work
+- "Thank them, and go and sit with whoever needs sitting with." {rel.C12 += 1; rel.C05 += 1} -> sit_with
+- "Go back inside. You've done enough." -> inside
+
+node work
+narr: You work until your back gives out and then keep going. You drag branches. You hold ladders. You carry four hundred sodden sandbags from the low end of the street back up to Arthur's drive, where they lie like something that died.
+narr: Nobody talks about last night. Everybody talks about the trees. At four o'clock, Celeste brings out a tray of tea in mismatched mugs, and nobody makes a joke about it, and everybody drinks it standing in the road.
+goto mid_after
+
+node sit_with
+narr: You knock on doors. At No. 9, at No. 12, at No. 3. You don't ask anything. You sit in kitchens and drink tea and let people talk about the storm, or about nothing, or not talk at all.
+narr: Imogen falls asleep at her own kitchen table while you're there, mid-sentence, with her head on her arms. You put a blanket on her and let yourself out.
+goto mid_after
+
+node inside
+narr: You go inside and close the door and sit in the armchair facing the hall. Through the window you can hear chainsaws, and laughter, once, and somebody calling somebody else's name.
+think: You've done enough. You have. It's only that "enough" turns out to be a lonely number.
+goto mid_after
+
+node mid_after
+exit C04 walk
+exit C10 walk
+enter C03 by_mailbox walk exhausted
+enter C08 lawn walk withdrawn
+narr: Celeste and Graham are standing at the end of their drive, side by side, not touching, looking at the hole in their fence where a branch came through in the night.
+C08 (withdrawn) [look_player]: I told Garrow everything this morning. The park lot. The car. Why I was there. Who I was meeting. All of it. Celeste was in the room.
+C03 (exhausted) [arms_crossed]: I was. I've decided I'm going to be angry about it next week. This week there's a fence.
+C08 (sad) [look_away]: A month I said nothing, because I was more frightened of my own kitchen than of a woman in scrubs on the path. I'll carry that. I should carry it.
+narr: Celeste reaches over without looking and takes a leaf out of his hair. It's the smallest thing. You look away, because it isn't yours to see.
+exit C03 walk
+exit C08 walk
+if accusedPublic && accused != C01 && accused != none -> wrong_check else garrow_visit
+
+node wrong_check
+scene street evening overcast
+music grief
+narr: Garrow finds you at five, by your gate. She doesn't get out of the car. She winds the window down and talks to you through it, with the engine running.
+voice GARROW: The person you named in that garage last night was at home with their family from nine until morning. Three witnesses and a doorbell camera. We spoke to them for six hours, because of you. Half the street watched us knock.
+voice GARROW: I'm not telling you this to make you feel bad. I'm telling you because there's still time today to stand on that street and say you got it wrong. Tomorrow, it'll be in the Ledger, and there won't be.
+choice "Garrow is waiting for an answer."
+- "Go and say it. To them, and to the street. Out loud." {wrongRetracted = true; community += 1} -> retract
+- "“I still think I was right.”" -> no_retract
+
+node retract
+narr: You walk to their door. Half the street is out clearing branches, and every one of them stops to watch you go up the path.
+narr: You say it on their doorstep, loud enough for the street. I was wrong. I'm sorry. I said your name in front of everyone, and I was wrong, and I'm sorry.
+narr: They don't forgive you. They don't have to. But they nod, once, and the people on the street go back to their branches, and that night, nobody throws a brick.
+memory retracted "You stood on a doorstep and said you were wrong, loud enough for the whole street to hear."
+goto evening
+
+node no_retract
+narr: Garrow looks at you for a long moment. Then she winds the window up, and drives away, very slowly, the way you drive past an accident.
+think: You were certain. You're still certain. You tell yourself that certainty is a kind of evidence. It isn't. You know that. You keep telling yourself anyway.
+goto evening
+
+node garrow_visit
+if toldGarrow -> garrow_thanks else evening
+
+node garrow_thanks
+scene street evening overcast
+voice GARROW: Thank you. For coming to me before you went to anyone else. Most people go to the paper first. Or to the pub. Or to the person.
+voice GARROW: Whatever happens now — and I don't know yet what happens now — the next part is mine. Go home. Sleep. I mean it. Eight hours. That's a police instruction.
+goto evening
+
+node evening
+scene street evening clear
+enter C11 near walk exhausted
+narr: Lena catches you at your gate as the light goes, with her notebook out and her pen not moving, the way Garrow held hers on Thursday morning.
+C11 (exhausted) [hold]: I've got to file something tonight. Front page, my editor says. The storm, and — everything. I've written it four times. Every version is about me.
+C11 (sad) [look_player]: I want one sentence from somebody who lives here. Not a quote. Not "a neighbour said". Just — what do I tell people about Juniper Way?
+choice "Lena is waiting with her pen."
+- "“Write about Ruth and Nadia. Not about the street. Not about us.”" {rel.C11 += 1} -> le_names
+- "“Tell them we're still here. Tell them it's an ordinary street.”" {community += 1} -> le_street
+- "“Don't write it yet. Wait until you know it all.”" -> le_wait
+
+node le_names
+C11 (sad) [listening]: Ruth Ellery and Nadia Kessler. First paragraph. Before the police, before the hospital, before anybody else's name. Yes. That's the story.
+goto le_after
+
+node le_street
+C11 (gentle_smile) [listening]: An ordinary street. Okay. That's the scariest headline I can think of, and it's true. I'll use it.
+goto le_after
+
+node le_wait
+C11 (neutral) [speaking]: Wait. Two sources. My own rule. I'll file the storm, and the trees, and the sandbags. The rest can wait until it's true.
+goto le_after
+
+node le_after
+exit C11 walk
+narr: Down the street, Imogen's door opens. She comes out in a dressing gown with a mug, sits down on her step, and lifts the mug to you, an ordinary hello from an ordinary step in an ordinary evening. It's the first time you've seen her outside at dusk.
+goto dusk
+
+node dusk
+scene home.bedroom evening clear
+music juniper_theme
+narr: Evening. The fog has lifted and the sky over Juniper Way is the clearest it's been in a month, washed, pale gold at the edges. From your bedroom window you can see the whole street.
+narr: Porch lights coming on, one by one, on their timers. Somebody's sprinkler, still on its summer timer, starting up on a lawn already soaked by a storm. A dog. A child's bike, left out, wet.
+think: An ordinary evening. It looks exactly like the first one, in September, when you'd been here six months and knew nobody's name.
+examine "Your bedroom, in the last of the light."
+- window "The street" -> b_window
+- photo "The lake photograph" -> b_photo
+- books "The library books" -> b_books
+- dresser! "Arthur's envelope" -> b_envelope
+
+node b_window
+narr: No. 7, boarded, with RUTH — WE REMEMBER faded nearly to nothing by the rain. No. 11, the FOR SALE sign flat on the lawn where the wind left it. Nobody has stood it back up. Nobody wants to be the one who does.
+goto b_look
+
+node b_photo
+narr: The lake, with nobody in it. You've stopped finding it lonely. Tonight it looks like somewhere a person could go and sit, and nobody would ask them anything.
+goto b_look
+
+node b_books
+narr: The library books are three days overdue. You'll take them back on Monday. There will be a different person at the desk, and they'll stamp them, and say "Thanks", and not look up.
+think: Every ordinary thing is going to have a missing person in it for a while. That's what afterwards is. You're going to have to learn to live in it.
+goto b_look
+
+node b_look
+examine "Your bedroom, in the last of the light."
+- window "The street" -> b_window
+- photo "The lake photograph" -> b_photo
+- books "The library books" -> b_books
+- dresser! "Arthur's envelope" -> b_envelope
+
+node b_envelope
+narr: Arthur's envelope is still on your bedside table. The lease release. Effective on any date of the tenant's choosing.
+choice "Arthur's envelope is on the bedside table."
+- "Tear it up. You live here." {rel.C12 += 1} -> stay_final
+- "Put it in the drawer. Not tonight." -> drawer_final
+- "Use it. Pack. Start again somewhere nobody knows your name." [accused != C01] {leftAfter = true} -> leave_final
+
+node stay_final
+narr: You tear it in half, and in half again, and put the pieces in the bin, and feel foolish, and feel better.
+memory stayed "You tore up Arthur's envelope and stayed on Juniper Way."
+goto final
+
+node drawer_final
+narr: You put it in the drawer with the torch and the spare batteries and the notebook you kept on the backs of receipts. A door. You don't have to use a door to be glad it's there.
+goto final
+
+node leave_final
+narr: You fill the first box that night. Books. The lake photograph. A mug with a crack in it you've never been able to throw away.
+narr: From the window, while you're packing, you watch the street turn its porch lights on. You know every name now. You know which lights are on timers and which ones somebody switches on by hand.
+goto final
+
+node final
+music off
+narr: It's an ordinary Saturday evening on Juniper Way. Somebody is cooking onions. Somebody is practising the same four bars of a piano piece over and over, and getting them wrong in the same place every time.
+think: Everyday. That's what Ruth wrote in her notebook, on the first page, before any of the names. "Everyday — the things nobody notices because they happen every day."
+think: You noticed. That's all you did, in the end. You noticed, and you decided what to do about it. Everybody on this street did. That's what this is. That's what it always was.
+card "Saturday 24 October" "Everyday"
+ending
