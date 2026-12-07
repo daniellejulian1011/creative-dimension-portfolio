@@ -210,6 +210,61 @@
       "examines": 2,
       "puzzles": 0,
       "evidence": 0
+    },
+    {
+      "id": "E20",
+      "nodes": 30,
+      "lines": 70,
+      "words": 1926,
+      "choices": 6,
+      "options": 16,
+      "examines": 0,
+      "puzzles": 0,
+      "evidence": 2
+    },
+    {
+      "id": "E21",
+      "nodes": 37,
+      "lines": 70,
+      "words": 1880,
+      "choices": 4,
+      "options": 14,
+      "examines": 2,
+      "puzzles": 1,
+      "evidence": 0
+    },
+    {
+      "id": "E22",
+      "nodes": 36,
+      "lines": 73,
+      "words": 1985,
+      "choices": 5,
+      "options": 14,
+      "examines": 0,
+      "puzzles": 0,
+      "evidence": 0
+    },
+    {
+      "id": "E23",
+      "nodes": 32,
+      "lines": 81,
+      "words": 2241,
+      "choices": 6,
+      "options": 14,
+      "examines": 0,
+      "puzzles": 0,
+      "evidence": 0
+    },
+    {
+      "id": "E24",
+      "nodes": 40,
+      "lines": 70,
+      "words": 2094,
+      "choices": 6,
+      "options": 15,
+      "examines": 2,
+      "puzzles": 0,
+      "evidence": 0
     }
   ]
 }
