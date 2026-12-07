@@ -1,0 +1,220 @@
+episode E20 "What Was Left"
+season 4
+day "Thursday 22 October"
+summary "Detective Garrow comes back. The council clears the storm drains before Friday's storm. Something has been waiting in the dark under the playground for a month."
+
+node start
+scene street morning overcast
+music off
+card "Episode 20" "What Was Left"
+prop police_car on
+narr: Thursday. Eight o'clock exactly. A grey unmarked car pulls up outside No. 14 and stays there with its engine running for a full minute before the door opens.
+narr: Detective Ines Garrow looks older than she did in September. She has a paper cup of coffee in each hand. She gives you one without asking how you take it. She has guessed right.
+voice GARROW: I've read your emails. Lena Hart's emails. Arthur Penhallow's letter, which is four pages long and has footnotes. A voicemail from a Mrs. Penhallow about a sketchbook. I have been back in this county for eleven hours.
+voice GARROW: So. Before I read anything else. You tell me. In your own words. What do you think happened on this street?
+choice "Garrow is standing on your path with her notebook open and her pen not moving."
+- "Tell her everything, in order, from the glass to the scans." {flag.garrowBriefed = true} -> brief_all
+- "“Ask me about evidence. Don't ask me about guesses.”" {flag.garrowBriefed = true} -> brief_facts
+- "“I think you already know. I want to hear you say it first.”" -> brief_wait
+
+node brief_all
+narr: You tell her. It takes forty minutes and both coffees. She writes the whole time, small and fast, and only stops you twice: once at the hand, once at the bench.
+voice GARROW: You did a lot of this yourself. I'm going to say that once as a compliment and once as a warning, and I need you to hear the second one louder.
+goto garrow_after
+
+node brief_facts
+narr: You give her what you hold and nothing you don't. The glass. The call. The times. The pages. She writes down every item and puts a small mark beside some of them.
+voice GARROW: Good. That's exactly the right instinct. Guesses are how people end up in the paper. Facts are how people end up in court.
+goto garrow_after
+
+node brief_wait
+narr: She looks at you for a while over the top of the notebook.
+voice GARROW: I'm a detective. I don't say anything first. It's the whole job. You'd be amazed what people tell you if you just wait.
+think: She's waited a month. You've waited a month. Somebody on this street has been waiting a month too.
+goto garrow_after
+
+node garrow_after
+voice RADIO: — the county has issued a severe weather warning for Friday night, with gusts up to sixty miles an hour and flash flooding possible along the creek —
+voice GARROW: You hear that? The council's clearing every storm drain in the subdivision today, before it hits. I've asked them to call me if they find anything other than leaves. They think I'm mad. They're probably right.
+narr: She drives off toward the main road. The police car sign comes off the street with her, and Juniper Way looks smaller without it.
+prop police_car off
+goto drains
+
+node drains
+checkpoint
+music investigation
+narr: The street smells of wet leaves and diesel. Every recycling bin has been brought in early, by people who have suddenly started reading weather warnings to the end.
+narr: Half past ten. An orange council truck with a vacuum tank crawls up Juniper Way, stopping at every grate. Two men in hi-vis lift each one with a hook and feed a fat hose down into the dark.
+enter C02 walk walk neutral
+C02 (neutral) [greet]: They're doing the playground one next. By the swings. It hasn't been cleared since — I don't know. Ever. The kids drop things down it. I lost a matchbox car down it in 1996.
+C02 (withdrawn) [look_away]: Mari asked me this morning when they were doing ours. Twice. She's off today. She's never off on a Thursday.
+choice "Theo is heading down toward the playground."
+- "“Let's go and watch. I want to see what's down there.”" {rel.C02 += 1} -> watch
+- "Help Arthur fill sandbags for the low end of the street instead." {rel.C12 += 1; community += 1} -> sandbags
+- "Go back inside. Let the council do its job." -> inside
+
+node watch
+exit C02 walk
+scene street afternoon overcast
+narr: The playground grate is under the lamp post at the far end, where the creek path comes out. Eighteen inches square. Iron, with a pattern of leaves cast into it that you've walked over a hundred times.
+enter C02 lawn walk worried
+narr: The men lift it. The hose goes down. It gurgles and coughs up a month of leaves, a tennis ball, a child's mitten, a crisp packet from a brand they stopped making.
+narr: Then the hose chokes. One of the men swears, kneels, reaches in up to his shoulder, and comes up with a white plastic bag, knotted at the top, heavy at the bottom. A pharmacy bag. There's a blue logo through the mud.
+C02 (shocked) [startled]: That's — that's a Calloway General bag. The outpatient pharmacy. They're — we've got a drawer full of them at home. Mari brings our prescriptions back in them.
+narr: The council man is already loosening the knot to see whether it's rubbish.
+choice "The bag is half open in a council worker's glove."
+- "“Stop. Don't open it. Put it down on the grass. I'm calling Detective Garrow.”" {flag.stoppedCrew = true} -> knife
+- "“It's probably nothing. Bin it.”" -> knife_lost
+
+node knife
+narr: He looks at you as if you've lost your mind, and then at your face, and then he puts it down on the grass very carefully, the way you'd put down something that might go off.
+narr: You don't touch it. Through the gap in the knot you can see the handle of a knife, the black plastic kind from a kitchen block, and something dark dried along the edge of the bag.
+inspect bag_knife "A kitchen knife in a Calloway General Hospital pharmacy bag, recovered from the playground storm drain at the end of the creek path, Thursday 22 October, 10:52."
+evidence ev_knife_bag
+sfx evidence
+narr: Garrow is there in nine minutes, which means she didn't go far. She gloves up and bags the bag and doesn't say anything at all until it's in her car.
+voice GARROW: Nobody touched it? Good. Nobody says the word "knife" to anyone. Not to Lena. Not to your mother. That includes you, Mr. Vance.
+C02 (withdrawn) [look_away]: I won't. Who would I — I won't.
+set flag.theoSawKnife = true
+goto watch_after
+
+node knife_lost
+narr: He nods and swings the bag up into the back of the truck, onto a month of wet leaves. The vacuum hose roars. The truck moves on to the next grate.
+C02 (confused) [listening]: Probably nothing. Yeah. People throw all sorts of stuff in there.
+think: Probably nothing. You keep seeing the logo through the mud for the rest of the day. You don't know why.
+set flag.theoSawKnife = true
+goto watch_after
+
+node watch_after
+narr: Across the street, at No. 5, the kitchen blind is down. As you look, one slat lifts, and then drops.
+if flag.stoppedCrew -> mari_saw else afternoon
+
+node mari_saw
+set mariSuspects += 1
+think: Somebody in the Vance kitchen just watched a detective put a pharmacy bag into the boot of her car.
+exit C02 walk
+goto afternoon
+
+node sandbags
+exit C02 walk
+scene street afternoon overcast
+enter C12 lawn walk exhausted
+narr: Arthur has had two tons of sand delivered to the low end of the street, where the creek comes up first, and four hundred empty bags. He has a shovel he has clearly never used before.
+C12 (exhausted) [hold]: I am seventy-eight years old. I have a law degree from a university you'd recognise. I have never filled a sandbag. I am discovering that it is a skill.
+narr: You fill bags for three hours. Dom turns up with a better shovel. Mateo turns up with music. Even Graham turns up, in a waxed jacket, and fills six bags very slowly and has to sit down.
+C12 (gentle_smile) [speaking]: This is what streets are for. I'd forgotten. One does, in a nice neighbourhood. One forgets that the point of a neighbour is the sand.
+narr: At about eleven, a council worker at the playground end shouts something. A small crowd forms around the grate for a few minutes and then disperses. You're too far away and too sandy to see.
+if flag.garrowBriefed -> sand_garrow else afternoon
+
+node sand_garrow
+voice GARROW: It's Garrow. The drain crew found something at the playground. Because you told me where to look this morning, I told them what to look for. I'll show you a photograph. I can't show you anything else.
+narr: She sends it. A white plastic pharmacy bag on wet grass. A black knife handle through the knot.
+inspect bag_knife "Police photograph: a kitchen knife in a Calloway General Hospital pharmacy bag, recovered from the playground storm drain, Thursday 22 October."
+evidence ev_knife_bag
+sfx evidence
+goto afternoon
+
+node inside
+exit C02 walk
+scene home.bedroom afternoon overcast
+narr: You go back in and do the kind of chores that make a day disappear. Laundry. A bill you've been ignoring. A long phone call with your own family in which you tell them almost nothing, and they can hear you telling them almost nothing.
+narr: At about eleven there's shouting down at the playground end. A council worker. A small crowd. By the time you get to your window, it's dispersed and the truck has moved on.
+think: Whatever it was, it went into the back of the truck with the leaves. Or it didn't. You'll never know which.
+goto afternoon
+
+node afternoon
+scene street afternoon overcast
+card "Thursday" "Afternoon"
+music unease
+enter C03 porch_door door withdrawn
+narr: Celeste is on your porch when you get back. Not the property-value Celeste. A Celeste without her lipstick, in a fleece, holding a casserole dish as if it were a shield she'd forgotten to put down.
+C03 (withdrawn) [hold]: I have to tell somebody this before I tell the detective, or I'll lose my nerve. I told Marisol about the notebook. On the eighth. On the lawn, after Nadia — I said, "Poor Nadia thinks Ruth kept a diary of everyone's sins."
+C03 (crying) [distress]: I thought it was gossip. I thought I was being kind, warning a friend. I've been sick about it since the eleventh. Since Nadia.
+choice "Celeste is crying on your porch, holding a casserole."
+- "“Tell Garrow exactly that. Word for word.”" {rel.C03 += 1; flag.celesteConfess = true} -> ce_garrow
+- "“You couldn't have known, Celeste.”" {rel.C03 += 1} -> ce_kind
+- "“You should have said this a month ago.”" {rel.C03 -= 1} -> ce_hard
+
+node ce_garrow
+C03 (sad) [listening]: Word for word. Yes. I'm good at that. I've got the minutes of every HOA meeting since 2009. I'll tell her I've got minutes of this too.
+goto ce_after
+
+node ce_kind
+C03 (sad) [look_away]: Everyone keeps saying that. It's the kindest thing anyone says, and it's the thing that makes it worst. I could have known. I just didn't want to.
+goto ce_after
+
+node ce_hard
+C03 (crying) [look_away]: Yes. I know. You're the first person who's said so. Thank you, I think. I'll go now.
+goto ce_after
+
+node ce_after
+narr: She leaves the casserole on your porch rail. It's lasagne. You don't know why that matters, and then you remember Marisol's, at the wake, and you put it in the fridge anyway.
+exit C03 walk
+enter C11 walk walk worried
+C11 (worried) [speaking]: Something was in the playground drain. Two council guys aren't talking and one is. Garrow's car went down there and came back. I'm not printing anything. I'm asking because I'm scared, not because I'm a reporter.
+choice "Lena is asking. Garrow said not to say."
+- "“I can't tell you. Garrow asked. I'm sorry.”" {rel.C11 += 1} -> le_no
+- "Tell her about the bag." [has(ev_knife_bag)] {flag.toldLenaKnife = true; mariSuspects += 1} -> le_yes
+
+node le_no
+C11 (neutral) [listening]: That's — actually that's the right answer. I'd have hated you a bit if you'd told me. Okay. I'll be scared without the details. That's most of journalism.
+goto le_after
+
+node le_yes
+C11 (shocked) [startled]: A pharmacy bag. From the — okay. Okay. I'm not printing that. I'm not telling anyone. I'm going to go home and lock my door and sit with it.
+narr: Lena tells one person. Lena always tells one person. By seven, the one person has told the Vances' neighbour that "they found something from the hospital in the drain".
+goto le_after
+
+node le_after
+exit C11 walk
+goto night
+
+node night
+scene home.kitchen night overcast
+music dread
+ambience house_night_rain
+narr: The wind starts at ten. Not the storm yet. Its rehearsal. The maple outside your window throws its last leaves at the glass in handfuls.
+narr: At half eleven, there's a knock at your back door. Not the front. The back. Three knocks, soft, the way you'd knock if you didn't want the street to hear.
+sfx door_knock
+if flag.theoSawKnife -> theo_door else empty_door
+
+node theo_door
+narr: You stand very still. The knock comes again. Then a voice, low through the glass.
+enter C02 doorway door exhausted
+C02 (exhausted) [nervous]: It's Theo. It's only Theo. I came over the back fence. I didn't want her to see me cross the street.
+C02 (terrified) [distress]: She's been washing the kitchen floor since four o'clock. She's washed it three times. She asked me what they found in the drain. I said I didn't know. I've never lied to her before. Not once in thirty-one years.
+C02 (crying) [look_away]: And I keep thinking about the bag. And the twelve-thirty. And her hand. And I keep making it not mean anything, and it keeps meaning something.
+choice "Theo is standing in your kitchen in his socks."
+- "“Then tell Garrow what you just told me. All of it.”" [has(ev_theo_timeline)] {rel.C02 += 1; flag.theoConsidering = true} -> th_tell
+- "“You don't have to decide anything tonight. Sit down.”" {rel.C02 += 1} -> th_sit
+- "“Go home, Theo. If she notices you're gone —”" -> th_home
+
+node th_tell
+C02 (terrified) [listening]: Against my sister. In a room. With a tape running. Saying "she came in at twelve-thirty and she was washing her hand."
+C02 (crying) [look_away]: I don't know if I can. I don't know if I can't. Ask me tomorrow. Ask me tomorrow and I'll know.
+goto th_after
+
+node th_sit
+narr: He sits at your kitchen table. You make him tea he doesn't drink. For forty minutes he tells you about being nine years old and Marisol being fifteen and walking him to school every day for six years, holding his hand at every road.
+C02 (sad) [listening]: She was the best person I knew. She might still be. That's the part I can't — she might still be the best person I know, and also.
+goto th_after
+
+node th_home
+C02 (frightened) [startled]: Yeah. Yeah, you're right. She'll — yeah.
+narr: He goes back over the fence in the dark. You hear the Vances' back door open and close. Then nothing. Then the kitchen light at No. 5 goes off.
+goto th_after
+
+node th_after
+exit C02 door
+goto end_night
+
+node empty_door
+narr: You open it. There's nobody there. The back garden, the fence, the wind in the creek trees. A gate somewhere banging on its latch.
+think: The wind. It's the wind. Somebody's gate. You lock the door, and check it, and check it again.
+goto end_night
+
+node end_night
+narr: Past midnight. From your bedroom window: a light on in every house on Juniper Way. Nobody on this street is asleep. Everybody on this street is pretending to be.
+voice RADIO: — Friday night into Saturday, the worst of it between midnight and four, residents near the creek are advised —
+card "Thursday 22 October" "Tomorrow, the storm."
+end
