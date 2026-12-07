@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "warnings": [],
+  "episodes": [
+    {
+      "id": "E01",
+      "nodes": 42,
+      "lines": 92,
+      "words": 1878,
+      "choices": 5,
+      "options": 14,
+      "examines": 4,
+      "puzzles": 0,
+      "evidence": 0
+    }
+  ]
+}

@@ -13,6 +13,7 @@ namespace Everyday.Narrative;
 ///
 ///   dotnet run --project narrative-tools -- compile   [--root EVERYDAY] [--no-sim] [--cap 6000]
 ///   dotnet run --project narrative-tools -- check     (validate + simulate, write nothing)
+///   --partial  development only: allow missing episodes, skip simulation (the release build refuses the output)
 /// </summary>
 public static class Program
 {
@@ -20,13 +21,14 @@ public static class Program
     {
         string cmd = args.Length > 0 && !args[0].StartsWith("--") ? args[0] : "compile";
         string? root = Arg(args, "--root");
-        bool sim = !args.Contains("--no-sim");
+        bool partial = args.Contains("--partial");
+        bool sim = !args.Contains("--no-sim") && !partial;
         int cap = int.TryParse(Arg(args, "--cap"), out var c) ? c : 6000;
 
         root ??= FindRoot(Directory.GetCurrentDirectory());
         if (root is null) { Console.Error.WriteLine("Cannot find the EVERYDAY project root (folder containing content/episodes)."); return 2; }
         var content = Path.Combine(root, "content");
-        var result = Build(content, sim, cap, out var json, out var reportMd, out var reportJson);
+        var result = Build(content, sim, cap, out var json, out var reportMd, out var reportJson, partial);
 
         Console.WriteLine(reportMd);
         if (cmd == "compile" && result)
@@ -57,7 +59,7 @@ public static class Program
         return null;
     }
 
-    public static bool Build(string content, bool simulate, int cap, out JsonObject? compiled, out string reportMd, out JsonObject? reportJson)
+    public static bool Build(string content, bool simulate, int cap, out JsonObject? compiled, out string reportMd, out JsonObject? reportJson, bool partial = false)
     {
         var diag = new Diagnostics();
         var db = ContentDb.Load(content);
@@ -65,7 +67,7 @@ public static class Program
         var episodes = Directory.GetFiles(Path.Combine(content, "episodes"), "*.evd").OrderBy(f => f, StringComparer.Ordinal)
             .Select(parser.ParseFile).Where(e => e is not null).Cast<Episode>().ToList();
 
-        var validator = new ScriptValidator(db, diag);
+        var validator = new ScriptValidator(db, diag) { AllowPartial = partial };
         validator.Validate(episodes);
         DataValidator.Validate(db, diag);
 
@@ -89,6 +91,7 @@ public static class Program
             ["format"] = FormatInfo.NarrativeFormat,
             ["compiler"] = "everyday-narrative (C#) 1.0",
             ["sourceHash"] = ContentDb.SourceHash(content),
+            ["partial"] = partial,
             ["episodes"] = new JsonArray(episodes.OrderBy(e => e.Number).Select(EpisodeJson).ToArray<JsonNode?>()),
             ["data"] = new JsonObject
             {

@@ -1,0 +1,8 @@
+node_modules/
+build-work/
+narrative-tools/bin/
+narrative-tools/obj/
+narrative-tools/Tests/bin/
+narrative-tools/Tests/obj/
+test-results/
+dist/

@@ -19,6 +19,7 @@ public sealed class ScriptValidator
     public sealed record EpisodeStats(string Id, int Nodes, int Lines, int Words, int Choices, int Options, int Examines, int Puzzles, int Evidence);
 
     public List<EpisodeStats> Stats { get; } = new();
+    public bool AllowPartial { get; init; }
 
     public void Validate(List<Episode> episodes)
     {
@@ -26,7 +27,7 @@ public sealed class ScriptValidator
         foreach (var e in episodes)
             if (!ids.Add(e.Id)) _d.Error(e.File, 1, $"duplicate episode id {e.Id}");
         for (int n = 1; n <= 24; n++)
-            if (!ids.Contains($"E{n:00}")) _d.Error("(episodes)", 0, $"episode E{n:00} is missing");
+            if (!ids.Contains($"E{n:00}") && !AllowPartial) _d.Error("(episodes)", 0, $"episode E{n:00} is missing");
 
         var permanentlyGone = new Dictionary<string, string>(); // who -> episode where unconditionally removed
         foreach (var ep in episodes.OrderBy(e => e.Number))
