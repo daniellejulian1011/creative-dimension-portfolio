@@ -1,0 +1,246 @@
+episode E12 "Long Night"
+season 2
+day "Wednesday 7 October"
+summary "Nadia misses her four o'clock pupil. By nine, half the street is on the creek path with torches."
+
+node start
+scene street evening overcast
+prop groceries_porch on
+music off
+card "Episode 12" "Long Night"
+narr: At four, Nadia's four o'clock pupil and her mother stand on the porch of No. 11 for ten minutes, ringing, and then leave, and the mother rings Arthur, because everybody rings Arthur.
+narr: By six, Arthur has rung everyone. Nadia's sister in Dayton hasn't heard from her since Sunday. Her car is in the drive. Her phone goes straight to voicemail.
+enter C12 near walk worried
+enter C04 lawn walk worried
+enter C02 walk walk frightened
+C12 (worried) [speaking]: The police will take a report. They say a day isn't long, for an adult. I told them it was the longest day of my life and I've sat through a tax audit.
+C04 (worried) [arms_crossed]: Forget the police. We've got legs. The creek path, the park, the woods past the playground. Torches. We split up, we shout her name. That's how you find people.
+C02 (frightened) [nervous]: She walks the creek path. Every morning. With Ruth, then on her own. If she fell — if she slipped by the water —
+enter C05 by_mailbox walk frightened
+C05 (frightened) [hold]: She rang me last night. Half eight. To ask if the lamp by the playground was working, because she was "meeting someone who wants to help" and she didn't want to trip. I said it was buzzing but working. I said have fun. I said HAVE FUN.
+C12 (sad) [listening]: June. You couldn't have known.
+C05 (crying) [distress]: Everyone keeps saying that. Everyone keeps saying "you couldn't have known" like it's a nice thing. It's the worst thing. It means nobody could. It means it just keeps happening.
+exit C05 walk
+choice "Dom is handing out torches from his van."
+- "Take a torch. “Where do you want me?”" {community += 1; rel.C04 += 1} -> join
+- "“I'll stay by the phone in case she comes home.”" {rel.C12 += 1} -> phone
+- "“Has anyone told Marisol? She'd know what to do if Nadia's hurt.”" -> mari
+
+node join
+C04 (neutral) [speaking]: You and Theo. The creek path, from the playground down to the bench where it bends. Slow. Look in the water. Look in the reeds. Shout.
+goto search
+
+node phone
+C12 (relieved) [listening]: Thank you. I'm too slow for torches. We'll hold the fort, you and I. Come and sit on my porch. We'll be the ones who are here when she walks up the path, cross with all of us.
+narr: You sit on Arthur's porch with a phone between you. You last forty minutes. Then the shouting from the creek path changes note, and you are both on your feet, and you are running before you know you've decided.
+goto search_late
+
+node mari
+C12 (neutral) [look_away]: Marisol's on shift. Theo rang her. She said she'd come straight from work if we find anything.
+C02 (withdrawn) [look_away]: She said "if". She said "if you find anything". Like she — never mind.
+C04 (neutral) [speaking]: Take a torch. You and Theo. The creek path, from the playground down to the bench.
+goto search
+
+node search
+scene street night fog
+music dread
+light lamp
+card "Wednesday" "9:10 p.m."
+narr: The creek path at night is a different place. The fog sits on the water. The torches make little rooms of light that move with you, and outside them everything is the same grey.
+enter C02 near walk frightened
+narr: Theo walks beside you shouting "Nadia!" in a voice that keeps cracking, and then saying "sorry" to nobody, every time it cracks.
+narr: Behind you, other torches spread out along the backs of the gardens, calling. Dom's voice, deep and regular, like a foghorn. Simon's, higher, apologetic even now: "Nadia? Sorry — Nadia?"
+choice "Theo has stopped calling. He's breathing fast."
+- "“Keep shouting, Theo. She might hear you.”" -> se_shout
+- "“Talk to me. Tell me about the birds on this path.”" {rel.C02 += 1} -> se_birds
+
+node se_shout
+narr: He shouts. "Nadia!" The fog takes it and gives nothing back.
+goto se_on
+
+node se_birds
+narr: He tells you, haltingly, between shouts: the heron that stands in the creek at dawn like a man waiting for a bus; the kingfisher he's seen twice in five years; the owl that lives in the dead oak and that Nadia said sounded like someone blowing across a bottle.
+C02 (sad) [speaking]: She used to hoot back at it. Badly. It never answered. She said it was being polite.
+goto se_on
+
+node se_on
+C02 (frightened) [speaking]: The playground. The drain. She used to — Ruth used to bang on the drain cover with her stick and say it was the only thing on this path the council ever fixed.
+examine "The creek path, in torchlight. Move the light to look."
+- lamp_post "The playground lamp" -> s_lamp
+- trash "The storm drain by the playground" -> s_drain
+- street_far! "Keep going, down toward the bench" -> s_bench
+
+node s_lamp
+narr: The lamp buzzes. Orange. White. Orange. In its light the swings hang perfectly still, as if somebody has told them not to move.
+goto s_hub
+
+node s_drain
+narr: An iron grate in the kerb at the end of the playground, the creek running loud beneath it. Leaves. A crisp packet. The smell of cold water and iron.
+think: Nothing. Just a drain. You shine the torch down anyway, and the water swallows the light.
+goto s_hub
+
+node s_hub
+examine "The creek path, in torchlight."
+- lamp_post "The playground lamp" -> s_lamp
+- trash "The storm drain by the playground" -> s_drain
+- street_far! "Keep going, down toward the bench" -> s_bench
+
+node s_bench
+narr: Where the path bends with the creek, the bench. Your torch finds it before you're ready.
+goto bench
+
+node search_late
+scene street night fog
+music dread
+light lamp
+narr: The creek path. Fog and torches. People running toward one place. Dom's voice, very loud and very calm, saying "Don't touch anything. Nobody touch anything."
+enter C02 near walk terrified
+narr: Theo is standing in the middle of the path with his torch pointed at the ground. He doesn't seem to be able to lift it.
+goto bench
+
+node bench
+jumpscare sting
+narr: On the bench: a tartan flask, its cap off. Two cups set side by side, as if two people had been sitting there a moment ago and stepped away.
+narr: Below the bench, where the bank drops into the reeds, a coat. A long dark coat, and a hand, and the hand is very white, and the water is moving the fingers.
+C02 (terrified) [distress]: That's her coat. That's her coat. Nadia. NADIA —
+music grief
+choice "Theo is about to go down the bank."
+- "Grab Theo. Hold him back." {rel.C02 += 1} -> hold_theo
+- "Go down the bank to her." -> go_down
+- "Shout for Dom. Keep everyone back." {community += 1} -> shout
+
+node hold_theo
+narr: You get both arms round him from behind. He's stronger than you and he doesn't fight, he just goes down onto his knees on the path and you go down with him.
+goto after_find
+
+node go_down
+narr: You go down the bank on your heels and your hands. The reeds are cold and the water is colder. You touch her wrist because that's what people do in films, and you already know, and then you know.
+think: Her face is turned away toward the water. You're glad. You're so glad, and you'll be ashamed of being glad for a long time.
+narr: You climb back up and you don't remember doing it.
+goto after_find
+
+node shout
+narr: You shout for Dom. He's there in seconds. He takes one look and puts his big arm straight out across the path like a barrier, and holds it there, and says "Nobody. Nobody goes down there," and nobody does.
+goto after_find
+
+node after_find
+narr: Somebody calls 911. You hear Dom giving the location, very precisely, the way he'd give a measurement.
+enter C01 walk walk shocked
+narr: Marisol arrives running, in scrubs, straight from the hospital, her lanyard flying. She doesn't stop at the bench. She goes down the bank in one movement, the way she must go to a hundred beds a night.
+narr: You watch her kneel in the reeds. You watch her two fingers at Nadia's throat. You watch her stay there a long time, much longer than she needs to, with her head bowed.
+C01 (crying) [distress]: She's gone. She's been gone a while. She's cold. Oh, Nadia. Oh, honey. I'm so sorry. I'm so sorry.
+narr: She climbs back up. Her hands are shaking. She wipes them, very carefully, one after the other, on the thighs of her scrubs.
+examine "The bench, in the torchlight, before the police arrive."
+- trash "The two cups" -> b_cups
+- lamp_post "Marisol" -> b_mari
+- street_far! "Step back and wait for the police" -> b_wait
+
+node b_cups
+choice "The cups are just there. Nobody has touched them yet."
+- "Crouch and look, without touching." -> b_cups_look
+- "Leave them for the police." -> b_hub
+
+node b_cups_look
+narr: Two cups from the flask set: plastic, tartan, matching. One is empty. One is still half full of something cold and pale, and over the smell of the creek you can smell it from here: tea, and something else, something sweet, like cough syrup left in a warm car.
+evidence ev_thermos
+think: Two cups. Somebody sat here with her. Somebody poured.
+goto b_hub
+
+node b_mari
+narr: Marisol stands a little apart, arms wrapped round herself, staring at the water. Theo goes to her and she holds him so tightly he makes a small sound.
+narr: She looks at you over his shoulder. Her face is wet. Her face is exactly the face of somebody who has just lost a friend.
+goto b_hub
+
+node b_hub
+examine "The bench, in the torchlight, before the police arrive."
+- trash "The two cups" -> b_cups
+- lamp_post "Marisol" -> b_mari
+- street_far! "Step back and wait for the police" -> b_wait
+
+node b_wait
+light on
+prop police_car on
+narr: Blue lights through the fog, coming down the path from the park end. Uniforms. Tape again, a second time, yellow against the grey. Garrow, in a raincoat, walking very fast, saying nothing to anybody until she has looked at the bench for a full minute.
+voice GARROW: Everyone back up to the street, please. Everyone. Don't talk to each other about what you saw. I mean that. I need what you saw, not what you agreed you saw.
+narr: She finds you in the crowd with her eyes. She holds it for a second.
+if has(ev_calendar_m) -> tell_cal else no_cal
+
+node tell_cal
+choice "Garrow is ten metres away."
+- "Go to her now. Tell her about the calendar: “M. — 9pm — creek bench.”" {flag.toldGarrowCal = true} -> gc_tell
+- "Not here. Not in front of everyone." -> no_cal
+
+node gc_tell
+voice GARROW: M. Nine o'clock. Bring R.'s book.
+narr: She writes it on the back of her hand with a pen, because her notebook is in the car.
+voice GARROW: Who else knows you saw that?
+think: You think about it. Theo was there. Marisol, if you asked her about M. You tell Garrow. She doesn't write that on her hand. She just looks, for a moment, at the creek.
+goto street_after
+
+node street_after
+scene street night fog
+prop police_tape on
+prop police_car on
+light on
+card "Wednesday" "11:40 p.m."
+narr: Juniper Way, nearly midnight. Every porch light on, per the rota, which nobody needs any more. People stand in their doorways in coats over pyjamas, in the same places they stood three weeks ago, as if the street has learned a choreography.
+enter C09 near walk shocked
+enter C11 walk walk crying
+enter C03 lawn walk terrified
+narr: Imogen has come out in her dispatcher's fleece, though she isn't on tonight. Lena is crying without seeming to notice she's crying, typing on her phone with her thumb. Celeste is standing on her lawn in the white raincoat with both hands over her mouth.
+C03 (terrified) [distress]: Two. Two of them. On this street. On my street. I've lived here twenty years. I chose this street. I sold half of it.
+C11 (crying) [speaking]: My editor's already called. He wants six hundred words by six a.m. He said "serial". He actually said "serial". I hung up on him. I've never hung up on anybody.
+C09 (shocked) [look_away]: I'm off tonight. I was asleep. I slept through the search, through the sirens. I was asleep for both of them. Twenty years of answering phones, and I slept through my own street.
+choice "The three of them are looking at you, as if you'd know what to say."
+- "“Let's get everyone inside. Lock the back doors. Check on the people who live alone.”" {community += 1; rel.C03 += 1} -> sa_lead
+- "Go and stand next to Imogen." {rel.C09 += 1} -> sa_imogen
+- "“Lena. Don't write 'serial'. Please.”" {rel.C11 += 1} -> sa_lena
+
+node sa_lead
+narr: It turns out that's all anybody needed: somebody to say a sentence with a verb in it. Celeste, of all people, starts a list of who lives alone. Graham comes out with the phone tree, colour key and all, and it is, for the first time, useful.
+C03 (withdrawn) [hold]: Arthur. Simon. Imogen, you're alone. You'll — call someone. Call me. I mean it. I'll be up.
+goto sa_after
+
+node sa_imogen
+narr: You stand next to her. You both look at the fog where the creek path is. After a while she says, without looking at you: "A woman's voice. 'Ruth — please.' And now this."
+C09 (withdrawn) [speaking]: I'm going to listen to every call from now on like it's her. Every one. I don't know how to stop.
+goto sa_after
+
+node sa_lena
+C11 (sad) [listening]: I won't. I won't write it. He'll write it himself, under my name, if I don't give him something better. I'll give him something better. I'll give him who she was.
+goto sa_after
+
+node sa_after
+exit C09 walk
+exit C11 walk
+exit C03 walk
+goto home
+
+node no_cal
+goto street_after
+
+node home
+scene home.kitchen night clear
+music off
+narr: Two in the morning. You're at your kitchen table. You don't remember coming home. You are still wearing one wet sock.
+narr: You make a list, because it's the only thing your hands know how to do. Nadia's last evening, in order, as far as you know it.
+puzzle p_evening -> home_done
+
+node home_done
+narr: The kitchen clock. The fridge humming its single opinion. Arthur's handwriting on the fridge door: For emergencies and the latch.
+think: Ruth, then Nadia. Ruth's notebook, then Nadia, who had Ruth's notebook. Whoever "M." is, they didn't want tea. They wanted the book.
+think: And the book's gone. Nobody found a bag by the bench. Nobody found a green notebook in the reeds.
+think: Six o'clock, the boy and his mother. Ten past seven, Mateo and the groceries. Half past eight — June said Nadia rang her, about someone who wanted to help. Ten to nine, the porch light. Nine o'clock, two cups.
+if flag.nadiaText -> text_after else end_ep
+
+node text_after
+narr: You pick up your phone. You read it again.
+inspect phone "Nadia K. — 21:41: “Home safe. Thank you for worrying. N.”"
+think: 9:41. She was on the bench at nine. She was in the reeds, cold, "a while", by midnight. Somebody had her phone at 9:41. Somebody knew you'd asked her to text.
+narr: You put the phone face down on the table and you don't sleep at all.
+set flag.fakeText = true
+goto end_ep
+
+node end_ep
+card "Season II" "Behind Closed Doors — End"
+end

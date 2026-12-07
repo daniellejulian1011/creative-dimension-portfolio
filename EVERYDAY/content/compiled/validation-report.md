@@ -1,6 +1,6 @@
 # EVERYDAY narrative validation report
 
-Episodes parsed: 10. Errors: 0. Warnings: 0.
+Episodes parsed: 12. Errors: 0. Warnings: 0.
 
 | Ep | Nodes | Text lines | Words | Choices (options) | Examine | Puzzles | Evidence |
 |---|---|---|---|---|---|---|---|
@@ -14,4 +14,6 @@ Episodes parsed: 10. Errors: 0. Warnings: 0.
 | E08 | 32 | 70 | 1470 | 6 (19) | 0 | 1 | 6 |
 | E09 | 33 | 71 | 1631 | 6 (16) | 0 | 0 | 1 |
 | E10 | 37 | 70 | 1709 | 7 (20) | 0 | 1 | 1 |
-| **Total** | 356 | 751 | 16613 | 72 (193) | 13 | 3 | 16 |
+| E11 | 39 | 71 | 1754 | 8 (21) | 2 | 1 | 0 |
+| E12 | 35 | 70 | 1843 | 6 (15) | 4 | 1 | 1 |
+| **Total** | 430 | 892 | 20210 | 86 (229) | 19 | 5 | 17 |

@@ -1,0 +1,255 @@
+episode E11 "Absent"
+season 2
+day "Tuesday 6 October"
+summary "Simon has made a copy. Nadia has a meeting at nine with someone who wants to help. On Wednesday morning, she isn't there for the walk."
+
+node start
+scene street morning overcast
+music off
+card "Episode 11" "Absent"
+enter C06 walk walk worried
+narr: Tuesday. Simon is waiting at the end of your path at a quarter to eight, on his way to open the library, holding a travel mug with both hands like a candle at a vigil.
+C06 (worried) [greet]: I'm sorry. I'm early. I'm always early; it's a condition. Can I tell you something? It's probably nothing. Most things are nothing. I keep a list.
+C06 (neutral) [speaking]: Nadia came in yesterday, after closing, with something old. A green notebook. She asked me to scan every page. She stood next to the scanner the whole time with her hand on the lid, as if it might get up and leave.
+C06 (embarrassed) [look_away]: I didn't read it. I don't read people's things. I set the resolution and turned the pages. Forty-one pages. Handwriting. Some tables.
+choice "Simon turns the mug round and round."
+- "“Did you keep a copy?”" -> si_copy
+- "“Is she all right? Nadia?”" {rel.C06 += 1} -> si_nadia
+- "“Why are you telling me?”" -> si_why
+
+node si_copy
+C06 (embarrassed) [nervous]: I — yes. Out of habit. The scanner saves to the branch drive before it sends. I meant to delete it. I keep everything. I have bus timetables from 2011.
+C06 (worried) [speaking]: Should I delete it? It's hers. Well. It's Ruth's. It's — I don't know whose it is. That's why I'm on your path at a quarter to eight.
+choice
+- "“Keep it. Don't tell anyone you have it.”" {rel.C06 += 1; flag.simonKeep = true} -> si_keep
+- "“It's not ours. Delete it if you want.”" -> si_delete
+
+node si_keep
+C06 (relieved) [relaxed]: Keep it, and don't tell anyone. Yes. That's — I'm good at that. That's basically my personality.
+goto si_after
+
+node si_delete
+C06 (confused) [listening]: Delete it. Right. Yes. I'll — I'll think about it. I'm very bad at deleting things. It feels like burning a book.
+narr: You both know he isn't going to delete it.
+goto si_after
+
+node si_nadia
+C06 (gentle_smile) [speaking]: She seemed — lighter? When it was done. She said, "Now it exists twice." Like it was a spell. She thanked me three times. She gave me a jar of jam. I don't know what to do with jam.
+goto si_after
+
+node si_why
+C06 (embarrassed) [look_away]: Because you're the one who returned the books. Because you sat with her on the porch, after the funeral. I saw from my window. I see most things from my window. I'm sorry. That sounds terrible.
+goto si_after
+
+node si_after
+C06 (neutral) [leave]: I should open the library. Nobody will come. I'll open it anyway. That's the job.
+exit C06 walk
+checkpoint
+goto afternoon
+
+node afternoon
+scene street afternoon overcast
+card "Tuesday" "Afternoon"
+enter C03 lawn walk gentle_smile
+narr: Celeste is putting a SOLD sign into a lawn two doors down from her own, with a mallet, in heels, with total competence.
+C03 (gentle_smile) [greet]: The Jorgensons' cousins. Fern Street was too "busy" for them. I've sold them busy's opposite. Juniper Way. God help them.
+C03 (neutral) [speaking]: I hear Nadia's been sorting Ruth's papers. Good for her. I said to someone — a friend, at the hospital, someone Ruth worked with — that Nadia might need help. Someone who understands that world.
+C03 (gentle_smile) [relaxed]: In confidence, of course. I only mentioned it because I was worried. One worries. It's what one does instead of sleeping.
+choice "Celeste taps the SOLD sign straight."
+- "“Who did you tell, Celeste?”" {rel.C03 -= 1; flag.askedCelesteWho = true} -> cw_who
+- "“Nadia asked people not to talk about it.”" -> cw_private
+- "“That was kind of you.”" {rel.C03 += 1} -> cw_kind
+
+node cw_who
+C03 (suspicious) [arms_crossed]: Someone discreet. Someone who'd know who to talk to. I don't name names on the pavement, darling; I'm not the Ledger.
+goto cw_after
+
+node cw_private
+C03 (embarrassed) [look_away]: Well — she announced it on her own lawn, at a funeral, after two sherries. It's hardly a state secret. But yes. Fine. I'll say no more about it.
+goto cw_after
+
+node cw_kind
+C03 (relieved) [relaxed]: It was, wasn't it. Thank you. People think I only care about property values. I care about people's property values. That's caring about people.
+goto cw_after
+
+node cw_after
+exit C03 walk
+narr: At five to six you walk past No. 11 on your way back from the shop. Through the open window, the piano: Wednesday's boy, on a Tuesday, working through the eight bars with heroic incompetence.
+narr: At six the boy comes out with his mother, and Nadia comes to the door to wave them off.
+enter C07 porch_door door gentle_smile
+C07 (gentle_smile) [greet]: You heard that? He's improving. That was the best one yet. That was almost music. I'm going to cry.
+C07 (neutral) [speaking]: Tonight's the night. Nine o'clock, the bench by the creek. Tea and a conversation. They're bringing the tea. I'm bringing — well. You know what I'm bringing.
+choice "Nadia is in her doorway, the light behind her."
+- "“Text me when you're home. Please. Humour me.”" {rel.C07 += 1; flag.nadiaText = true} -> nd_text
+- "“Nadia, I really think you should take Garrow instead.”" -> nd_garrow
+- "“Good luck. I hope it's what Ruth wanted.”" -> nd_luck
+
+node nd_text
+C07 (amused) [speaking]: You're as bad as Ruth. Fine. I'll text you. "Home safe, Mother." Happy?
+C07 (gentle_smile) [relaxed]: Thank you for worrying. Really. It's nice to be worried about. I'd forgotten.
+goto nd_after
+
+node nd_garrow
+C07 (irritated) [look_away]: We've done this. I know. I'll take the copy to Garrow after. After I've heard what this person knows. One conversation. Then everything goes to the police, I promise.
+goto nd_after
+
+node nd_luck
+C07 (sad) [listening]: So do I. I keep thinking she's going to be cross with me for doing it wrong. She was always cross when I did things wrong. I'd give anything for her to be cross with me.
+goto nd_after
+
+node nd_after
+exit C07 door
+goto groceries
+
+node groceries
+scene street evening overcast
+card "Tuesday" "Evening"
+narr: Ten past seven. The silver car stops outside No. 11, engine running. Mateo gets out with two paper bags of groceries and leaves them on Nadia's porch, the way he does every Tuesday.
+enter C10 near walk neutral
+C10 (neutral) [hold]: Nadia's order. Every Tuesday. She tips in cookies. Real ones, home-made. It's the only delivery on any app that's ever made me feel like a person.
+C10 (sad) [look_away]: She's the only one on this street who still waves at me. After the paper. Everybody else looks at the car like it's a hearse.
+choice "Mateo checks his phone. Another job."
+- "“She's a good one. So are you.”" {rel.C10 += 1} -> mg_good
+- "“Where are you headed next?”" -> mg_next
+
+node mg_good
+C10 (embarrassed) [nervous]: Okay, don't. I'll crash the car. Thanks. Seriously.
+goto mg_after
+
+node mg_next
+C10 (neutral) [speaking]: Fern Street. Then out to the mall end. I'll be driving till midnight. Receipts and everything — I keep screenshots now. My uncle made me. Every job, every time. In case.
+set flag.mateoScreens = true
+goto mg_after
+
+node mg_after
+exit C10 walk
+narr: The bags sit on Nadia's porch in the dusk. A loaf of bread. Oranges. A carton of milk going slowly warm.
+think: She'll bring them in. She always brings them in.
+goto watch
+
+node watch
+scene home.bedroom night overcast
+music unease
+narr: 8:50. From your bedroom you can see Nadia's porch light, a long way down the street. You've been watching it for twenty minutes without admitting that's what you're doing.
+narr: The light goes off. A small figure in a long coat comes down the path, past the grocery bags without stopping, and turns down the side passage toward the creek path. She is carrying a bag on her shoulder, flat and rectangular, held close.
+choice "Nadia is walking toward the creek in the dark."
+- "Follow her, at a distance." {flag.followedNadia = true} -> follow
+- "Stay at the window." -> stay
+- "Ring Garrow's number." {flag.rangGarrowNadia = true} -> ring
+
+node follow
+scene street night fog
+narr: You go out the back, lift-then-turn, onto the creek path. Fog has come up off the water. The playground lamp is a smear of orange in it.
+narr: Ahead of you, on the bench where the creek turns, two shapes. Nadia, sitting very straight. Someone beside her in a dark coat with the hood up, their back to you, pouring something from a flask into two cups.
+narr: Nadia sees you. Even in the fog she sees you. She lifts a hand, and shakes her head, firmly — the gesture you'd make to a dog that has followed you to school. Go home.
+think: She asked you to trust her. She asked everyone to trust her. You stand in the fog and you can't think of a single reason that would hold up in daylight.
+narr: You go home. You hate yourself a little, all the way back, and you lift the latch and turn it and lock it, and stand in your kitchen in the dark.
+goto night
+
+node stay
+narr: You stay at the window. The fog comes up off the creek and the street disappears from the bottom up: first the lawns, then the cars, then the porch lights, one by one, until there is only the lamp at the playground end, buzzing, orange, white, orange.
+goto night
+
+node ring
+narr: Voicemail. You leave a message: Nadia Kessler, No. 11, has gone to meet someone at the creek bench and you're worried. You hear how it sounds: a woman in her forties going for a walk.
+narr: At 9:30 a text comes back: "Rec'd. Is she in danger or is she out? — G." You type "I don't know" and look at it for a long time and don't send it.
+goto night
+
+node night
+music off
+if flag.nadiaText -> text else no_text
+
+node text
+sfx notify
+wait 0.8
+narr: 9:41. Your phone buzzes on the windowsill.
+inspect phone "Nadia K. — 21:41: “Home safe. Thank you for worrying. N.”"
+think: Home safe. Thank you. You let out a breath you've been holding since 8:50, and you go to bed, and you sleep.
+goto death
+
+node no_text
+narr: Nine-thirty. Ten. The fog stays. Nadia's porch light stays off.
+think: She's home. She's come in the back way and gone straight to bed, the way people do after a hard conversation. You'd have seen the hall light. You wouldn't, through this fog. You would.
+narr: You go to bed at eleven. The fog presses at the window like a hand. At some point you sleep.
+goto death
+
+node death
+kill C07
+card "Tuesday 6 October" "Nadia's groceries are still on the porch."
+goto wednesday
+
+node wednesday
+scene street morning fog
+prop groceries_porch on
+music unease
+card "Wednesday 7 October" "Seven o'clock"
+narr: Seven o'clock. You're on the pavement in your walking shoes, because you said you'd come, back when there were two of them, and then because there was one, and you kept coming.
+narr: No. 11's door stays shut. The grocery bags are still on the porch, the milk carton swollen and sweating, an orange rolled out onto the step.
+enter C02 walk walk worried
+C02 (worried) [speaking]: You waiting for Nadia too? I saw her bags from my window. She always takes them in. Always. She says leaving food out is how you get raccoons and opinions.
+examine "No. 11, at seven in the morning."
+- blue_house "Knock on Nadia's door" -> wd_knock
+- mailbox "Look in through the kitchen window" -> wd_window
+- street_far! "Go and ask Marisol what to do" -> wd_mari
+
+node wd_knock
+sfx door_knock
+narr: You knock. You ring. You call her name through the letterbox, which smells of furniture polish and coffee and nobody.
+C02 (frightened) [nervous]: Her car's there. Her coat's not on the hook — you can see the hook through the glass. Her coat's gone.
+goto wd_hub
+
+node wd_window
+narr: The kitchen window round the side. A clean kitchen. One cup on the draining board. A kitchen calendar on the wall by the fridge, a cat-of-the-month calendar, October: a ginger cat in a teapot.
+choice "The calendar is just out of focus through the glass."
+- "Lean in and read it." -> wd_cal
+- "Don't. It's her kitchen." -> wd_hub
+
+node wd_cal
+puzzle p_calendar -> wd_cal_done
+
+node wd_cal_done
+narr: Tuesday the sixth, circled twice in red pen. In Nadia's round, careful handwriting: "M. — 9pm — creek bench. Bring R.'s book."
+think: M. Bring R.'s book. Ruth's book. The notebook.
+C02 (confused) [listening]: What is it? What does it say?
+think: M. You look at Theo, and you don't say anything at all.
+goto wd_hub
+
+node wd_hub
+examine "No. 11, at seven in the morning."
+- blue_house "Knock on Nadia's door" -> wd_knock
+- mailbox "Look in through the kitchen window" -> wd_window
+- street_far! "Go and ask Marisol what to do" -> wd_mari
+
+node wd_mari
+enter C01 lawn walk exhausted
+narr: Marisol is just home off a night shift, in her car in the drive with her head back against the seat. She gets out when she sees your faces.
+C01 (exhausted) [listening]: Nadia? She's probably at her sister's in Dayton. She goes sometimes, when it gets too much. She said last week it was getting too much.
+C01 (neutral) [speaking]: Give it till tonight. If she's not back by tonight, we call it in. Okay? People need room to fall apart where nobody's watching.
+choice "Marisol's eyes are red-rimmed. Twelve hours on her feet."
+- "“Her coat's gone and the milk's on the step. I'm calling now.”" {community += 1} -> wm_call
+- "“Okay. Tonight.”" -> wm_wait
+- "“Who's M., Marisol?”" [has(ev_calendar_m)] {mariSuspects += 2} -> wm_m
+
+node wm_call
+C01 (worried) [arms_crossed]: Okay. Okay — you're right. Call. I'm sorry. I'm so tired I can't think. Call Garrow. Tell her I'll help however she wants.
+narr: You call. Garrow's voicemail. You call the non-emergency line, and a polite man explains that adults are allowed to go out and not come back for a day, it's practically a right.
+goto wm_after
+
+node wm_wait
+C01 (gentle_smile) [relaxed]: She'll be fine. She'll be furious we worried. Go to work. Text me if anything changes.
+goto wm_after
+
+node wm_m
+C01 (confused) [listening]: M.? I don't — what M.?
+narr: You tell her: the calendar, through the window. "M. — 9pm — creek bench."
+C01 (shocked) [speaking]: Well, it's not me, I was at work till seven this morning. You can ask the whole ER. Mike? There's a Mike who does her piano tuning. Or — Maureen, from church? God. I don't know. Call Garrow. Call her now.
+narr: She says it fast and completely reasonably and looks at Theo, not at you, while she says it.
+goto wm_after
+
+node wm_after
+exit C01 door
+C02 (withdrawn) [look_away]: She was at work. She was. She left at eight last night. I saw her go.
+think: Eight. Nine o'clock at the bench. You file it, and hate yourself for filing it.
+exit C02 walk
+card "Wednesday 7 October" "Nobody has seen Nadia since nine."
+end

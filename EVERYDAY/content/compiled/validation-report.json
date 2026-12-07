@@ -111,6 +111,28 @@
       "examines": 0,
       "puzzles": 1,
       "evidence": 1
+    },
+    {
+      "id": "E11",
+      "nodes": 39,
+      "lines": 71,
+      "words": 1754,
+      "choices": 8,
+      "options": 21,
+      "examines": 2,
+      "puzzles": 1,
+      "evidence": 0
+    },
+    {
+      "id": "E12",
+      "nodes": 35,
+      "lines": 70,
+      "words": 1843,
+      "choices": 6,
+      "options": 15,
+      "examines": 4,
+      "puzzles": 1,
+      "evidence": 1
     }
   ]
 }
