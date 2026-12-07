@@ -128,7 +128,7 @@ export class Runner {
         }
         case 'roam': await this.p.roam(op.phase!); this.jump(op.target!); break;
         case 'end': this.finished = true; return 'end';
-        case 'ending': await this.p.ending(); break;
+        case 'ending': await this.p.ending(); this.finished = true; return 'ending';
         default: throw new Error(`${this.ep.id}:${op.line}: unknown op ${op.op}`);
       }
     }

@@ -97,7 +97,7 @@ export interface NarrativeData {
   schedules: { dayTypes: Record<string, string>; characters: Record<string, Record<string, Record<Phase, string>>> };
 }
 
-export interface Narrative { format: number; compiler: string; sourceHash: string; episodes: EpisodeDef[]; data: NarrativeData }
+export interface Narrative { format: number; compiler: string; sourceHash: string; partial?: boolean; episodes: EpisodeDef[]; data: NarrativeData }
 
 // Puzzles ---------------------------------------------------------------------------------------
 export interface PuzzleBase { id: string; type: string; title: string; prompt: string; hints: string[]; reward?: string[] }

@@ -2,23 +2,26 @@
   "name": "everyday",
   "version": "1.0.0",
   "private": true,
-  "description": "EVERYDAY — a first-person psychological survival-horror visual novel (Berry Vibes Studio).",
+  "description": "EVERYDAY \u2014 a first-person psychological survival-horror visual novel (Berry Vibes Studio).",
   "license": "UNLICENSED",
   "type": "module",
-  "engines": { "node": ">=22.6" },
+  "engines": {
+    "node": ">=22.6"
+  },
   "scripts": {
     "narrative": "dotnet run --project narrative-tools -c Release -- compile",
     "narrative:check": "dotnet run --project narrative-tools -c Release -- check",
     "assets": "node tools/build-assets.mjs",
     "build": "node tools/build.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test --experimental-strip-types tests/unit/",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tests/tsconfig.json",
+    "test": "node --test --experimental-strip-types \"tests/unit/*.test.ts\"",
     "test:e2e": "node tests/e2e/run.mjs",
     "test:cs": "dotnet test narrative-tools/Tests -c Release",
     "package": "node tools/package-itch.mjs",
     "all": "npm run narrative && npm run assets && npm run typecheck && npm run build && npm test && npm run test:e2e && npm run package"
   },
   "devDependencies": {
+    "@types/node": "22.20.7",
     "esbuild": "0.25.10",
     "sharp": "0.34.4",
     "typescript": "5.9.3"

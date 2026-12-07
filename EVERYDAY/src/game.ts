@@ -121,6 +121,7 @@ export class Game implements Presenter {
     catch (e) { if (this.runner !== runner || e instanceof Cancelled) return; console.error(e); this.fatal(String(e)); return; }
     if (this.runner !== runner) return; // replaced by a load or quit
     if (result === 'end') await this.episodeComplete(ep);
+    else if (result === 'ending') { this.runner = null; this.quitToTitle(); }
   }
 
   private recordEpisodeStart(ep: EpisodeDef): void {

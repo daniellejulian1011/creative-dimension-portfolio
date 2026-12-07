@@ -78,6 +78,7 @@ public sealed class ScriptValidator
         while (stack.Count > 0)
         {
             var id = stack.Pop();
+            if (!ep.NodeMap.ContainsKey(id)) continue; // unknown targets are reported where they are written
             if (!reach.Add(id)) continue;
             foreach (var t in Successors(ep, id)) if (!reach.Contains(t)) stack.Push(t);
         }
@@ -321,7 +322,7 @@ public sealed class ScriptValidator
             var (nid, loc0, cast0) = work.Pop();
             var key = (nid, loc0, string.Join(',', cast0.OrderBy(x => x)));
             if (!seen.Add(key)) continue;
-            var node = ep.NodeMap[nid];
+            if (!ep.NodeMap.TryGetValue(nid, out var node)) continue; // reported as "unknown node" elsewhere
             string? loc = loc0; var cast = new HashSet<string>(cast0);
             foreach (var op in node.Ops)
             {

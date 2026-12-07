@@ -90,10 +90,30 @@ public sealed class Explorer
         Add(reps.MaxBy(x => int.Parse(_rules.Get(x, "community"), System.Globalization.CultureInfo.InvariantCulture) * 10 + _rules.Allies(x))!);
         Add(reps.MinBy(x => int.Parse(_rules.Get(x, "community"), System.Globalization.CultureInfo.InvariantCulture) * 10 + _rules.Allies(x))!);
         Add(reps.MaxBy(x => _rules.CaseStrength(x) * 1000 + int.Parse(_rules.Get(x, "community"), System.Globalization.CultureInfo.InvariantCulture) * 10 + _rules.Allies(x))!);
-        foreach (var s in reps.OrderBy(_ => _rng.Next()))
+        // the best-case state for each neighbour's trust and for each piece of evidence: the "good"
+        // endings need a strong case AND a particular person on side, which random filling can lose
+        int Num(SimState x, string v) => (int)double.Parse(_rules.Get(x, v), System.Globalization.CultureInfo.InvariantCulture);
+        foreach (var c in _db.CharacterIds.Where(c => c != "C01").OrderBy(c => c, StringComparer.Ordinal))
+            Add(reps.MaxBy(x => Num(x, "rel." + c) * 10000 + _rules.CaseStrength(x) * 100 + Num(x, "community") * 10 + _rules.Allies(x))!);
+        foreach (var ev in _db.EvidenceMap.Keys.OrderBy(e => e, StringComparer.Ordinal))
         {
-            if (keep.Count >= _cap) break;
-            Add(s);
+            var best = reps.Where(x => x.Evidence.Contains(ev)).MaxBy(x => _rules.CaseStrength(x) * 1000 + Num(x, "community") * 10 + _rules.Allies(x));
+            if (best is not null) Add(best);
+        }
+        // stratified fill: round-robin over (case strength, community, allies, evidence held) so the
+        // weak-case corners survive as well as the strong ones; random order inside each stratum
+        var strata = reps.OrderBy(_ => _rng.Next())
+            .GroupBy(x => (_rules.CaseStrength(x), Math.Min(Num(x, "community"), 4), Math.Min(_rules.Allies(x), 4), Math.Min(x.Evidence.Count / 3, 8)))
+            .OrderBy(g => g.Key)
+            .Select(g => new Queue<SimState>(g)).ToList();
+        while (keep.Count < _cap && strata.Count > 0)
+        {
+            foreach (var q in strata)
+            {
+                if (keep.Count >= _cap) break;
+                while (q.Count > 0) { var s = q.Dequeue(); if (chosen.Contains(s)) continue; Add(s); break; }
+            }
+            strata.RemoveAll(q => q.Count == 0);
         }
         return keep;
     }

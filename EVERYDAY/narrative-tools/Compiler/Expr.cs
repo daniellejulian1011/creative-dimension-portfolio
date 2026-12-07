@@ -84,7 +84,7 @@ public static class Expr
         {
             if (p >= toks.Count) throw new FormatException("unexpected end of expression");
             var tk = Next();
-            if (tk == "(") { var e = Or(); if (Next() != ")") throw new FormatException("expected ')'"); return e; }
+            if (tk == "(") { var e = Or(); if (p >= toks.Count || Next() != ")") throw new FormatException("expected ')'"); return e; }
             if (tk.StartsWith('"')) return new JsonObject { ["t"] = "str", ["v"] = tk[1..^1] };
             if (tk is "true" or "false") return new JsonObject { ["t"] = "bool", ["v"] = tk == "true" };
             if (double.TryParse(tk, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)) return new JsonObject { ["t"] = "num", ["v"] = d };
@@ -95,6 +95,7 @@ public static class Expr
                 var args = new JsonArray();
                 while (Peek() != ")")
                 {
+                    if (p >= toks.Count) throw new FormatException($"unclosed call to '{tk}'");
                     var a = Next();
                     args.Add(a.StartsWith('"') ? a[1..^1] : a);
                     if (Peek() == ",") Next();
