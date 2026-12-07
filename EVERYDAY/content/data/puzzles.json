@@ -1,0 +1,117 @@
+{
+  "$schema": "everyday/puzzles@1",
+  "puzzles": [
+    { "id": "p_mail", "type": "match", "title": "Misdelivered",
+      "prompt": "The carrier left four of your neighbours' things in your box again. Whose is whose? Use what you've seen this week.",
+      "items": [
+        { "id": "seeds", "label": "Bulb catalogue — \"Hydrangeas & Heirloom Bulbs\"", "answer": "RUTH" },
+        { "id": "music", "label": "A flat envelope from a sheet-music shop", "answer": "C07" },
+        { "id": "pencils", "label": "A box of graphite pencils, 6B to 2H", "answer": "C05" },
+        { "id": "strap", "label": "A replacement strap for binoculars", "answer": "C02" }
+      ],
+      "targets": ["RUTH", "C07", "C05", "C02", "C06"],
+      "hints": ["Think about who was out in their garden on Monday.", "Someone on the street teaches piano.", "June mentioned drawing from her window. Theo watches birds."] },
+
+    { "id": "p_statements", "type": "contradiction", "title": "What They Said",
+      "prompt": "Pick two statements that cannot both be true. There are two such pairs.",
+      "statements": [
+        { "id": "s_off", "evidence": "ev_mari_offshift" },
+        { "id": "s_cut", "evidence": "ev_mari_cut_story" },
+        { "id": "s_car", "evidence": "ev_celeste_car" },
+        { "id": "s_home", "evidence": "ev_mateo_lie" },
+        { "id": "s_dom", "text": "Dom: \"I barely knew her. Waved, that's all.\"", "source": "C04" },
+        { "id": "s_lena", "text": "Lena: \"Police say a burglar came in through the back.\"", "source": "C11" }
+      ],
+      "pairs": [["s_off", "s_cut"], ["s_car", "s_home"]],
+      "rounds": 2,
+      "hints": ["Look for two statements about the same night from the same person.", "When did Marisol say she last worked?", "Celeste saw something that Mateo says didn't happen."] },
+
+    { "id": "p_sketch", "type": "detail", "title": "June's Sketchbook",
+      "prompt": "June drew this the night Ruth died, without knowing why it might matter. Find what she recorded.",
+      "image": { "kind": "object", "ref": "sketch_june" },
+      "spots": [
+        { "id": "time", "label": "The date and time in the corner", "rect": [696, 456, 812, 492] },
+        { "id": "figure", "label": "A pale figure, hair tied back", "rect": [536, 240, 590, 340] },
+        { "id": "bag", "label": "Something carried away from the body", "rect": [570, 284, 596, 314] }
+      ],
+      "reward": ["ev_june_sketch"],
+      "hints": ["June always signs a time in the corner.", "Look near the streetlamp.", "What is the figure holding?"] },
+
+    { "id": "p_calendar", "type": "detail", "title": "Nadia's Calendar",
+      "prompt": "Nadia's kitchen calendar. One day is circled.",
+      "image": { "kind": "object", "ref": "calendar", "scale": 3.2, "note": { "text": "M. — 9pm — creek bench. Bring R.'s book.", "x": 22, "y": 130, "size": 9 } },
+      "spots": [ { "id": "circle", "label": "The circled date", "rect": [96, 76, 130, 106] } ],
+      "reward": ["ev_calendar_m"],
+      "hints": ["Something is circled in red."] },
+
+    { "id": "p_evening", "type": "sequence", "title": "Tuesday Evening",
+      "prompt": "Put Nadia's last evening in order.",
+      "items": [
+        { "id": "lesson", "label": "Her last piano pupil leaves", "time": "18:00" },
+        { "id": "groceries", "label": "Groceries left on her porch", "time": "19:10" },
+        { "id": "call", "label": "She tells June she's \"meeting someone who wants to help\"", "time": "20:30" },
+        { "id": "leave", "label": "Her porch light goes off; she walks toward the creek", "time": "20:50" },
+        { "id": "bench", "label": "Two cups poured at the creek bench", "time": "21:00" }
+      ],
+      "hints": ["Lessons end before supper.", "The groceries came before she went out."] },
+
+    { "id": "p_delivery", "type": "contradiction", "title": "Receipts",
+      "prompt": "Which two records together explain Mateo's car without making him a killer?",
+      "statements": [
+        { "id": "r_car", "evidence": "ev_celeste_car" },
+        { "id": "r_receipts", "evidence": "ev_mateo_records" },
+        { "id": "r_home", "evidence": "ev_mateo_lie" },
+        { "id": "r_glass", "text": "Dom: the glass fell outward.", "source": "C04" }
+      ],
+      "pairs": [["r_car", "r_receipts"]],
+      "rounds": 1,
+      "mode": "agree",
+      "hints": ["One record says where his car was. Another says why."] },
+
+    { "id": "p_timeline", "type": "sequence", "title": "Thursday Night",
+      "prompt": "Put what you know about Thursday 17 September in order.",
+      "items": [
+        { "id": "msg", "label": "Ruth leaves you a phone message about a favour", "time": "21:30" },
+        { "id": "car", "label": "Mateo's car passes Celeste's window", "time": "23:40" },
+        { "id": "call", "label": "An open line from Ruth's phone to 911", "time": "23:52" },
+        { "id": "sketch", "label": "June sketches a pale figure on the path", "time": "23:55" },
+        { "id": "theo", "label": "Theo comes home to a running washer", "time": "00:30" }
+      ],
+      "reward": [],
+      "hints": ["The call and the sketch are three minutes apart.", "Theo came home after midnight."] },
+
+    { "id": "p_who_knew", "type": "match", "title": "Who Knew About the Notebook",
+      "prompt": "Who knew Nadia had Ruth's notebook — and how did they find out?",
+      "items": [
+        { "id": "nadia_told_simon", "label": "Asked to have it scanned at the library", "answer": "C06" },
+        { "id": "nadia_told_celeste", "label": "Overheard Nadia at the reception, then repeated it", "answer": "C03" },
+        { "id": "celeste_told", "label": "Was told by Celeste \"in confidence\" over coffee", "answer": "C01" },
+        { "id": "player", "label": "Heard it from Nadia herself on her porch", "answer": "YOU" }
+      ],
+      "targets": ["C06", "C03", "C01", "C11", "YOU"],
+      "hints": ["Simon works at the library.", "Celeste repeats everything — to the people she thinks matter.", "Who brought Nadia soup the next day?"] },
+
+    { "id": "p_journal", "type": "interpret", "title": "Ruth's Hand",
+      "prompt": "Ruth wrote in shorthand. What did she mean?",
+      "questions": [
+        { "prompt": "\"the waste logs\"", "options": ["Rubbish collection days", "Records of controlled drugs documented as discarded", "Her garden compost notes"], "answer": 1 },
+        { "prompt": "\"Witness signatures don't match the roster — S.P. left last year\"", "options": ["Someone forged a former colleague's co-signature", "Ruth forgot a name", "The hospital lost its roster"], "answer": 0 },
+        { "prompt": "\"until Friday 18th\"", "options": ["Her book club", "The deadline she gave — the day after she died", "A bin day"], "answer": 1 },
+        { "prompt": "\"She cried.\" Who is \"she\"?", "options": ["A nurse on staff at Calloway General", "Nadia", "Celeste, who left nursing in 2014"], "answer": 0 }
+      ],
+      "hints": ["Ruth audited the hospital pharmacy.", "A co-signature is a witness.", "Ruth died on Thursday the 17th."] },
+
+    { "id": "p_case", "type": "deduction", "title": "In Plain Sight",
+      "prompt": "Build the case. For each claim, choose the evidence that supports it. Unsupported claims stay unsupported — that is allowed, and it matters.",
+      "claims": [
+        { "id": "k_staged", "conclusion": "dc_staged" },
+        { "id": "k_woman", "conclusion": "dc_woman_known" },
+        { "id": "k_motive", "conclusion": "dc_motive" },
+        { "id": "k_mateo", "conclusion": "dc_not_mateo" },
+        { "id": "k_hospital", "conclusion": "dc_hospital" },
+        { "id": "k_story", "conclusion": "dc_mari_story" },
+        { "id": "k_seen", "conclusion": "dc_seen" }
+      ],
+      "hints": ["You can only use evidence you actually hold.", "A conclusion needs every one of its facts."] }
+  ]
+}

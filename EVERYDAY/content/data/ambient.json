@@ -1,0 +1,132 @@
+{
+  "$schema": "everyday/ambient@1",
+  "doc": "Lines residents say when the player approaches them during free roaming (roam). A line is eligible when the current episode number is within [from,to], the phase matches (if given), the optional mem key was recorded by an earlier scene (memory command), and the speaker is alive and present. The newest eligible line that has not been heard wins; heard lines are remembered in the save so a resident never repeats themself within a playthrough. 'overheard' conversations play when both residents are on the street and the player stands near them.",
+  "characters": {
+    "C01": [
+      { "from": 1, "to": 3, "phases": ["morning"], "expr": "exhausted", "text": "Twelve-hour shift. If I fall asleep on the lawn, just water me with the hydrangeas." },
+      { "from": 1, "to": 3, "phases": ["evening"], "expr": "gentle_smile", "text": "You're settling in? Good. This street takes a while, and then it doesn't." },
+      { "from": 5, "to": 7, "expr": "sad", "text": "I keep bringing food to people. It's the only thing my hands know how to do right now." },
+      { "from": 5, "to": 10, "expr": "neutral", "pose": "hold", "text": "It's healing. I'm a nurse — I'm a terrible patient. Don't tell Theo I said that." },
+      { "from": 8, "to": 11, "phases": ["evening"], "expr": "gentle_smile", "text": "How are you sleeping? Honestly. You can tell me, I'm on nights, I hear everything at three in the morning." },
+      { "from": 13, "to": 17, "expr": "worried", "text": "Two of them. On this street. I sat with Nadia's daughter for an hour on the phone last night." },
+      { "from": 13, "to": 20, "expr": "gentle_smile", "text": "You've been talking to everyone lately. That's kind of you. Anything I should know?" },
+      { "from": 18, "to": 22, "expr": "forced_smile", "text": "Simon says you've been at the library a lot. Research? You should rest. Really." }
+    ],
+    "C02": [
+      { "from": 1, "to": 4, "phases": ["evening", "morning"], "expr": "embarrassed", "text": "There's a cedar waxwing in your maple. No — left. Left. You missed it. It's fine." },
+      { "from": 2, "to": 4, "mem": "theo_birds", "expr": "happy", "text": "I put you down for the September count. Don't panic, you just have to point." },
+      { "from": 5, "to": 9, "expr": "withdrawn", "text": "Mari says I should stay off the street for a bit. I don't know why. I like the street." },
+      { "from": 9, "to": 16, "expr": "worried", "text": "Do you ever remember something small and then it won't go away? It's probably nothing." },
+      { "from": 13, "to": 21, "expr": "sad", "text": "Nadia used to wave at the waxwings. Like they could see her. Maybe they could." },
+      { "from": 17, "to": 22, "expr": "terrified", "text": "Please don't ask me about that night right now. Not here. She can see the street from the kitchen." }
+    ],
+    "C03": [
+      { "from": 1, "to": 4, "phases": ["morning"], "expr": "forced_smile", "text": "Bins go out Thursday night, not Wednesday. I'm only telling you because nobody told me, once." },
+      { "from": 1, "to": 4, "expr": "skeptical", "text": "Ruth's hydrangeas are lovely, aren't they. They'd be lovelier if the house matched them." },
+      { "from": 5, "to": 9, "expr": "suspicious", "text": "I saw that boy's car. I know what I saw. I don't care what Dom shouts at me." },
+      { "from": 7, "to": 12, "expr": "irritated", "text": "The HOA is drafting a statement. Words matter. People are frightened and they need structure." },
+      { "from": 14, "to": 19, "expr": "embarrassed", "text": "I'm told you know about the lockbox. I'd prefer we spoke about that indoors. Or never." },
+      { "from": 16, "to": 22, "expr": "withdrawn", "text": "I was a nurse. I left. People leave things. I am allowed to have left something." }
+    ],
+    "C04": [
+      { "from": 1, "to": 4, "expr": "irritated", "text": "If you hear a saw on Saturday at eight, that's me, and no, I'm not sorry." },
+      { "from": 2, "to": 4, "mem": "dom_gutter", "expr": "amused", "text": "Your gutter's holding? Told you. Two screws and an opinion." },
+      { "from": 5, "to": 10, "expr": "angry", "text": "They came for Mateo first. Of course they did. Look at him, then look at who's asking." },
+      { "from": 8, "to": 15, "expr": "suspicious", "text": "I fitted that door. You know what I see when I look at it? Not a burglar." },
+      { "from": 14, "to": 22, "expr": "exhausted", "text": "I owed Ruth an apology. Now I owe it to a hydrangea bush. That's where I'm at." }
+    ],
+    "C05": [
+      { "from": 1, "to": 4, "phases": ["afternoon"], "expr": "happy", "text": "I drew your porch last week. Your hanging basket is doing a lot of emotional work." },
+      { "from": 1, "to": 4, "mem": "june_coffee", "expr": "amused", "text": "Oat flat white, extra hot, and you pretended you weren't going to order a scone. I remember." },
+      { "from": 5, "to": 9, "expr": "sad", "text": "I haven't drawn since. Every time I open the sketchbook I look at her house." },
+      { "from": 10, "to": 17, "expr": "worried", "text": "You looked at my sketch like it was a map. It's just practice. Isn't it?" },
+      { "from": 13, "to": 22, "expr": "suspicious", "text": "Grandpa's being weird. Weirder. He keeps reading the same file in his study." },
+      { "from": 19, "to": 22, "expr": "angry", "text": "If you know something, I'm owed it. I drew it. Whatever it is, I drew it." }
+    ],
+    "C06": [
+      { "from": 1, "to": 4, "phases": ["evening"], "expr": "embarrassed", "text": "Your library card expired in July. Sorry. I notice things like that. I'm working on it." },
+      { "from": 3, "to": 10, "expr": "neutral", "text": "The library has the Ledger on microfilm back to 1931. Nobody asks. Ask, sometime." },
+      { "from": 10, "to": 11, "expr": "gentle_smile", "text": "Nadia came in yesterday with something old. She looked lighter, afterwards." },
+      { "from": 13, "to": 17, "expr": "sad", "text": "I keep thinking about Nadia at the scanner. She apologised to it when it jammed." },
+      { "from": 18, "to": 22, "expr": "frightened", "text": "Marisol asked if I'd 'kept anything' of Nadia's. I said only library fines. Was that right?" }
+    ],
+    "C07": [
+      { "from": 1, "to": 4, "phases": ["morning"], "expr": "gentle_smile", "text": "Ruth and I walk at seven. You're welcome to join, if you don't mind silence. Ruth talks enough for three." },
+      { "from": 2, "to": 4, "expr": "amused", "text": "You can hear my students through the wall? I'm so sorry. Wednesday's boy is learning 'Für Elise' by force." },
+      { "from": 5, "to": 7, "expr": "crying", "text": "I found her. I'd rather not — I'm sorry. Some other day." },
+      { "from": 7, "to": 10, "expr": "withdrawn", "text": "Ruth trusted the right people to do the right thing. I'm trying to believe they will." },
+      { "from": 9, "to": 11, "expr": "worried", "text": "Someone from the hospital wants to help. That's good, isn't it? That's how it should work." }
+    ],
+    "C08": [
+      { "from": 1, "to": 4, "expr": "neutral", "text": "Morning. Lovely morning. The kind they put in brochures." },
+      { "from": 5, "to": 15, "expr": "irritated", "text": "I was home. I've said so. I'm not sure why it keeps coming up." },
+      { "from": 13, "to": 16, "expr": "worried", "text": "If someone were to have seen something, purely hypothetically, would they be in trouble for where they'd been?" },
+      { "from": 17, "to": 22, "expr": "exhausted", "text": "Celeste knows now. About the casino. It's strange. The house is quieter but we're louder." }
+    ],
+    "C09": [
+      { "from": 1, "to": 4, "phases": ["afternoon"], "expr": "withdrawn", "text": "I work nights. That's the whole mystery. People still cross the street." },
+      { "from": 2, "to": 4, "mem": "imogen_nod", "expr": "amused", "text": "You're the one who said 'good night' at four in the afternoon. Thanks. Genuinely." },
+      { "from": 5, "to": 9, "expr": "withdrawn", "text": "I can't talk about work. I really, really can't." },
+      { "from": 10, "to": 16, "expr": "sad", "text": "Some calls you carry. You don't get to put them down because the shift ended." },
+      { "from": 15, "to": 22, "expr": "suspicious", "text": "A woman's voice. I'll hear it until I retire. I'm glad someone else has it now." }
+    ],
+    "C10": [
+      { "from": 1, "to": 4, "expr": "amused", "text": "If an app asks you to rate a guy called Mateo, five stars. Don't even read the question." },
+      { "from": 5, "to": 9, "expr": "angry", "text": "Twice now. Twice the cops have been at the door. I didn't even know her that well." },
+      { "from": 9, "to": 14, "mem": "mateo_defended", "expr": "embarrassed", "text": "Thanks. For the thing. With Celeste. You didn't have to." },
+      { "from": 10, "to": 13, "expr": "withdrawn", "text": "My name's in the paper. My actual name. My mom called from Dayton crying." },
+      { "from": 14, "to": 22, "expr": "relieved", "text": "The receipts thing. Garrow called me back. First time a cop's called me back." }
+    ],
+    "C11": [
+      { "from": 1, "to": 4, "expr": "happy", "text": "If you ever see anything weird on this street, I'm the Ledger. Not that anything weird happens here." },
+      { "from": 5, "to": 9, "mem": "lena_quote", "expr": "gentle_smile", "text": "I used your quote, but I didn't use your name. Like you asked. I do keep my word." },
+      { "from": 5, "to": 12, "expr": "suspicious", "text": "Two sources. That's the rule. Once I have two, it's not my opinion anymore." },
+      { "from": 13, "to": 18, "expr": "worried", "text": "My editor wants a name. Any name. I'm trying very hard not to give him the wrong one." },
+      { "from": 19, "to": 22, "expr": "exhausted", "text": "If you're right, I'm going to print it. If you're wrong, I'm going to print that too." }
+    ],
+    "C12": [
+      { "from": 1, "to": 4, "phases": ["morning"], "expr": "gentle_smile", "text": "The back-door latch sticks. Lift, then turn. I keep meaning to have it seen to." },
+      { "from": 1, "to": 4, "mem": "arthur_rent", "expr": "amused", "text": "You paid on the first again. You're making my other tenants look shiftless. I have no other tenants." },
+      { "from": 5, "to": 12, "expr": "sad", "text": "Ruth was my client for thirty years and my friend for longer. I find I can't say which matters more." },
+      { "from": 13, "to": 17, "expr": "withdrawn", "text": "There are things I am not permitted to say. I am beginning to resent the permission." },
+      { "from": 18, "to": 22, "expr": "exhausted", "text": "I should have broken privilege sooner. I'll be asking myself how much sooner for the rest of my life." }
+    ]
+  },
+  "overheard": [
+    { "from": 1, "to": 4, "phase": "evening", "cast": ["C03", "C04"], "lines": [
+      ["C03", "The skip is on the verge again, Dom."],
+      ["C04", "The skip is on my verge, Celeste."],
+      ["C03", "The verge is HOA land."],
+      ["C04", "Then the HOA can come and lift it."] ] },
+    { "from": 1, "to": 4, "phase": "morning", "cast": ["C07", "C12"], "lines": [
+      ["C07", "Ruth's already gone ahead. She's walking angrily again."],
+      ["C12", "Something at the hospital. She won't say. She asked me a hypothetical question on Friday."],
+      ["C07", "Ruth has never asked a hypothetical question in her life."] ] },
+    { "from": 5, "to": 9, "phase": "evening", "cast": ["C01", "C02"], "lines": [
+      ["C02", "You were up early. Or late. Which was it?"],
+      ["C01", "Both. Go inside, Theo, it's cold."],
+      ["C02", "It's sixty-five degrees."],
+      ["C01", "Inside."] ] },
+    { "from": 7, "to": 12, "phase": "evening", "cast": ["C11", "C05"], "lines": [
+      ["C11", "I'm not asking for a quote. I'm asking as your friend."],
+      ["C05", "You always say that and then there's a quote."],
+      ["C11", "That was one time."] ] },
+    { "from": 13, "to": 18, "phase": "afternoon", "cast": ["C09", "C10"], "lines": [
+      ["C10", "You're the night lady. The dispatch one."],
+      ["C09", "I'm the night lady."],
+      ["C10", "Did you — when people call. Do you ever find out what happened?"],
+      ["C09", "Almost never. That's the job."] ] },
+    { "from": 19, "to": 22, "phase": "evening", "cast": ["C03", "C08"], "lines": [
+      ["C08", "I told the detective. All of it. The casino too."],
+      ["C03", "I know. She called me to confirm. It was humiliating."],
+      ["C08", "Yes."],
+      ["C03", "...I'm glad you did."] ] }
+  ],
+  "street": [
+    { "from": 1, "to": 4, "text": "A sprinkler ticks somewhere. Somebody's radio is playing the station that only plays songs from one summer." },
+    { "from": 5, "to": 6, "text": "The tape on Ruth's porch has come loose at one end. It moves in the wind like it's waving." },
+    { "from": 7, "to": 12, "text": "People wave from further away than they used to." },
+    { "from": 13, "to": 18, "text": "Two houses have new motion lights. They click on for squirrels." },
+    { "from": 19, "to": 22, "text": "The street looks exactly the same. That's the part that's hard to look at." }
+  ]
+}

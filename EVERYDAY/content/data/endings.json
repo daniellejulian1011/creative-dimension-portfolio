@@ -1,0 +1,266 @@
+{
+  "$schema": "everyday/endings@1",
+  "endings": [
+    { "id": "daylight", "number": 1, "title": "Daylight", "type": "good",
+      "teaser": "You survive, and she is stopped.",
+      "tableau": { "loc": "street", "time": "morning", "weather": "clear", "grade": "warm_clean", "props": ["police_car"], "cast": [["C05", "walk", "relieved"], ["C12", "lawn", "neutral"]], "caption": "Juniper Way, the morning after" },
+      "music": { "key": "D", "mode": "major", "tempo": 72, "motif": "nadia", "voice": "piano_soft" },
+      "credits": { "style": "roll", "tone": "ivory" },
+      "epilogue": [
+        "narr: Garrow's car is gone by seven. By eight, someone is mowing a lawn.",
+        "narr: Marisol Vance is charged on the Monday. The paper uses a staff photo from the hospital's website: she is smiling, in pale blue.",
+        "narr: Nobody on the street says her name for a week. Then everybody does, all at once, at the mailbox, in driveways, in the café line.",
+        "narr: June brings you coffee in a mug that says WORLD'S OKAYEST NEIGHBOUR. It's a joke. It's also the first thing that's made you laugh in a month.",
+        "narr: Arthur fixes the sticking latch on your back door himself and refuses to be paid.",
+        "think: It isn't over. It's daylight. That will have to be enough for now."
+      ],
+      "outcomes": [
+        { "who": "C02", "text": "Theo moves in with a friend across town. He leaves his binoculars on your porch with a note: 'You see more than I do.'" },
+        { "who": "C10", "text": "Mateo gets an apology from the Ledger, printed on page nine." },
+        { "who": "C05", "text": "June finally frames one of her sketches. It is not the one from the seventeenth.", "cond": "alive:C05" }
+      ] },
+    { "id": "on_record", "number": 2, "title": "On Record", "type": "good",
+      "teaser": "The evidence holds. Every piece of it.",
+      "tableau": { "loc": "home.kitchen", "time": "night", "weather": "clear", "grade": "lamp_warm", "props": ["flashlight_table"], "cast": [], "inspect": "case_folder", "caption": "Seven conclusions, and a signature on every one" },
+      "music": { "key": "A", "mode": "dorian", "tempo": 66, "motif": "ledger", "voice": "piano_bright" },
+      "credits": { "style": "typewriter", "tone": "paper" },
+      "epilogue": [
+        "narr: Garrow calls it the cleanest case she's built off a civilian. She says it the way other people say 'thank you'.",
+        "narr: The glass. The call. The cut. The sketch. The man in the car who saw her and said nothing for a month. The knife in its plastic bag. Ruth's own handwriting.",
+        "narr: Every piece came from someone on this street. Not one of them was enough on its own.",
+        "narr: Marisol pleads guilty in February. She asks, through her lawyer, that the neighbourhood not attend the sentencing.",
+        "narr: Half of Juniper Way attends.",
+        "think: You keep the case notes in a box under the bed for a year. Then you give them to Lena, who turns them into something careful."
+      ],
+      "outcomes": [
+        { "who": "C08", "text": "Graham resigns from the school board and goes to his first meeting in a church basement on Elm Street." },
+        { "who": "C09", "text": "Imogen's supervisor writes her up for disclosure and then, privately, buys her lunch." },
+        { "who": "C11", "text": "Lena's series on the case wins a state award. She mentions Ruth in the first line and you in none of them, which is exactly what you asked." }
+      ] },
+    { "id": "together", "number": 3, "title": "Together", "type": "good",
+      "teaser": "Nobody did it alone.",
+      "tableau": { "loc": "street", "time": "evening", "weather": "clear", "grade": "dusk_gold", "props": [], "cast": [["C04", "lawn", "relieved"], ["C10", "walk", "amused"], ["C06", "by_mailbox", "gentle_smile"]], "caption": "The block party nobody organised" },
+      "music": { "key": "G", "mode": "major", "tempo": 84, "motif": "street", "voice": "guitar_pluck" },
+      "credits": { "style": "names", "tone": "dusk" },
+      "epilogue": [
+        "narr: It starts with Dom dragging a grill onto his lawn on a Sunday in November, too cold for it, because he says somebody has to.",
+        "narr: Then folding chairs. Then Celeste with a cheese plate she pretends someone else made. Then Imogen, at four in the afternoon, which is the middle of her night.",
+        "narr: Nobody gives a speech. Arthur almost does and June stops him.",
+        "narr: They stopped her because a dozen people who didn't much like each other decided to tell each other the truth. That's all. That's the whole trick.",
+        "narr: There's a chair left empty at the end of the row. Nobody says whose. Everybody knows it's two people's.",
+        "think: You stay until the streetlamps come on. You know every name on this street now. You know what it cost."
+      ],
+      "outcomes": [
+        { "who": "C10", "text": "Mateo and Dom fix Nadia's porch steps before the house sells, for nothing." },
+        { "who": "C03", "text": "Celeste resigns as HOA president and is unanimously re-elected, to her visible delight." },
+        { "who": "C06", "text": "Simon starts a Thursday night 'help with forms' table at the library. You go, sometimes, just to sit.", "cond": "alive:C06" }
+      ] },
+    { "id": "still_standing", "number": 4, "title": "Still Standing", "type": "good",
+      "teaser": "Everyone you warned is still here.",
+      "tableau": { "loc": "home.living", "time": "night", "weather": "storm", "grade": "candlelight", "props": [], "cast": [["C05", "behind_table", "exhausted"], ["C06", "by_tv", "relieved"]], "caption": "Saturday, 24 October — 4:40 AM" },
+      "music": { "key": "E", "mode": "minor", "tempo": 58, "motif": "nadia", "voice": "strings_low", "resolve": "major" },
+      "credits": { "style": "roll", "tone": "candle" },
+      "epilogue": [
+        "narr: The power comes back at 4:38. The fridge hums. Somebody laughs at that, too loudly, and then everybody does.",
+        "narr: June fell asleep sitting up. Simon has read the same page of the same book eleven times.",
+        "narr: You warned them. They listened. That was the whole difference.",
+        "narr: Marisol is taken out of the Vance house at dawn, in the rain, without a coat. Theo stands on the lawn and doesn't look away.",
+        "narr: When it's light enough, you walk June home. Arthur is already on his porch. He has been on his porch all night.",
+        "think: Still standing. All of you. You didn't know until tonight how much you'd wanted that."
+      ],
+      "outcomes": [
+        { "who": "C05", "text": "June switches her art course to evening classes so she can drive Arthur to his appointments." },
+        { "who": "C06", "text": "Simon puts a deadbolt on the garage flat and then, after a month, takes it off again. 'Ruth wouldn't have,' he says." },
+        { "who": "C02", "text": "Theo testifies. He asks you to be in the courtroom. You are." }
+      ] },
+    { "id": "afterward", "number": 5, "title": "Afterward", "type": "good",
+      "teaser": "The truth comes out, and the street begins again.",
+      "tableau": { "loc": "street", "time": "afternoon", "weather": "overcast", "grade": "spring_soft", "props": ["for_sale_sign"], "cast": [["C02", "walk", "gentle_smile"], ["C05", "lawn", "happy"]], "caption": "April" },
+      "music": { "key": "F", "mode": "major", "tempo": 76, "motif": "ruth", "voice": "piano_soft", "coda": "birdsong" },
+      "credits": { "style": "seasons", "tone": "green" },
+      "epilogue": [
+        "narr: Theo's statement takes four hours. Afterwards he sits in Garrow's car and won't get out for a long time, and Garrow lets him.",
+        "narr: Marisol pleads guilty to both murders in March. The hospital audits three years of records. Ruth's name is in the first paragraph of every story.",
+        "narr: In April, the land trust takes Ruth's house, the way her will asked. The hydrangeas come back. Nobody planted them; they just come back.",
+        "narr: Nadia's daughter comes home for a weekend and plays her mother's piano with the windows open. Half the street finds a reason to be outside.",
+        "narr: Theo doesn't move away. He says No. 5 is the only house he's ever lived in and he isn't going to let her have that too.",
+        "think: Afterwards is a long word. You're in the middle of it. So is everybody. It turns out that's a kind of neighbourhood too."
+      ],
+      "outcomes": [
+        { "who": "C02", "text": "Theo plants something in his mother's old bed every Saturday. He doesn't say what it's for." },
+        { "who": "C12", "text": "Arthur offers you the house at No. 14 at a price that is not a real price. You argue. You lose." },
+        { "who": "C09", "text": "Imogen moves to days. She says the street looks different in the light. 'Worse, mostly. But different.'" }
+      ] },
+    { "id": "forwarding_address", "number": 6, "title": "Forwarding Address", "type": "neutral",
+      "teaser": "You leave before it's over.",
+      "tableau": { "loc": "street", "time": "morning", "weather": "overcast", "grade": "flat_grey", "props": ["moving_truck"], "cast": [], "caption": "Change of address form, filed online" },
+      "music": { "key": "C", "mode": "mixolydian", "tempo": 92, "motif": "street", "voice": "radio_tinny" },
+      "credits": { "style": "postcard", "tone": "grey" },
+      "epilogue": [
+        "narr: The truck is late. The movers are cheerful. You tip them too much.",
+        "narr: Arthur gives you back your deposit in full and says he understands, and you can tell he does, and that he's disappointed anyway.",
+        "narr: From the new apartment, three towns over, you read about Juniper Way the way you'd read about anywhere.",
+        "narr: A month later, there's a follow-up story. Then there isn't.",
+        "narr: Your mail keeps arriving at No. 14 for a while. June forwards it in batches, with a sketch on every envelope. Then the sketches stop.",
+        "think: You were never at the centre of it. You know that. It's just that you could have been at the edge of it for longer."
+      ],
+      "outcomes": [
+        { "who": "C05", "text": "June's last envelope has no sketch, just: 'We're okay. Mostly.'", "cond": "alive:C05" },
+        { "who": "C11", "text": "Lena emails you twice for a quote. You don't answer the second one." }
+      ] },
+    { "id": "open_case", "number": 7, "title": "Open Case", "type": "neutral",
+      "teaser": "You know. You can't prove it.",
+      "tableau": { "loc": "home.kitchen", "time": "evening", "weather": "rain", "grade": "cold_lamp", "props": [], "cast": [], "inspect": "dossier", "caption": "Calloway PD case 26-0917-E: ACTIVE" },
+      "music": { "key": "B", "mode": "minor", "tempo": 60, "motif": "ledger", "voice": "piano_dry", "unresolved": true },
+      "credits": { "style": "stamp", "tone": "cold" },
+      "epilogue": [
+        "narr: Garrow believes you. She tells you so, in your kitchen, with her coat still on.",
+        "narr: Then she tells you what the district attorney said about 'a sketch, a feeling and a cut hand'.",
+        "narr: Marisol takes a job at a hospital in Columbus. She sells No. 5 to a young couple with a dog.",
+        "narr: The case stays open. Garrow sends you a card every September. It never says anything, just her name.",
+        "narr: Sometimes you see a pale blue scrub top in a car at a stoplight, and you can't breathe until the light changes.",
+        "think: You know. Knowing turns out to be a place you have to live."
+      ],
+      "outcomes": [
+        { "who": "C02", "text": "Theo stops answering your messages. Then, in May, one arrives: 'I think you were right. I think I always knew.'" },
+        { "who": "C12", "text": "Arthur writes to the medical board himself, on old letterhead, twice." }
+      ] },
+    { "id": "unfinished", "number": 8, "title": "Unfinished", "type": "neutral",
+      "teaser": "The danger ends. Nothing else does.",
+      "tableau": { "loc": "home.bedroom", "time": "night", "weather": "storm", "grade": "storm_blue", "props": [], "cast": [], "caption": "No trial. No statement. No answers." },
+      "music": { "key": "C#", "mode": "phrygian", "tempo": 50, "motif": "drone", "voice": "strings_low", "cutoff": true },
+      "credits": { "style": "silent", "tone": "black" },
+      "epilogue": [
+        "narr: She runs. It's raining, and the creek is higher than anyone has seen it in years, and the bank gives way.",
+        "narr: They find her the next afternoon, a quarter mile downstream, near the culvert where Nadia was found.",
+        "narr: There is no trial. There is no statement. There are a lot of people who will never hear her say why.",
+        "narr: Theo hears it from a police officer in his own front yard. He nods as if he's being given directions.",
+        "narr: The papers call it 'a tragic end to a tragic autumn' and leave out the word murder for some reason no one can explain.",
+        "think: It's over. That isn't the same as finished. You understand that now in a way you wish you didn't."
+      ],
+      "outcomes": [
+        { "who": "C02", "text": "Theo sells No. 5 within a month and leaves no forwarding address." },
+        { "who": "C11", "text": "Lena writes the story everyone wants and then a second one nobody reads, about the hospital's audit." }
+      ] },
+    { "id": "for_sale", "number": 9, "title": "For Sale", "type": "neutral",
+      "teaser": "The neighbourhood comes apart quietly.",
+      "tableau": { "loc": "street", "time": "afternoon", "weather": "overcast", "grade": "bleached", "props": ["for_sale_sign", "moving_truck"], "cast": [], "caption": "Juniper Way — 4 listings" },
+      "music": { "key": "Eb", "mode": "major", "tempo": 68, "motif": "street", "voice": "music_box", "detune": true },
+      "credits": { "style": "listings", "tone": "bleached" },
+      "epilogue": [
+        "narr: The first sign goes up at No. 12. Celeste lists it herself, which everyone agrees is either brave or insane.",
+        "narr: Then No. 16. Dom says it's for Mateo's sake. Then No. 3, which nobody notices until the truck comes.",
+        "narr: People stop waving. Then they stop being there to wave at.",
+        "narr: No one is ever charged. The murders simply stop, the way weather stops.",
+        "narr: Marisol organises a goodbye potluck for the Whitlocks. Her lasagne is very good. Everybody says so.",
+        "think: You stay, because you can't afford not to. The new people are nice. They ask you what it was like here before. You don't know how to answer."
+      ],
+      "outcomes": [
+        { "who": "C03", "text": "Celeste sells all four houses. Her commission is the best of her career. She doesn't frame the cheque." },
+        { "who": "C01", "text": "Marisol still brings soup when someone's sick. People still say how lucky the street is to have her." }
+      ] },
+    { "id": "somewhere_else", "number": 10, "title": "Somewhere Else", "type": "neutral",
+      "teaser": "A new life, and an old question.",
+      "tableau": { "loc": "home.bedroom", "time": "morning", "weather": "clear", "grade": "new_light", "props": [], "cast": [], "inspect": "polaroids_house", "caption": "A different window. The same light." },
+      "music": { "key": "Bb", "mode": "lydian", "tempo": 70, "motif": "ruth", "voice": "piano_far" },
+      "credits": { "style": "drift", "tone": "morning" },
+      "epilogue": [
+        "narr: The new place has a window that faces east. You didn't choose it for that, but you notice it every morning.",
+        "narr: Nobody here knows your name yet. That's restful in a way you didn't expect.",
+        "narr: You take a job that has you around people again. You find you're good at listening to them.",
+        "narr: Sometimes you write lists on the backs of receipts — times, names, who said what — and then throw them away.",
+        "narr: The case on Juniper Way is still listed as unsolved. You check twice a year, then once, then you forget to.",
+        "think: You don't know who did it. You suspect you could have. That's the part you carry somewhere else with you."
+      ],
+      "outcomes": [
+        { "who": "C05", "text": "June sends a sketch of your old porch at Christmas. The hanging basket is still there.", "cond": "alive:C05" },
+        { "who": "C12", "text": "Arthur's Christmas card says only: 'The latch still sticks.'" }
+      ] },
+    { "id": "another_name", "number": 11, "title": "Another Name", "type": "bad",
+      "teaser": "The list gets longer.",
+      "tableau": { "loc": "home.living", "time": "night", "weather": "storm", "grade": "blackout", "props": [], "cast": [], "inspect": "tv_news", "caption": "Channel 6, 6 PM" },
+      "music": { "key": "F#", "mode": "locrian", "tempo": 40, "motif": "drone", "voice": "noise_wind", "cutoff": true },
+      "credits": { "style": "memorial", "tone": "black" },
+      "epilogue": [
+        "voice TV: — a third resident of the quiet Juniper Way neighbourhood, found Saturday morning by a neighbour —",
+        "voice TV: — police are not releasing the name pending notification of family —",
+        "narr: The neighbour who found you brought a casserole to the police officers waiting on the lawn, because she couldn't think what else to do with her hands.",
+        "narr: Her name is Marisol Vance. She is quoted in the paper the next day: 'We just keep thinking, who's next?'",
+        "narr: Arthur lets No. 14 stand empty until spring.",
+        "narr: The world existed before you arrived. It goes on without you. That was always true. Now it is only true."
+      ],
+      "outcomes": [
+        { "who": "C05", "text": "June stops drawing from her window.", "cond": "alive:C05" },
+        { "who": "C02", "text": "Theo stands at the edge of the lawn while they bring you out. He looks at his sister for a long time." }
+      ] },
+    { "id": "wrong_person", "number": 12, "title": "Wrong Person", "type": "bad",
+      "teaser": "You were certain. You were wrong.",
+      "tableau": { "loc": "street", "time": "night", "weather": "rain", "grade": "sodium", "props": ["police_car"], "cast": [], "inspect": "clipping_face", "caption": "CALLOWAY LEDGER — LOCAL MAN QUESTIONED" },
+      "music": { "key": "G", "mode": "minor", "tempo": 96, "motif": "ledger", "voice": "piano_dry", "dissonant": true },
+      "credits": { "style": "newsprint", "tone": "sodium" },
+      "epilogue": [
+        "narr: It's in print by morning. Your name isn't in it. Theirs is.",
+        "narr: Someone throws a brick through a window at No. 16. Someone else spray-paints a word on a garage door that the HOA has painted over by noon.",
+        "narr: The police question the person you named for nine hours. They let them go. It doesn't matter. Everyone has already decided.",
+        "narr: By the time the truth surfaces, months later, from someone else entirely, the family you accused has moved two states away.",
+        "narr: Marisol was the first to bring them a meal after the brick. You remember that later, and it makes you sick.",
+        "think: You weren't lying. You were certain. It turns out those aren't the same, and the difference is a person."
+      ],
+      "outcomes": [
+        { "who": "C10", "text": "Mateo loses his job, then his licence, then his temper with a police officer outside a gas station." },
+        { "who": "C04", "text": "Dom doesn't speak to you again. When you leave a note, he returns it unopened." }
+      ] },
+    { "id": "too_late", "number": 13, "title": "Too Late", "type": "bad",
+      "teaser": "You were right. It wasn't enough.",
+      "tableau": { "loc": "street", "time": "morning", "weather": "fog", "grade": "fog_white", "props": ["police_tape", "police_car"], "cast": [["C12", "lawn", "crying"]], "caption": "Sunday, 25 October" },
+      "music": { "key": "A", "mode": "minor", "tempo": 52, "motif": "nadia", "voice": "piano_far", "unresolved": true },
+      "credits": { "style": "names_dim", "tone": "fog" },
+      "epilogue": [
+        "narr: Marisol is arrested at noon on Sunday. Garrow tells you it's because of you. She means it kindly.",
+        "narr: It was hours too late for someone. You will run those hours back for years: the warning you didn't give, the door you didn't knock on.",
+        "narr: The funeral is on a Thursday. The whole street comes. You stand at the back.",
+        "narr: Arthur shakes your hand afterwards. He holds on a moment too long, and you both understand it isn't forgiveness, and isn't blame.",
+        "narr: The trial is short. The verdict is right. None of it is enough.",
+        "think: You were right about her. You were too late for them. You'll be both of those things for the rest of your life."
+      ],
+      "outcomes": [
+        { "who": "C05", "text": "June's sketchbook is entered into evidence. Her grandfather asks for it back afterwards. He doesn't open it.", "cond": "dead:C05" },
+        { "who": "C06", "text": "The library names its local-history room after Simon. Someone leaves a stack of index cards on the table every week.", "cond": "dead:C06" },
+        { "who": "C02", "text": "Theo testifies. He doesn't look at his sister once." }
+      ] },
+    { "id": "unbelieved", "number": 14, "title": "Unbelieved", "type": "bad",
+      "teaser": "The truth, told to no one who would listen.",
+      "tableau": { "loc": "street", "time": "evening", "weather": "clear", "grade": "dusk_cold", "props": [], "cast": [["C01", "walk", "gentle_smile"]], "caption": "She waves. You wave back." },
+      "music": { "key": "Db", "mode": "major", "tempo": 64, "motif": "street", "voice": "music_box", "detune": true },
+      "credits": { "style": "whisper", "tone": "dusk" },
+      "epilogue": [
+        "narr: You tell them. You tell everyone. You have a name, and a feeling, and almost nothing else.",
+        "narr: Garrow takes notes and doesn't call back. The neighbours start crossing the street when they see you coming.",
+        "narr: Someone files a complaint with the HOA about you 'harassing a nurse who has given this street nothing but kindness'.",
+        "narr: Marisol stops you at the mailbox in December. She says she forgives you. She says grief does strange things to people.",
+        "narr: She says it loud enough for Celeste to hear.",
+        "think: You were right. You will never be able to say so again without sounding exactly like what they think you are."
+      ],
+      "outcomes": [
+        { "who": "C02", "text": "Theo asks you to stop contacting him. His message is very polite. It's the politeness that hurts." },
+        { "who": "C01", "text": "Marisol is named Calloway General's Nurse of the Year." }
+      ] },
+    { "id": "business_as_usual", "number": 15, "title": "Business as Usual", "type": "bad",
+      "teaser": "Nothing happens. That's the horror.",
+      "tableau": { "loc": "street", "time": "morning", "weather": "clear", "grade": "identical", "props": [], "cast": [["C01", "by_mailbox", "happy"]], "caption": "Monday, 9 November" },
+      "music": { "key": "D", "mode": "major", "tempo": 72, "motif": "street", "voice": "piano_soft", "loop": true },
+      "credits": { "style": "loop", "tone": "ivory" },
+      "epilogue": [
+        "narr: The leaves come down. The HOA sends a reminder about bins.",
+        "narr: Ruth's house sells to a family with twin boys. Nadia's sells to a dentist. The new people plant different flowers.",
+        "narr: The case goes cold the way a cup of tea goes cold: nobody notices the exact moment.",
+        "narr: Marisol knocks on your door in the first week of November with a tin of oatmeal cookies. 'For no reason,' she says. 'Just because.'",
+        "narr: You eat one. It's very good.",
+        "think: It's an ordinary morning. It looks exactly like the first one. That's the worst thing you have ever seen."
+      ],
+      "outcomes": [
+        { "who": "C01", "text": "Marisol is still on Juniper Way. She still brings soup. She still asks, very gently, what you've been up to." },
+        { "who": "C11", "text": "Lena moves to a paper in Cleveland. She sends you a link to her first story there. It's about a missing dog." }
+      ] }
+  ]
+}

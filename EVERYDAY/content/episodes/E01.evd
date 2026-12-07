@@ -1,0 +1,288 @@
+episode E01 "Morning"
+season 1
+day "Monday 14 September"
+summary "Six months on Juniper Way. A Monday like the others: the landlord on his lawn, a nurse coming off shift, a teacher and her friend out for their seven o'clock walk."
+
+node start
+scene home.bedroom morning clear
+ambience house_morning
+music off
+card "Season I" "Ordinary Days"
+card "Episode 1" "Morning"
+wait 1.0
+narr: The alarm is set for 6:50. You are awake at 6:41, like every day, because the garbage truck on Linden Avenue is earlier than the alarm.
+narr: No. 14 Juniper Way. A rented two-bedroom with a porch, a maple, a back-door latch that sticks, and a landlord who lives three doors down.
+think: Six months. Long enough to know which floorboard creaks. Not long enough to know what anybody's middle name is.
+nameprompt
+narr: The light comes in sideways through the blinds. Somewhere outside, a sprinkler starts ticking.
+checkpoint
+goto bedroom_hub
+
+node bedroom_hub
+examine "Morning. What first?"
+- window "Look out of the window" -> b_window
+- mirror "The mirror" -> b_mirror
+- mug "Yesterday's mug" -> b_mug
+- photo "The photo on the wall" -> b_photo
+- books "The library books" -> b_books
+- doorway! "Get dressed and go out" -> b_leave
+
+node b_window
+narr: Juniper Way at 6:45. A long gold light, a lot of wet grass, a lot of very similar mailboxes.
+narr: Across the road, Arthur Penhallow is already on his lawn in a cardigan, frowning at a rose bush as if it owes him money.
+narr: Further down, two women in walking shoes are stretching by the blue house. Nadia Kessler and Ruth Ellery. Seven o'clock, every day, rain or shine. You could set the alarm by them, if the alarm weren't already set by the garbage truck.
+think: It's the kind of street where people notice if your bins are out on the wrong night. That was a selling point, at the time.
+goto bedroom_hub
+
+node b_mirror
+narr: You look like someone who has been awake for four minutes, which is accurate.
+think: Rent's due on the first. Groceries on Thursday. Nothing else on the calendar. That's the whole week, and it's fine. It's fine.
+goto bedroom_hub
+
+node b_mug
+narr: A mug with a cold inch of tea in it and a ring on the dresser that will never come out.
+think: Arthur would see that ring and say nothing in a way that is somehow worse than saying something.
+goto bedroom_hub
+
+node b_photo
+narr: A framed photo the previous tenant left behind: a lake, a dock, nobody in it. You kept it because taking it down felt rude.
+think: You've never once wondered whose lake it was. That's what six months does.
+goto bedroom_hub
+
+node b_books
+narr: Two library books, both overdue, both about woodworking, a hobby you have not taken up.
+think: The librarian at the branch on Elm is the man from the garage flat behind the Whitlocks'. He will notice. He notices everything, apologetically.
+goto bedroom_hub
+
+node b_leave
+narr: Jeans. The sweater from the chair. Keys. You lift the latch and turn it, the way Arthur showed you on the first day, and the back door gives with a sound like a sigh.
+goto street_morning
+
+node street_morning
+scene street morning clear
+ambience street_morning
+music juniper_theme
+wait 0.6
+enter C12 lawn walk gentle_smile
+narr: Arthur notices you the way he notices everything: completely, and a little too late to pretend he hadn't been watching the door.
+C12 (gentle_smile) [greet]: Good morning. You're up with the birds and the sanitation department.
+C12 (neutral) [speaking]: I wanted to say — the latch on the back door. Lift, then turn. I keep meaning to have it seen to.
+choice "Arthur is waiting for an answer."
+- "“It's fine. I've got the knack of it now.”" {rel.C12 += 1} -> a_knack
+- "“Rent's on the way, by the way. On the first, like always.”" {rel.C12 += 1} -> a_rent
+- "“You say that every Monday.”" -> a_tease
+
+node a_knack
+C12 (amused) [listening]: The knack. Yes. My late wife said the same thing about me, for forty-one years.
+goto a_after
+
+node a_rent
+memory arthur_rent "You told Arthur the rent would be on time, as always."
+C12 (amused) [speaking]: On the first. You are making my other tenants look shiftless.
+C12 (gentle_smile) [idle]: I have no other tenants. But if I did.
+goto a_after
+
+node a_tease
+C12 (skeptical) [arms_crossed]: Do I? Then I'm at least consistent. That's most of what an attorney is.
+C12 (gentle_smile) [idle]: Retired attorney. I keep forgetting to add the important word.
+goto a_after
+
+node a_after
+C12 (neutral) [look_away]: June's opening the café today, so if you're going in for your coffee, be kind to her. She was up until two drawing the street again.
+C12 (gentle_smile) [speaking]: She says the streetlamp makes the light "do something". I paid for four years of art school to learn that light does something.
+enter C07 near walk gentle_smile
+C07 (gentle_smile) [wave]: Arthur. Good morning. And good morning to you — we haven't properly met. Nadia. No. 11.
+C07 (amused) [speaking]: The house with the piano you can probably hear through three walls. I'm sorry about Wednesdays. Wednesday's boy is learning "Für Elise" by force.
+choice
+- "“I like it. It's like living next to a radio.”" {rel.C07 += 1} -> n_radio
+- "“Where's your walking partner?”" -> n_ruth
+- "Just nod and smile." -> n_nod
+
+node n_radio
+C07 (happy) [relaxed]: A radio that plays the same eight bars, very badly, for forty minutes. You're kind. Ruth says it's like living next to a dentist.
+goto n_after
+
+node n_nod
+C07 (gentle_smile) [listening]: You're a morning person in the way I'm a morning person. Under protest.
+goto n_after
+
+node n_ruth
+C07 (neutral) [look_away]: Ruth? She's gone ahead. She walks angrily when something's on her mind.
+C07 (worried) [nervous]: Something at the hospital. She audits the pharmacy two days a week and she's been — well. She'll tell me when she tells me.
+C12 (neutral) [look_away]: She asked me a hypothetical question on Friday.
+C07 (amused) [speaking]: Ruth has never asked a hypothetical question in her life.
+C12 (skeptical) [arms_crossed]: That was my view also.
+goto n_after
+
+node n_after
+C07 (gentle_smile) [leave]: I'd better catch her before she lectures the mailman. Ruth and I walk at seven — you're welcome to come one morning, if you don't mind silence. Ruth talks enough for three.
+exit C07 walk
+narr: Nadia goes off down the pavement at the brisk, apologetic pace of someone who is late for a friend.
+enter C01 walk walk exhausted
+narr: A car door. Marisol Vance from No. 5 crosses from the kerb with a hospital lanyard still round her neck and the look of someone who has been awake since yesterday.
+C01 (exhausted) [greet]: Arthur. New person. Don't look at me, I've been in the ER for twelve hours and I look like I lost a fight with a vending machine.
+C12 (gentle_smile) [listening]: Marisol is the reason half this street is still alive. She took my blood pressure at the Fourth of July party and told me to stop eating ham.
+C01 (amused) [speaking]: And he hasn't. I can see it in his face.
+C01 (gentle_smile) [look_player]: If you ever need anything, I'm No. 5. I'm usually asleep in the afternoon and furious about it in the evening. Theo — my brother — is the one with the binoculars. He's harmless. He's a bird man.
+choice "Marisol is already half asleep on her feet."
+- "“Go to bed. Seriously.”" {rel.C01 += 1} -> m_bed
+- "“Do you always work nights?”" -> m_nights
+- "“What's the worst thing you saw tonight?”" -> m_worst
+
+node m_bed
+C01 (gentle_smile) [relaxed]: Bossy. Good. I like bossy neighbours. The bossy ones notice when your car's been in the drive for three days.
+goto m_after
+
+node m_nights
+C01 (neutral) [speaking]: Rotating. Four on, three off, then a week of days to confuse everybody. My body thinks it lives in Tokyo.
+C01 (exhausted) [look_away]: It pays the mortgage. Mostly. Things have been — tight. It's fine.
+goto m_after
+
+node m_worst
+C01 (skeptical) [arms_crossed]: You don't want to know what I saw tonight. Nobody does. That's the trick of the job: you carry it so other people don't have to.
+C01 (gentle_smile) [speaking]: A man came in with a fork in his hand. Not stuck in his hand. Holding it. He wouldn't let go. That's the one you get.
+goto m_after
+
+node m_after
+C01 (gentle_smile) [leave]: Okay. Bed. If anyone rings my doorbell before two I'm going to commit a crime.
+exit C01 walk
+C12 (neutral) [look_away]: She says that every week. She brought me soup for nine days when I had pneumonia.
+C12 (gentle_smile) [leave]: Well. I won't keep you. Lift, then turn. Remember.
+exit C12 walk
+checkpoint
+goto street_hub
+
+node street_hub
+examine "Juniper Way, Monday morning."
+- mailbox "Check your mailbox" -> s_mail
+- hydrangeas "The hydrangeas outside No. 7" -> s_hydrangeas
+- blue_house "The blue house" -> s_blue
+- car "Your car" -> s_car
+- trash "The bins" -> s_trash
+- street_far! "Walk to the café on Linden" -> cafe
+
+node s_mail
+narr: A water bill. A flyer for a gutter company. A catalogue addressed to the person who lived here before you, who apparently bought a lot of fleece.
+think: Six months, and the previous tenant still gets more mail than you.
+goto street_hub
+
+node s_hydrangeas
+narr: Ruth Ellery's hydrangeas. Blue going violet at the edges, enormous, the kind people slow their cars for.
+narr: A hand-lettered sign on a stake says PLEASE DON'T PICK. A second, smaller sign underneath says I MEAN IT. — R.E.
+think: You've spoken to Ruth twice. Both times she corrected your pronunciation of 'clematis'. Both times she was right.
+goto street_hub
+
+node s_blue
+narr: The blue house is No. 11, Nadia's. A brass music-stand ornament hangs by the door and turns slowly in the wind.
+narr: Through the front window you can see the corner of an upright piano with a lot of framed photographs on it, all facing into the room.
+goto street_hub
+
+node s_car
+narr: Your car. Your car with a single maple leaf glued to the windscreen by dew, like a parking ticket from a tree.
+goto street_hub
+
+node s_trash
+narr: Bins go out Thursday night, not Wednesday. You know this because Celeste Whitlock from No. 12 told you in April, kindly, with the specific kindness of someone keeping a list.
+goto street_hub
+
+node cafe
+scene street afternoon clear
+ambience street_day
+card "Monday" "Afternoon"
+narr: The Bramble café on Linden is two minutes' walk and smells of burned sugar. June Penhallow is behind the counter in burgundy overalls with flour on her sleeve and a pencil behind her ear.
+narr: She's already making your order before you've reached the till.
+narr: Later, walking back with a paper cup, you find June on her break, sitting on the low wall outside No. 9 with a sketchbook.
+enter C05 walk walk happy
+C05 (happy) [wave]: You! Oat flat white, extra hot, and you pretended you weren't going to get a scone. I put the scone in the bag. You're welcome.
+C05 (amused) [speaking]: I drew your porch last week. Your hanging basket is doing a lot of emotional work.
+choice
+- "“Can I see?”" {rel.C05 += 1} -> j_see
+- "“You draw everyone's house?”" -> j_houses
+- "“Your grandfather says you were up until two.”" -> j_two
+
+node j_see
+memory june_coffee "June remembered your coffee order and showed you her sketch of your porch."
+C05 (embarrassed) [hold]: Okay but it's not finished. It's never finished. That's the joke.
+narr: She turns the book round. Your porch, in soft pencil, at night. The streetlamp has made the light do something. You can't say what, exactly, but it's there.
+narr: In the bottom corner, very small: 7/9 — 10:40pm.
+C05 (neutral) [speaking]: I date everything. Time too. Grandpa says it's lawyer blood. I say it's so I can see how the light changes.
+goto j_after
+
+node j_houses
+C05 (happy) [speaking]: The whole street. From my window, mostly. Night's best. Nobody's out, so nobody's posing. Houses can't pose. Well, Celeste's house poses.
+C05 (amused) [look_away]: Don't tell her I said that. She'll make it an HOA bylaw.
+goto j_after
+
+node j_two
+C05 (skeptical) [arms_crossed]: He told you that? He tells everyone that. He thinks it's a scandal. Two a.m. is the only time the street is honest.
+C05 (gentle_smile) [speaking]: Everyone's lights are off except Imogen's, because she works nights, and Marisol's, sometimes, because she works nights. It's very peaceful. It's like the street is asleep and I'm the only one watching it breathe.
+goto j_after
+
+node j_after
+C05 (neutral) [look_away]: Break's over. If I'm not back in two minutes the milk steamer will unionise.
+C05 (happy) [leave]: See you tomorrow! You'll order the scone. I already know.
+exit C05 walk
+roam afternoon -> evening
+
+node evening
+scene home.kitchen evening clear
+ambience house_evening
+card "Monday" "Evening"
+narr: Back home. The kitchen in the evening is the best room in the house: one warm light, the fridge humming its single opinion.
+narr: The fridge door has three things on it. A takeaway menu. Arthur's phone number in his own handwriting. A magnet shaped like Ohio that came with the house.
+examine "Make dinner. Or think about making dinner."
+- fridge "Open the fridge" -> k_fridge
+- notes "The notes on the fridge" -> k_notes
+- window "Look out at the back gardens" -> k_window
+- stove! "Cook something" -> k_cook
+
+node k_fridge
+narr: Eggs. Half an onion in cling film. Something in a takeaway box that was optimistic on Friday.
+think: Eggs, then. Eggs is a meal if you say it with confidence.
+goto evening_cont
+
+node k_notes
+narr: Arthur's handwriting is beautiful and slightly furious: ARTHUR PENHALLOW, NO. 9, and a number, and underneath, in a smaller hand: For emergencies and the latch.
+goto evening_cont
+
+node k_window
+narr: Over the back fences, the creek path is a dark line between the gardens and the park. A single lamp at the playground end. Someone walks a dog along it, and the dog stops to consider a storm drain for a long time.
+think: The path runs behind every house on this side. You've never walked it at night. There's never been a reason to.
+goto evening_cont
+
+node evening_cont
+examine "Anything else before dinner?"
+- fridge "Open the fridge again" -> k_fridge2
+- stove! "Cook something" -> k_cook
+
+node k_fridge2
+narr: The eggs have not changed their position on the matter.
+goto evening_cont
+
+node k_cook
+sfx pan_sizzle
+narr: Eggs, the half onion, salt, the radio on low. The local station is doing the weather and then a piece about the hospital's new parking garage, which is apparently a scandal.
+voice RADIO: — and overnight lows near fifty-five, a beautiful week ahead, folks. Enjoy it while it lasts.
+narr: You eat at the counter. The street outside is so quiet you can hear Nadia's piano start up, three houses away. The same eight bars. Then, after a while, the whole piece, played properly, by someone who has finally been left alone with it.
+think: You could live here for years. People do. That's the point of a street like this.
+goto night
+
+node night
+scene home.bedroom night clear
+ambience house_night
+music off
+narr: Night. The blinds are striped orange by the streetlamp. The sprinkler has stopped.
+choice "Before you sleep..."
+- "Look out at the street one more time." -> night_look
+- "Set the alarm and go to sleep." -> night_sleep
+
+node night_look
+narr: All the lights are off on Juniper Way except two: a window at No. 9, high up, where June must be drawing; and the kitchen at No. 7, Ruth's, where a figure sits at a table with a lamp, writing.
+narr: Ruth writes for a long time. Then she stops and sits very still, the pen above the page, as if she has written something she would rather not have known.
+think: Monday. It's only Monday.
+goto night_sleep
+
+node night_sleep
+narr: The alarm is set for 6:50. You will be awake at 6:41.
+card "Monday 14 September" "Nothing happened today."
+end

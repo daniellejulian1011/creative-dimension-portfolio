@@ -1,0 +1,134 @@
+{
+  "format": "WebP",
+  "frameWidth": 256,
+  "frameHeight": 448,
+  "frameCount": 24,
+  "frameRate": 12,
+  "loop": true,
+  "anchor": {
+    "x": 0.5,
+    "y": 0.965
+  },
+  "characters": [
+    {
+      "id": "character_01",
+      "sourceIndex": 1,
+      "sprite": "sprites/character_01.webp",
+      "portrait": "portraits/character_01.webp",
+      "idle": "idle/character_01.webp",
+      "atlas": "atlases/character_01_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_02",
+      "sourceIndex": 2,
+      "sprite": "sprites/character_02.webp",
+      "portrait": "portraits/character_02.webp",
+      "idle": "idle/character_02.webp",
+      "atlas": "atlases/character_02_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_03",
+      "sourceIndex": 3,
+      "sprite": "sprites/character_03.webp",
+      "portrait": "portraits/character_03.webp",
+      "idle": "idle/character_03.webp",
+      "atlas": "atlases/character_03_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_04",
+      "sourceIndex": 4,
+      "sprite": "sprites/character_04.webp",
+      "portrait": "portraits/character_04.webp",
+      "idle": "idle/character_04.webp",
+      "atlas": "atlases/character_04_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_05",
+      "sourceIndex": 5,
+      "sprite": "sprites/character_05.webp",
+      "portrait": "portraits/character_05.webp",
+      "idle": "idle/character_05.webp",
+      "atlas": "atlases/character_05_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_06",
+      "sourceIndex": 6,
+      "sprite": "sprites/character_06.webp",
+      "portrait": "portraits/character_06.webp",
+      "idle": "idle/character_06.webp",
+      "atlas": "atlases/character_06_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_07",
+      "sourceIndex": 7,
+      "sprite": "sprites/character_07.webp",
+      "portrait": "portraits/character_07.webp",
+      "idle": "idle/character_07.webp",
+      "atlas": "atlases/character_07_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_08",
+      "sourceIndex": 8,
+      "sprite": "sprites/character_08.webp",
+      "portrait": "portraits/character_08.webp",
+      "idle": "idle/character_08.webp",
+      "atlas": "atlases/character_08_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_09",
+      "sourceIndex": 9,
+      "sprite": "sprites/character_09.webp",
+      "portrait": "portraits/character_09.webp",
+      "idle": "idle/character_09.webp",
+      "atlas": "atlases/character_09_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_10",
+      "sourceIndex": 10,
+      "sprite": "sprites/character_10.webp",
+      "portrait": "portraits/character_10.webp",
+      "idle": "idle/character_10.webp",
+      "atlas": "atlases/character_10_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_11",
+      "sourceIndex": 11,
+      "sprite": "sprites/character_11.webp",
+      "portrait": "portraits/character_11.webp",
+      "idle": "idle/character_11.webp",
+      "atlas": "atlases/character_11_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    },
+    {
+      "id": "character_12",
+      "sourceIndex": 12,
+      "sprite": "sprites/character_12.webp",
+      "portrait": "portraits/character_12.webp",
+      "idle": "idle/character_12.webp",
+      "atlas": "atlases/character_12_idle.webp",
+      "atlasColumns": 6,
+      "atlasRows": 4
+    }
+  ]
+}

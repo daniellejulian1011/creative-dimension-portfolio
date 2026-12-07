@@ -1,0 +1,255 @@
+{
+ "$schema": "everyday/schedules@1",
+ "doc": "Authored weekly routines. The runtime places a resident on Juniper Way only when their slot is street:<anchor>, they are alive and not departed, and no scripted scene is using them. Episodes give their day type in the episode header (day \"Thursday 17 September\" \u2192 weekday).",
+ "dayTypes": {
+  "Monday": "weekday",
+  "Tuesday": "weekday",
+  "Wednesday": "weekday",
+  "Thursday": "weekday",
+  "Friday": "weekday",
+  "Saturday": "saturday",
+  "Sunday": "sunday"
+ },
+ "characters": {
+  "C01": {
+   "weekday": {
+    "morning": "street:walk",
+    "afternoon": "home",
+    "evening": "street:lawn",
+    "night": "work"
+   },
+   "saturday": {
+    "morning": "home",
+    "afternoon": "street:lawn",
+    "evening": "home",
+    "night": "work"
+   },
+   "sunday": {
+    "morning": "home",
+    "afternoon": "home",
+    "evening": "street:by_mailbox",
+    "night": "home"
+   }
+  },
+  "C02": {
+   "weekday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "street:far",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "street:far",
+    "afternoon": "work",
+    "evening": "home",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "street:across",
+    "afternoon": "street:far",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C03": {
+   "weekday": {
+    "morning": "street:by_mailbox",
+    "afternoon": "work",
+    "evening": "home",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "street:walk",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "street:walk",
+    "afternoon": "home",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C04": {
+   "weekday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "street:across",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "street:lawn",
+    "afternoon": "street:across",
+    "evening": "home",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "home",
+    "afternoon": "street:lawn",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C05": {
+   "weekday": {
+    "morning": "work",
+    "afternoon": "street:walk",
+    "evening": "home",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "street:near",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "street:near",
+    "afternoon": "home",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C06": {
+   "weekday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "street:walk",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "work",
+    "afternoon": "street:by_mailbox",
+    "evening": "home",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "home",
+    "afternoon": "home",
+    "evening": "street:walk",
+    "night": "home"
+   }
+  },
+  "C07": {
+   "weekday": {
+    "morning": "street:near",
+    "afternoon": "home",
+    "evening": "home",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "street:near",
+    "afternoon": "home",
+    "evening": "home",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C08": {
+   "weekday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "home",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "street:walk",
+    "afternoon": "away",
+    "evening": "away",
+    "night": "away"
+   },
+   "sunday": {
+    "morning": "home",
+    "afternoon": "street:walk",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C09": {
+   "weekday": {
+    "morning": "home",
+    "afternoon": "street:near",
+    "evening": "work",
+    "night": "work"
+   },
+   "saturday": {
+    "morning": "home",
+    "afternoon": "home",
+    "evening": "work",
+    "night": "work"
+   },
+   "sunday": {
+    "morning": "home",
+    "afternoon": "street:near",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C10": {
+   "weekday": {
+    "morning": "home",
+    "afternoon": "work",
+    "evening": "work",
+    "night": "street:far"
+   },
+   "saturday": {
+    "morning": "home",
+    "afternoon": "street:walk",
+    "evening": "work",
+    "night": "work"
+   },
+   "sunday": {
+    "morning": "home",
+    "afternoon": "work",
+    "evening": "work",
+    "night": "home"
+   }
+  },
+  "C11": {
+   "weekday": {
+    "morning": "work",
+    "afternoon": "work",
+    "evening": "street:near",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "home",
+    "afternoon": "street:near",
+    "evening": "away",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "away",
+    "afternoon": "away",
+    "evening": "home",
+    "night": "home"
+   }
+  },
+  "C12": {
+   "weekday": {
+    "morning": "street:lawn",
+    "afternoon": "home",
+    "evening": "home",
+    "night": "home"
+   },
+   "saturday": {
+    "morning": "home",
+    "afternoon": "home",
+    "evening": "street:lawn",
+    "night": "home"
+   },
+   "sunday": {
+    "morning": "street:lawn",
+    "afternoon": "home",
+    "evening": "home",
+    "night": "home"
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "everyday/variables@1",
+  "variables": {
+    "community": { "type": "int", "min": 0, "max": 6, "init": 0 },
+    "accused": { "type": "enum", "values": ["none", "C01", "C03", "C04", "C08", "C09", "C10"], "init": "none" },
+    "accusedPublic": { "type": "bool", "init": false },
+    "wrongRetracted": { "type": "bool", "init": false },
+    "toldGarrow": { "type": "bool", "init": false },
+    "theoTestifies": { "type": "bool", "init": false },
+    "warnedSimon": { "type": "bool", "init": false },
+    "warnedJune": { "type": "bool", "init": false },
+    "simonAlive": { "type": "bool", "init": true },
+    "juneAlive": { "type": "bool", "init": true },
+    "playerDead": { "type": "bool", "init": false },
+    "marisolFate": { "type": "enum", "values": ["free", "arrested", "fled", "dead"], "init": "free" },
+    "leftEarly": { "type": "bool", "init": false },
+    "leftAfter": { "type": "bool", "init": false },
+    "mariSuspects": { "type": "int", "min": 0, "max": 5, "init": 0 },
+    "lenaPrintedMateo": { "type": "bool", "init": false },
+    "scansHolder": { "type": "enum", "values": ["simon", "player", "garrow"], "init": "simon" }
+  },
+  "relationship": { "min": -3, "max": 3, "init": 0 },
+  "computed": ["caseStrength", "allies", "evidenceCount"]
+}
