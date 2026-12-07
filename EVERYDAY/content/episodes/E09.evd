@@ -1,0 +1,217 @@
+episode E09 "Company"
+season 2
+day "Wednesday 30 September"
+summary "Marisol's lasagne, your living room, five people pretending to have a normal dinner. Everyone is very kind. Everyone is listening."
+
+node start
+scene street morning clear
+music off
+card "Episode 9" "Company"
+narr: Wednesday. The Ledger lands on your porch at six, folded into a tight tube, like something thrown to wound.
+if lenaPrintedMateo -> paper_named else paper_plain
+
+node paper_named
+inspect newspaper "Calloway Ledger, Wed 30 Sept: “ELLERY CASE: JUNIPER WAY MAN, 19, ‘OUT LATE’ ON NIGHT OF KILLING — Neighbours say the questioned teenager was seen driving on the street at 11.40 p.m. and was ‘out late’, according to a second source…” — by Lena Hart"
+think: "A second source." You.
+narr: Down the street, at No. 16, the silver car is parked with its windows covered from the inside with newspaper. Somebody has written something on the driveway in chalk, and somebody else has tried to wash it off, and the ghost of the word is still there.
+goto morning
+
+node paper_plain
+inspect newspaper "Calloway Ledger, Wed 30 Sept: “ELLERY CASE: NO ARREST TWELVE DAYS ON — Police continue to treat the death as a burglary that ‘went wrong’… A Juniper Way teenager questioned last week has not been charged.”"
+think: "A burglary that went wrong." As if it had been a burglary that went right, before.
+goto morning
+
+node morning
+enter C01 walk walk gentle_smile
+narr: Marisol catches you at your mailbox on her way home from a shift, in scrubs, with a coffee and a plan.
+C01 (gentle_smile) [greet]: Okay. Dinner. I promised you dinner in a different lifetime, and I'm a woman of my word. Tonight. Lasagne.
+C01 (amused) [speaking]: Except my kitchen is a laundry crime scene and Theo's put a dead bird in the freezer "for the museum". So — can I bring it to yours? I'll do everything. You just provide the table and the moral support.
+choice "Marisol is already planning the guest list."
+- "“Of course. I'd love that.”" {rel.C01 += 1} -> d_yes
+- "“Who else is coming?”" -> d_who
+- "“Is now really the time for dinner parties?”" -> d_time
+
+node d_yes
+C01 (happy) [relaxed]: Yes. Good. You're a good neighbour. I'll bring Theo, and June, because June needs to eat something that isn't a muffin, and Simon, because nobody ever invites Simon.
+goto d_after
+
+node d_who
+C01 (neutral) [speaking]: Theo. June — she's not eating. Simon from the garage flat, because nobody ever invites Simon and he looks at the street like a kid outside a sweetshop.
+C01 (gentle_smile) [speaking]: Not Nadia. I asked her. She said she can't be in a room with people laughing yet. I said nobody's going to laugh. She said, "Mari, you always make people laugh." Which is the nicest thing anybody's said to me all month.
+goto d_after
+
+node d_time
+C01 (sad) [look_away]: Honestly? Yes. That's what nobody tells you. After a death you have to eat on purpose. Otherwise people just stand at the tape for a month.
+C01 (gentle_smile) [speaking]: Seven o'clock. I'll bring everything. Even the moral support. You just open the door.
+goto d_after
+
+node d_after
+exit C01 walk
+enter C12 lawn walk neutral
+narr: Arthur has been watching from his lawn with the secateurs he uses as an excuse to watch things from his lawn.
+C12 (neutral) [speaking]: A dinner party. In my house. Well — in your house, which is my house. I approve. I'll lend you chairs. Mine are uncomfortable, which keeps a dinner short.
+C12 (skeptical) [arms_crossed]: A word of advice from a man who sat through thirty years of depositions: at a table, people tell you what they want you to know, and then, around the second glass, what they want to know from you.
+choice "Arthur is pretending to deadhead a rose."
+- "“Which do I listen for?”" {rel.C12 += 1} -> ar_listen
+- "“It's just lasagne, Arthur.”" -> ar_lasagne
+
+node ar_listen
+C12 (gentle_smile) [look_player]: The second. Always the second. What someone wants to find out tells you far more than anything they choose to say.
+goto ar_done
+
+node ar_lasagne
+C12 (amused) [speaking]: Nothing is just lasagne. Ask any Italian. Ask any divorce attorney.
+goto ar_done
+
+node ar_done
+C12 (neutral) [leave]: I'll bring the chairs at six. I'll put them in the hall and leave. I'm too old to be a guest; I'm only good for furniture now.
+exit C12 walk
+checkpoint
+goto dinner
+
+node dinner
+scene home.living evening clear
+music juniper_theme
+card "Wednesday" "Seven o'clock"
+narr: Your living room has never had five people in it. It turns out it fits five people exactly, if one of them sits on the arm of the sofa and one of them is Simon, who stands.
+enter C01 behind_table walk happy
+enter C02 by_tv walk gentle_smile
+enter C05 center walk withdrawn
+enter C06 by_window walk embarrassed
+narr: The lasagne is very, very good. Marisol was not exaggerating. It is her whole personality, and her whole personality is generous, and hot, and slightly too much for one sitting.
+C01 (happy) [speaking]: The trick is you make the sauce the day before. The trick to everything is you do it the day before. That's nursing. That's life. Prepare the night before and nobody sees you sweat.
+C06 (embarrassed) [hold]: I've never had home-made lasagne. I mean — I've had lasagne. Not someone's. This is someone's. That's different.
+C02 (gentle_smile) [listening]: He's going to cry. Simon's going to cry about pasta.
+C06 (embarrassed) [look_away]: I'm not. I'm having a — it's a lot of cheese.
+choice "The table laughs. For a moment, it's just a dinner."
+- "Raise a glass: “To Ruth. Who'd have corrected all our grammar.”" {community += 1; rel.C05 += 1} -> toast
+- "Ask Simon about the library." {rel.C06 += 1} -> simon_lib
+- "Ask June how she's doing." {rel.C05 += 1} -> june_doing
+
+node toast
+narr: Glasses up. "To Ruth." June laughs and wipes her eyes. Theo says, "To the hydrangeas," and nobody knows whether that's a joke, and it doesn't matter.
+C01 (sad) [hold]: To Ruth. Who was right about everything. Even when it was very inconvenient.
+narr: She drinks. Her eyes are wet. You believe her completely, and you'll remember, later, that you did.
+goto table2
+
+node simon_lib
+C06 (relieved) [speaking]: The library? Oh — it's very quiet. People think libraries are quiet because of the rules. It's because nobody comes.
+C06 (neutral) [speaking]: We have the Ledger on microfilm back to 1931. I read it on my lunch. Juniper Way had a scandal in 1958 about a man who kept goats. Ruth's mother wrote a letter to the editor. She was against the goats.
+C05 (amused) [listening]: Of course she was.
+goto table2
+
+node june_doing
+C05 (withdrawn) [look_away]: Bad. Thanks for asking. Everyone asks me in the voice. You didn't use the voice.
+C05 (sad) [speaking]: I can't draw. I keep opening the book to the last thing I did and shutting it. Like it's somebody else's.
+goto table2
+
+node table2
+C01 (neutral) [speaking]: Has anyone heard from the police? Really heard? Garrow came by again on Monday. Asked me the same questions as the first time, in a different order. I think that's a technique.
+C01 (gentle_smile) [look_player]: You've talked to her, haven't you? More than the rest of us. What's she like? Is she getting anywhere?
+choice "Marisol's fork has stopped. Everyone's has, a little."
+- "Tell her what you've found: the glass, the cut, the contradictions." [has(ev_glass_outside) || has(ev_mari_cut_story)] {mariSuspects += 2; flag.toldMariFindings = true} -> share
+- "“I don't think she tells anyone anything.”" -> deflect
+- "“She thinks it wasn't a burglary.”" [flag.garrowHint || has(ev_dom_glass)] {mariSuspects += 1} -> hint
+
+node share
+narr: You tell them. The glass on the outside of the porch. What Dom said about which way glass falls. You don't say the rest — the off-shift, the ampoule — but you feel it sitting in your mouth like a stone.
+C01 (worried) [listening]: Outside. Huh. And Dom said that? Dom's very sure about glass. Dom's sure about everything; it's his best and worst quality.
+C01 (neutral) [speaking]: You should be careful who you say that to. Honestly. If somebody did — if it wasn't a burglar — then somebody on this street knows you're asking.
+narr: She says it kindly. She says it looking straight at you. Theo looks at his sister, and then at his plate.
+goto table3
+
+node deflect
+C01 (amused) [speaking]: No. She's like a cat. She sits in a window and looks at you and you end up confessing to things you didn't do just to make it stop.
+goto table3
+
+node hint
+C01 (shocked) [listening]: Not a burglary? Then — what? Somebody she knew?
+C01 (sad) [look_away]: God. That's worse. That's so much worse. I'd almost rather it was some random man. At least then it wasn't one of us.
+goto table3
+
+node table3
+C05 (neutral) [speaking]: I was up, that night. Drawing. I'm always up. I didn't see anything. I just drew the lamp, like always.
+narr: Marisol turns toward June with her whole body, the way she turns toward everyone.
+C01 (gentle_smile) [listening]: You were up? What time, sweetheart?
+choice "June opens her mouth to answer."
+- "Change the subject: “Who wants more lasagne? There's half a tray.”" {rel.C05 += 1} -> sub_change
+- "Let June answer." {flag.mariKnowsSketch = true} -> sub_june
+
+node sub_change
+narr: You stand up with the tray. Everybody wants more lasagne, it turns out, with the urgency of people who have been given permission to stop talking.
+think: You don't know why you did that. Something in the way Marisol turned. Something in "sweetheart".
+goto after_dinner
+
+node sub_june
+C05 (neutral) [speaking]: Late. Midnight-ish. I date everything. The lamp does this thing at the playground end, orange then white. I always miss it.
+C01 (gentle_smile) [relaxed]: You'll get it one day. That's how art works. That's how anything works — you keep turning up until you catch it.
+narr: She reaches over and squeezes June's hand. Her right hand. The pink line across the palm.
+goto after_dinner
+
+node after_dinner
+narr: At ten, people start to leave, the way people do, in a slow eddy round the door. Simon thanks you four times. June hugs you without warning, hard, and leaves before you can say anything.
+exit C05 door
+exit C06 door
+narr: Marisol is in the hall finding her coat. Theo is in the kitchen, insisting on washing the dish, because his sister will "just leave it to soak for a week and call it a technique".
+goto kitchen_theo
+
+node kitchen_theo
+scene home.kitchen night clear
+enter C02 stove walk withdrawn
+C02 (gentle_smile) [hold]: You don't have to dry. Really. I like washing up. It's the one job where you can see you've done it.
+narr: He scrubs the dish for a long time after it's clean.
+C02 (withdrawn) [look_away]: Can I tell you something weird? It's — it's nothing. It's a nothing thing.
+if rel.C02 >= 2 || flag.theoLaundryHint -> theo_tells else theo_shuts
+
+node theo_tells
+C02 (worried) [speaking]: That night. The Thursday. I got home about half twelve, from Jake's — we were watching a game. And the washer was going.
+C02 (confused) [nervous]: She never does laundry at night. She says the machine sounds like a heart attack and she's had enough of those at work. But it was going. She was asleep. I didn't — it's nothing. It's laundry.
+evidence ev_theo_timeline
+choice "Theo is looking at the clean dish in his hands as if it might explain something."
+- "“It's okay, Theo. It's just a thing you noticed.”" {rel.C02 += 1} -> tt_gentle
+- "“Theo, did she say she was working that Thursday?”" {rel.C02 -= 1; flag.pressedTheo = true} -> tt_press
+- "Say nothing. Hand him the towel." {rel.C02 += 1} -> tt_towel
+
+node tt_gentle
+C02 (relieved) [relaxed]: Yeah. Yeah. Just a thing. You notice things when you're — when everything's weird. You notice laundry.
+goto theo_end
+
+node tt_press
+C02 (frightened) [startled]: Working? No — she was off. She was off all week, she — why?
+narr: You watch him start to do the sum, and you watch him stop himself, deliberately, the way you'd stop your hand from touching a stove.
+C02 (angry) [arms_crossed]: No. I'm not — no. I shouldn't have said anything. Forget it. Please.
+goto theo_end
+
+node tt_towel
+narr: You hand him the towel. He dries his hands. He dries them for a long time.
+C02 (sad) [speaking]: Thanks. For not making it a thing.
+goto theo_end
+
+node theo_shuts
+C02 (embarrassed) [look_away]: Actually — no. It's nothing. Forget it. I'm tired. It's the cheese. Simon was right about the cheese.
+goto theo_end
+
+node theo_end
+exit C02 door
+enter C01 doorway door gentle_smile
+C01 (gentle_smile) [hold]: There you are. I've got my coat and my dish and my brother, nearly. Thank you. Really. This was — this was the first time in two weeks I've felt like a person.
+if mariSuspects >= 2 -> mari_warn else mari_plain
+
+node mari_warn
+C01 (neutral) [look_player]: Can I say something, as a nurse? You look like someone who isn't sleeping because they're thinking too hard about something they can't fix.
+C01 (gentle_smile) [speaking]: Let the police carry it. That's their job. It's not yours. You're just the person across the road. Nobody expects the person across the road to save anybody.
+narr: She touches your arm. Her hand is warm. She smiles, and goes, and calls "Theo!" up the path in a voice that is completely normal.
+exit C01 door
+goto end_ep
+
+node mari_plain
+C01 (happy) [leave]: Next time, you're cooking. I'll bring the wine and the gossip. Good night.
+exit C01 door
+goto end_ep
+
+node end_ep
+narr: You do the rest of the washing up alone. A glass with June's lipstick on it. Simon's plate, scraped completely clean, his fork and knife laid side by side at exactly half past six.
+think: What did people want to know tonight? Arthur said listen for the second thing. You go through the evening glass by glass, and you keep arriving at the same question, asked in the same warm voice: what time, sweetheart?
+narr: You stand in the kitchen among the plates. Five chairs pulled out at angles. The radiator ticking. On the counter, Marisol has left a foil-covered square of lasagne with a note: FOR TOMORROW. EAT. — M.
+card "Wednesday 30 September" "Everyone was very kind."
+end

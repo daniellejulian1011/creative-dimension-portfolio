@@ -1,0 +1,239 @@
+episode E07 "Condolences"
+season 2
+day "Thursday 24 September"
+summary "Ruth wanted no church hall, only sandwiches on a lawn. At the reception, Nadia says something she has been holding for nine days, and more people hear it than she meant."
+
+node start
+scene street morning overcast
+prop police_tape off
+music grief
+card "Season II" "Behind Closed Doors"
+card "Episode 7" "Condolences"
+narr: The funeral is at ten, at St. Brendan's on Linden. Ruth left instructions. Arthur reads them aloud on the church steps beforehand, because she left them with him, in an envelope marked FOR AFTER, UNDERLINED.
+narr: No eulogy longer than four minutes. No lilies. No church hall. "Sandwiches on Nadia's lawn, and nobody is to say I'm in a better place, because I was perfectly happy on Juniper Way."
+think: Nadia's lawn. She knew who would be left holding the sandwiches.
+narr: The service is short. Ruth's nephew from Oregon reads a poem in a voice that keeps stopping. Nadia plays the piano at the end, a hymn, the whole thing, without a single wrong note, and then sits with her hands in her lap and does not get up.
+narr: On the church steps afterwards, a woman in a grey suit falls into step beside you. Det. Garrow, without a notebook this time, with her hands in her pockets.
+voice GARROW: Nice service. Short. I like a short service. You can tell a lot about somebody from how long they make you sit.
+voice GARROW: The answer to the question you're not asking is: no, we haven't charged anybody. Yes, we're still looking. No, I can't tell you at whom.
+choice "Garrow is looking at the crowd, not at you."
+- "“Are you looking at Mateo Castellano?”" -> g_mateo
+- "“Is it really a burglary?”" -> g_burglary
+- "“Thank you for coming.”" -> g_thanks
+
+node g_mateo
+voice GARROW: I'm looking at everybody. That's what the job is. The Ledger is looking at Mateo Castellano. That's what their job is, apparently.
+goto g_after
+
+node g_burglary
+voice GARROW: It's an open investigation. Which is the answer I give when I'm not sure, and also the answer I give when I am. You'll never know which. That's the point of it.
+narr: She says it lightly. She doesn't look at you while she says it, which is how you know it was the most honest thing she's said.
+goto g_after
+
+node g_thanks
+voice GARROW: She called 911, you know. That night. Don't — forget I said that. I'm tired. I've been tired since 1998.
+set flag.garrowHint = true
+goto g_after
+
+node g_after
+voice GARROW: You've got my card. Things come back at three in the morning. When they do, ring.
+narr: Then she's gone, down the steps, into a grey car parked badly across two spaces, and you understand you've just been looked at by a professional.
+goto reception
+
+node reception
+scene street afternoon overcast
+music off
+card "Thursday" "The reception"
+narr: By one o'clock Nadia's lawn is full of people in black eating egg sandwiches off paper plates, which is exactly what Ruth would have wanted, and is unbearable.
+enter C07 porch_door door withdrawn
+enter C03 lawn walk neutral
+enter C12 near walk sad
+narr: Nadia stands at her door receiving people, like a woman at the end of a very long receiving line in a dream. Celeste has taken over the sandwiches. Arthur is holding a cup of tea he has not drunk for an hour.
+examine "Nadia's lawn, the afternoon of the funeral."
+- blue_house "Go and speak to Nadia" -> r_nadia
+- hydrangeas "June and Theo, by the hydrangeas" -> r_young
+- mailbox "Help Celeste with the sandwiches" -> r_celeste
+- lamp_post "Stand with Arthur" -> r_arthur
+- street_far! "Slip away for some air" -> r_air
+
+node r_celeste
+C03 (neutral) [speaking]: Oh, thank goodness, hands. Take that tray. Egg on the left, ham on the right. Somebody put the cucumber with the ham and I've had to have a little moment.
+C03 (sad) [look_away]: She hated me, you know. Ruth. I don't think she was wrong to. I wanted her house. I sell houses; I want everybody's house. She thought that was obscene.
+C03 (forced_smile) [speaking]: I'd have liked her to know I'd have sold it beautifully. That's a strange thing to want, isn't it. Don't answer that.
+choice
+- "“It's not strange. It's what you're good at.”" {rel.C03 += 1} -> rc_good
+- "“She'd have hated the cucumber.”" -> rc_cucumber
+
+node rc_good
+C03 (relieved) [relaxed]: Thank you. It is. It's what I'm good at. People forget that being good at something is a kind of love.
+goto r_hub
+
+node rc_cucumber
+C03 (amused) [speaking]: She would. She'd have written a sign. NO CUCUMBER. I MEAN IT.
+goto r_hub
+
+node r_arthur
+C12 (sad) [listening]: Four minutes. I timed the nephew. Three minutes fifty. She'd have been pleased; she'd have said nothing, which is how she was pleased.
+C12 (neutral) [look_away]: The detective was at the back of the church. Garrow. She stood the whole time. I've seen a lot of detectives at a lot of funerals. They watch the people who cry too much and the people who don't cry at all.
+choice
+- "“Which are you?”" -> ra_which
+- "“Which am I?”" {rel.C12 += 1} -> ra_me
+
+node ra_which
+C12 (gentle_smile) [speaking]: I'm the old man who holds the tea. Nobody suspects the old man with the tea. That's why I always hold one.
+goto r_hub
+
+node ra_me
+C12 (gentle_smile) [look_player]: You're the one who looks at everybody's hands. I noticed it on Friday. You might want to stop. Not everyone will find it as endearing as I do.
+goto r_hub
+
+node r_young
+narr: June and Theo are sitting on the low wall by Ruth's hydrangeas with two paper plates they haven't touched, in the clothes of people who don't own funeral clothes. June's black dress is an art-school black. Theo's tie is his sister's idea.
+narr: "We're the kids' table," June says, without smiling. "Everyone else knows what to do with their hands."
+narr: Theo is turning his binoculars over and over in his lap. He brought them to a funeral. Of course he did.
+think: Nobody on this street is wearing the right thing today. That feels correct.
+choice "Theo looks up at you, then at the hydrangeas."
+- "Sit on the wall with them." {rel.C05 += 1; rel.C02 += 1} -> ry_sit
+- "“Theo, how's your sister doing?”" -> ry_mari
+
+
+node ry_sit
+narr: You sit. The wall is warm. For a while nobody says anything, and that's the best conversation you've had all day.
+narr: Then Theo says, very quietly, "She used to tell me off for using binoculars on the street. She said it was rude to look at people's houses. I said I was looking at birds. She said, 'Theodore, the birds live in the houses.'"
+narr: June laughs, and then cries, and then laughs at herself for crying, and Theo hands her a napkin with a bird on it that he must have brought from home.
+goto r_hub
+
+node ry_mari
+narr: "Working. Always working," Theo says. "She did a double this week. She came home and did laundry at two in the morning. She never does laundry at night. She says the machine sounds like a heart attack."
+narr: He stops, as if he's heard something in his own sentence. Then he shrugs it off and looks at the birds.
+set flag.theoLaundryHint = true
+goto r_hub
+
+node r_hub
+examine "Nadia's lawn, the afternoon of the funeral."
+- blue_house "Go and speak to Nadia" -> r_nadia
+- hydrangeas "June and Theo, by the hydrangeas" -> r_young
+- mailbox "Help Celeste with the sandwiches" -> r_celeste
+- lamp_post "Stand with Arthur" -> r_arthur
+- street_far! "Slip away for some air" -> r_air
+
+node r_air
+narr: You walk to the end of the street and back. When you return, the crowd has thinned to the people who don't know how to leave.
+goto r_nadia
+
+node r_nadia
+narr: Nadia has had two glasses of the sherry Ruth's nephew brought, which is two more than Nadia has, as a rule. She takes your hand in both of hers and holds on.
+C07 (sad) [hold]: You were there. On Friday. Thank you. I don't remember most of it. I remember your hand on my arm, I think. Or someone's.
+C07 (withdrawn) [look_away]: Everyone keeps telling me it was a burglar. "A terrible random thing." Ruth didn't believe in random things. She'd have hated being one.
+narr: She says it too loudly. On the lawn behind you, Celeste, refilling the sandwich tray, goes quite still.
+C07 (worried) [speaking]: She left me her notebook. She said if anything happened I'd know what to do with it. I don't know what to do with it. I can't even open it. It's hers.
+set flag.nadiaSpoke = true
+choice "Nadia is gripping your hand. Celeste is listening."
+- "“Nadia — maybe not here. Let's sit on the porch.”" {rel.C07 += 1} -> n_porch
+- "“What's in the notebook?”" -> n_what
+- "“You should give it to the police.”" -> n_police
+
+node n_what
+C07 (confused) [listening]: I don't know. I told you, I haven't read it. I read the first page and it was her handwriting and I closed it.
+C07 (neutral) [look_away]: Hospital things. I think it's hospital things. She'd been so angry.
+goto n_porch
+
+node n_police
+C07 (irritated) [arms_crossed]: The police have decided. A burglar. A boy with a loud car. They're not interested in an old woman's notebook full of — I don't even know what.
+C07 (sad) [speaking]: She trusted the right people to do the right thing. I need to find the right people.
+goto n_porch
+
+node n_porch
+exit C03 walk
+exit C12 walk
+move C07 near
+narr: You sit with her on the porch steps. The lawn empties. The paper plates blow about until Arthur, without a word, collects every one of them.
+C07 (sad) [speaking]: Ruth gave it to me on the Tuesday. A green notebook, the kind she buys at the drugstore in threes. She said, "Don't read it. Keep it. If anything happens, you'll know what to do."
+C07 (worried) [nervous]: And something happened. And I don't know what to do. I've put it in the piano bench, under the Chopin. It's the only place nobody ever looks.
+evidence ev_journal_exists
+choice "What do you tell her?"
+- "“Read it. She left it to you so someone would.”" {rel.C07 += 1} -> np_read
+- "“Let me help you find the right person.”" {rel.C07 += 1; flag.offeredNadia = true} -> np_help
+- "“It's yours. You'll know when.”" -> np_wait
+
+node np_read
+C07 (crying) [hold]: I can't. Not yet. If I read it, it's evidence. If I don't, it's still just her diary. Does that make sense? It doesn't make sense.
+goto np_after
+
+node np_help
+C07 (relieved) [relaxed]: Would you? I don't — I'm not good at this. I teach eight-year-olds the C major scale. I don't know who you give a dead woman's notebook to.
+C07 (gentle_smile) [speaking]: Simon at the library said he could make a copy. Ruth asked him how the scanner works. Maybe that's — maybe that's what she meant me to do. Make a copy. Then I can let go of the real one.
+goto np_after
+
+node np_wait
+C07 (gentle_smile) [listening]: That's what she'd say. "You'll know when." She said it about everything. Marriages. Haircuts. Cancer.
+goto np_after
+
+node np_after
+C07 (neutral) [speaking]: Don't tell anyone, will you. About the notebook. I shouldn't have said it on the lawn. I'm not used to sherry.
+exit C07 door
+goto evening
+
+node evening
+scene street evening overcast
+card "Thursday" "Evening"
+enter C03 lawn walk neutral
+enter C01 near walk sad
+narr: At dusk, from your porch, you watch Celeste stop Marisol on the pavement outside No. 12. Marisol is in scrubs, on her way to a night shift, her bag on her shoulder.
+narr: Celeste talks for a long time, in a low voice, with one hand on Marisol's arm. Marisol listens the way she listens to everyone: completely, nodding.
+narr: Once, Marisol looks over at Nadia's house. Just once. Then she pats Celeste's hand and goes to her car.
+exit C01 walk
+exit C03 walk
+think: Celeste, being concerned. Marisol, being kind. Two women talking on a street after a funeral. That's all it is.
+narr: Marisol's car pulls away. Celeste stands on the pavement a moment longer, looking at Nadia's front window, with the face of a woman who has just been very helpful and is waiting to feel good about it.
+narr: Then she goes in, and her porch light comes on, on its timer, exactly at dusk, the way Celeste likes things.
+choice "The street is empty now."
+- "Go over to Nadia's and check on her." [flag.offeredNadia] {rel.C07 += 1} -> ev_nadia
+- "Go inside." -> ev_in
+
+node ev_nadia
+enter C07 porch_door door withdrawn
+C07 (withdrawn) [listening]: You came back. That's kind. I'm all right. I'm going to sit with the piano and not play it.
+C07 (gentle_smile) [speaking]: Marisol rang. She's on shift, she rang from the car. She said if I need anything — anything — she's here. She's been so kind. Everyone's been so kind.
+exit C07 door
+goto ev_in
+
+node ev_in
+goto kitchen
+
+node kitchen
+scene home.kitchen night overcast
+narr: Late, the kitchen. You make tea you don't want, because the kettle is the only thing in the house that knows what it's doing.
+if flag.imogenCoffee -> imogen else alone
+
+node imogen
+sfx door_knock
+narr: At eleven there's a knock at the back door. Imogen, in a fleece, car keys in hand, on her way to her shift.
+enter C09 doorway door withdrawn
+C09 (withdrawn) [hold]: You said ask again. About the coffee. I'm asking. I've got twenty minutes and I didn't want to spend them in my car outside the dispatch centre, staring at the wall.
+narr: You make coffee. She drinks it standing by the doorway, like Simon did, like everybody on this street drinks things in your kitchen, ready to leave.
+C09 (sad) [speaking]: Some calls you carry. You don't get to put them down. You go home and you lie there and they play again. The exact words. The exact silence after.
+C09 (withdrawn) [look_away]: I'm not allowed to talk about calls. People think that's a rule for the people who call. It's a rule for us. It's so we can stand it.
+choice "Imogen is looking at your back door, the latch, the glass panel."
+- "“You don't have to tell me anything. You can just stand here.”" {rel.C09 += 1} -> im_stand
+- "“Was it Ruth? Did Ruth call?”" -> im_ruth
+
+node im_stand
+C09 (relieved) [relaxed]: Thank you. That's — yeah. Thank you.
+C09 (gentle_smile) [leave]: Same time next week, porch person. If that's not weird. It's a bit weird.
+exit C09 door
+goto end_ep
+
+node im_ruth
+C09 (withdrawn) [arms_crossed]: I can't. I'm sorry. I really, really can't.
+narr: She puts the cup in your sink, rinses it, and goes, and you understand that you've just been told something by somebody who isn't allowed to tell you anything.
+exit C09 door
+goto end_ep
+
+node alone
+narr: Across the road, the piano at No. 11 starts. Not the hymn. Not Für Elise. The same eight bars, again and again, played very softly, by someone who doesn't want to finish them.
+goto end_ep
+
+node end_ep
+card "Thursday 24 September" "“Don't tell anyone, will you.”"
+end

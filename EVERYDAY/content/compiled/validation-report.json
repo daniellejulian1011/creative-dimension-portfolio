@@ -67,6 +67,50 @@
       "examines": 0,
       "puzzles": 0,
       "evidence": 3
+    },
+    {
+      "id": "E07",
+      "nodes": 34,
+      "lines": 70,
+      "words": 1796,
+      "choices": 8,
+      "options": 19,
+      "examines": 2,
+      "puzzles": 0,
+      "evidence": 1
+    },
+    {
+      "id": "E08",
+      "nodes": 32,
+      "lines": 70,
+      "words": 1470,
+      "choices": 6,
+      "options": 19,
+      "examines": 0,
+      "puzzles": 1,
+      "evidence": 6
+    },
+    {
+      "id": "E09",
+      "nodes": 33,
+      "lines": 71,
+      "words": 1631,
+      "choices": 6,
+      "options": 16,
+      "examines": 0,
+      "puzzles": 0,
+      "evidence": 1
+    },
+    {
+      "id": "E10",
+      "nodes": 37,
+      "lines": 70,
+      "words": 1709,
+      "choices": 7,
+      "options": 20,
+      "examines": 0,
+      "puzzles": 1,
+      "evidence": 1
     }
   ]
 }

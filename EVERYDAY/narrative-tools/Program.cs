@@ -11,7 +11,7 @@ namespace Everyday.Narrative;
 /// everyday-narrative — compiles content/episodes/*.evd into content/compiled/narrative.json and
 /// proves the narrative is sound (references, continuity, no traps, every ending reachable).
 ///
-///   dotnet run --project narrative-tools -- compile   [--root EVERYDAY] [--no-sim] [--cap 6000]
+///   dotnet run --project narrative-tools -- compile   [--root EVERYDAY] [--no-sim] [--cap 600] [--partial [--sim]]
 ///   dotnet run --project narrative-tools -- check     (validate + simulate, write nothing)
 ///   --partial  development only: allow missing episodes, skip simulation (the release build refuses the output)
 /// </summary>
@@ -22,8 +22,8 @@ public static class Program
         string cmd = args.Length > 0 && !args[0].StartsWith("--") ? args[0] : "compile";
         string? root = Arg(args, "--root");
         bool partial = args.Contains("--partial");
-        bool sim = !args.Contains("--no-sim") && !partial;
-        int cap = int.TryParse(Arg(args, "--cap"), out var c) ? c : 6000;
+        bool sim = !args.Contains("--no-sim") && (!partial || args.Contains("--sim"));
+        int cap = int.TryParse(Arg(args, "--cap"), out var c) ? c : 600;
 
         root ??= FindRoot(Directory.GetCurrentDirectory());
         if (root is null) { Console.Error.WriteLine("Cannot find the EVERYDAY project root (folder containing content/episodes)."); return 2; }

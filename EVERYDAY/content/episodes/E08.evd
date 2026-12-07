@@ -1,0 +1,229 @@
+episode E08 "What They Said"
+season 2
+day "Saturday 26 September"
+summary "Everyone has told the police something. On Saturday they start telling each other. Celeste calls a meeting."
+
+node start
+scene street morning clear
+music off
+card "Episode 8" "What They Said"
+narr: Saturday. A sheet of pale-blue paper in every mailbox: NEIGHBOURHOOD SAFETY MEETING, 6 P.M., NO. 12 (FRONT LAWN). REFRESHMENTS. ATTENDANCE STRONGLY ENCOURAGED. — C. WHITLOCK, HOA.
+think: "Strongly encouraged." On blue paper, that's a summons.
+enter C04 lawn walk withdrawn
+narr: Dom is loading timber into his van at No. 16, alone, with the furious efficiency of a man who has decided that work is a place to hide.
+choice "Dom hasn't seen you yet."
+- "“Dom, can I ask you about glass?”" [has(ev_glass_outside)] -> dg_glass
+- "“How's Mateo holding up?”" {rel.C04 += 1} -> dg_mateo
+- "“You said you barely knew Ruth.”" [flag.domBarely] -> dg_barely
+- "Leave him to it." -> afternoon
+
+node dg_glass
+C04 (suspicious) [stop]: Glass. What about glass.
+narr: You tell him: the back door of No. 7, the glass on the porch boards outside. You saw it from the creek path, over the fence.
+C04 (neutral) [speaking]: Outside. On the boards. You're sure?
+C04 (worried) [look_away]: Glass goes away from whatever hits it. Hit it from the yard, it's all over the kitchen floor. If it's on the porch, somebody hit it from the kitchen.
+evidence ev_dom_glass
+C04 (irritated) [arms_crossed]: I fitted that door. August. Toughened panel, the good stuff, she wanted the good stuff. You don't break that by accident and you don't break it from the inside unless you want somebody to think you came in from outside.
+choice
+- "“Have you told the police?”" -> dg_police
+- "“Why would someone do that?”" -> dg_why
+
+node dg_police
+C04 (angry) [speaking]: Tell them what? "Hi, I'm the guy whose nephew you keep visiting, and also I fitted the door, and also I had a fight with her about the bill"? They'd have me in a room by lunch.
+narr: He hears himself say it. He shuts his mouth.
+set flag.domInvoice = true
+C04 (withdrawn) [look_away]: Forget that. We argued. About money. She thought I overcharged. I thought she was a pain. Then I fixed it. That's all.
+goto dg_after
+
+node dg_why
+C04 (neutral) [speaking]: So it looks like a break-in. So it looks like some kid with a loud car came through the back. Think about who that helps.
+goto dg_after
+
+node dg_mateo
+C04 (sad) [look_away]: He's not sleeping. He sits in the car in the driveway with the engine off. He says it's the only place nobody looks at him.
+C04 (irritated) [speaking]: Nineteen. He's nineteen. And Celeste Whitlock has a "meeting".
+goto dg_after
+
+node dg_barely
+C04 (irritated) [arms_crossed]: Yeah. And?
+C04 (withdrawn) [look_away]: Okay. We argued. I fitted her back door in August and she said the invoice was robbery. She paid half. I said some things. Everybody on the street heard me say them.
+set flag.domInvoice = true
+C04 (sad) [speaking]: And now I can't say sorry to her, and every time I see that door I want to put my fist through something. So. That's me. That's how well I knew her.
+goto dg_after
+
+node dg_after
+exit C04 walk
+goto afternoon
+
+node afternoon
+scene street afternoon clear
+card "Saturday" "Afternoon"
+enter C10 near walk withdrawn
+narr: Mateo is sitting in his silver car in the driveway at No. 16 with the window down and the engine off, exactly as Dom described.
+C10 (withdrawn) [look_away]: Hey. If you're here to tell me you know I didn't do it, get in line. The line's my uncle. That's the whole line.
+choice "Mateo doesn't look at you."
+- "“Where were you that night, Mateo?”" -> mt_where
+- "“Thursday you told me you were out late. Cash jobs.”" [flag.mateoCashHint] {rel.C10 += 1} -> mt_cash
+- "“I'll be at the meeting. I'll say something.”" {rel.C10 += 1} -> mt_meeting
+
+node mt_where
+C10 (angry) [arms_crossed]: Home. I was home. All night. Ask my uncle. That's what I told the cops. That's what I'm telling you.
+evidence ev_mateo_lie
+goto mt_after
+
+node mt_cash
+C10 (frightened) [startled]: Don't. Okay? Don't say that to anybody.
+C10 (worried) [nervous]: I told them I was home. I said it the first time because I panicked and now I can't unsay it, because if I unsay it they'll go, "Why'd you lie?" and then I'm done.
+C10 (sad) [speaking]: I was two streets over. Fern and Alder. People text me. Cash. My uncle doesn't know. Nobody knows. It's not on any app.
+evidence ev_mateo_lie
+set flag.mateoTrust = true
+goto mt_after
+
+node mt_meeting
+C10 (confused) [listening]: You'd do that? At Celeste's thing? People are going to look at you like you're my lawyer.
+C10 (gentle_smile) [speaking]: I was home. That's what I told them. All night. Okay? That's the story.
+evidence ev_mateo_lie
+goto mt_after
+
+node mt_after
+exit C10 walk
+enter C01 lawn walk gentle_smile
+narr: Marisol is on her front step with a mug of coffee and a crossword, in the sun, like the picture of a woman on a day off.
+C01 (gentle_smile) [greet]: Hey, you. Are you going to Celeste's tribunal? I'm going. I'm bringing cookies. If I bring cookies nobody can accuse me of anything.
+C01 (neutral) [speaking]: How are you doing? Honestly. Are you sleeping? You've got the look. I see it on the night shift — people who keep going over something.
+narr: The steri-strips are gone. A clean pink line runs across her right palm, healing fast, the way cuts heal on people who know exactly how to look after them.
+narr: On the crossword, seven down: "Kept back, hidden (8)". She's written CONCEALS in very neat capitals, and in the margin, as if thinking about something else, she's drawn a tiny precise box and shaded it in.
+goto mh_answer
+
+node mh_answer
+choice "Marisol waits, mug in both hands."
+- "“How did you cut your hand, actually?”" [has(ev_mari_cut) || flag.theoHeardHand] {mariSuspects += 1} -> mh_ask
+- "“I keep thinking about the glass on Ruth's porch.”" [has(ev_glass_outside)] {mariSuspects += 2} -> mh_glass
+- "“I'm sleeping fine. You?”" {rel.C01 += 1} -> mh_fine
+
+node mh_ask
+C01 (neutral) [speaking]: Oh — this? Broken ampoule. Thursday's shift. Glass ampoule snapped in my hand drawing up a dose. Occupational hazard. Stings like you wouldn't believe.
+evidence ev_mari_cut_story
+C01 (gentle_smile) [relaxed]: You're very observant. Theo said you were. That's a good quality in a neighbour. A tiring one, in a nurse.
+think: Thursday's shift. On Friday morning, at the kerb, with Nadia, she said she'd been off since Monday.
+goto mh_after
+
+node mh_glass
+C01 (confused) [listening]: The glass?
+narr: You tell her. Outside. On the boards. She listens with her whole face, the way she listens to everyone, and she nods.
+C01 (worried) [speaking]: That's — huh. I don't know anything about glass. Maybe the police moved it. They move things. They walk through everything in those paper booties.
+C01 (neutral) [look_away]: Did you tell Garrow that? You should. You should tell her everything. Write it down, even. In case.
+set flag.mariKnowsGlass = true
+goto mh_after
+
+node mh_fine
+C01 (amused) [speaking]: Liar. Me neither. I lie there and do drug calculations. It's like counting sheep for people with a pharmacology degree.
+goto mh_after
+
+node mh_after
+C01 (gentle_smile) [leave]: See you at the tribunal. Wear something sensible. Celeste's going to be wearing a blazer, and blazers are how she wins.
+exit C01 door
+enter C11 walk walk worried
+C11 (worried) [speaking]: Hey. Can I ask you something, quick? I'm writing a follow-up. Celeste's going to say tonight she saw Mateo's car at eleven-forty. She's told the police. That's one source.
+C11 (neutral) [hold]: My editor wants a second before we say more than "a nineteen-year-old was questioned". You live here. You've talked to him. Was he out that night?
+choice "Lena has her phone out, recording."
+- "“Don't print his name. He's nineteen and he didn't do it.”" {rel.C10 += 1} -> ln_no
+- "“He told me he was out late, doing cash deliveries.”" [flag.mateoCashHint || flag.mateoTrust] {lenaPrintedMateo = true; rel.C10 -= 2; rel.C11 += 1} -> ln_yes
+- "“I've got nothing to say about it.”" -> ln_none
+
+node ln_no
+C11 (skeptical) [arms_crossed]: You don't know that. Nobody knows that. That's the whole problem.
+C11 (sad) [look_away]: But — okay. I don't have two sources. I won't go further. Yet.
+goto ln_after
+
+node ln_yes
+C11 (neutral) [speaking]: Out late. Unrecorded. Okay. That's — okay. That's my second source.
+narr: She types something fast. She doesn't look at you while she does it.
+think: You said "deliveries". You said "cash". You watch her type "out late" and nothing else.
+goto ln_after
+
+node ln_none
+C11 (neutral) [speaking]: That's fair. I'll find someone else. Someone always says something.
+goto ln_after
+
+node ln_after
+exit C11 walk
+goto meeting
+
+node meeting
+scene street evening clear
+card "Saturday" "6 p.m., No. 12"
+music unease
+enter C03 porch_door walk neutral
+enter C08 lawn walk worried
+enter C04 near walk angry
+enter C09 far walk withdrawn
+narr: Twenty chairs on the Whitlocks' lawn, borrowed from St. Brendan's. Lemonade. Marisol's cookies. Celeste in a navy blazer with a clipboard, standing on her porch step to get the height.
+C03 (neutral) [speaking]: Thank you all for coming. I'll be brief. Ruth was a valued member of this community, whatever our differences. The police are doing their job. We need to do ours.
+C03 (suspicious) [speaking]: I'll say what I've already told Detective Garrow, because I think you all deserve to hear it from me and not from the Ledger. At eleven-forty on the Thursday night I saw that silver car go up this street. I know that exhaust. I've heard it every night for a year.
+evidence ev_celeste_car
+narr: Twenty heads do not turn toward Dom. It takes great effort, and you can feel all of it.
+C04 (angry) [arms_crossed]: Say his name, Celeste. Go on. You've been saying it in your kitchen all week.
+C08 (worried) [nervous]: Perhaps we could all — this is a meeting about porch lights. Primarily. Porch lights and a phone tree.
+choice "The lawn has gone very quiet."
+- "Stand up: “Mateo delivers food. A car on a street isn't a crime.”" {community += 1; rel.C10 += 1; rel.C04 += 1; rel.C03 -= 1} -> mt_defend
+- "“Let's let the police do their job and keep the meeting to safety.”" {community += 1; rel.C08 += 1} -> mt_calm
+- "Say nothing." -> mt_silent
+- "“If you saw something, Celeste, you were right to say it.”" {rel.C03 += 1; rel.C10 -= 1; rel.C04 -= 1} -> mt_agree
+
+node mt_defend
+memory mateo_defended "You stood up for Mateo at Celeste's safety meeting."
+C03 (irritated) [arms_crossed]: Nobody said anybody committed a crime. I reported what I saw. That's what citizens do.
+narr: But two people at the back clap, briefly, embarrassedly. One of them is Imogen. Dom looks at you like a man who has been handed something heavy and doesn't know where to put it down.
+goto meet_after
+
+node mt_calm
+C08 (relieved) [speaking]: Yes. Thank you. Porch lights. A phone tree. I've drawn up a phone tree. It has a colour key.
+C03 (neutral) [look_away]: Fine. Fine. Graham's phone tree.
+goto meet_after
+
+node mt_silent
+narr: You say nothing. Nobody says anything. Celeste moves on to porch lights, and the silence sits on the lawn with everyone like an extra guest.
+goto meet_after
+
+node mt_agree
+C03 (gentle_smile) [relaxed]: Thank you. That's all I'm asking. Honesty.
+C04 (angry) [leave]: Yeah. Honesty. Great.
+exit C04 walk
+goto meet_after2
+
+node meet_after
+exit C04 walk
+goto meet_after2
+
+node meet_after2
+narr: Marisol, at the refreshments table, quietly hands a cookie to every person who looks like they are about to cry, without making them say so. Nobody leaves her table empty-handed. Nobody looks at her twice.
+narr: The meeting ends with a phone tree, a porch-light rota and a sense of having watched something break that nobody can name.
+C09 (neutral) [speaking]: You know how many cars go up and down this street after eleven? I do. I come home at four. It's a lot of cars. It's always a lot of cars.
+exit C09 walk
+C08 (worried) [look_away]: Thursday evenings I'm at a meeting. Curriculum. Late. I was home by — well. Late. I didn't see anything. I want that understood.
+think: Nobody asked him.
+exit C08 walk
+exit C03 door
+goto night
+
+node night
+scene home.kitchen night clear
+music off
+narr: At the kitchen table, you write down what people have said. It's the only thing you can think of to do with it.
+if has(ev_mari_offshift) && has(ev_mari_cut_story) && has(ev_celeste_car) && has(ev_mateo_lie) -> statements else night_end
+
+node statements
+narr: Four statements, in your handwriting, on the back of Celeste's blue flyer. Two of them can't both be true. Maybe more than two.
+puzzle p_statements -> statements_done
+
+node statements_done
+think: Marisol was "off since Monday" and cut her hand "on Thursday's shift". Mateo was "home all night" and his car went up the street at 11:40.
+think: Two people lying. That's all it proves. People lie about Thursdays. People lie about everything, when there's tape across a street.
+set flag.sawContradiction = true
+goto night_end
+
+node night_end
+narr: Through the window, the porch lights of Juniper Way, all on, all night, per the rota. The street has never looked so lit, or so unable to see.
+card "Saturday 26 September" "Everybody said something."
+end

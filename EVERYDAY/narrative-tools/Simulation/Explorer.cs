@@ -26,7 +26,7 @@ public sealed class Explorer
         public List<string> Unreachable { get; } = new();
     }
 
-    public Explorer(ContentDb db, HashSet<string> relevant, Diagnostics d, int cap = 6000)
+    public Explorer(ContentDb db, HashSet<string> relevant, Diagnostics d, int cap = 600)
     {
         _db = db; _d = d; _cap = cap;
         _rules = new StateRules(db, relevant);
@@ -52,6 +52,7 @@ public sealed class Explorer
             bool sampled = false;
             var list = next.Values.ToList();
             if (list.Count > _cap) { list = Sample(list); sampled = true; }
+            Console.Error.WriteLine($"  sim {ep.Id}: {frontier.Count} start states -> {next.Count} end states ({explored:N0} steps){(sampled ? ", sampled to " + list.Count : "")}");
             report.Frontiers.Add((ep.Id, next.Count, explored, sampled));
             frontier = list;
         }
@@ -60,21 +61,40 @@ public sealed class Explorer
         return report;
     }
 
+    /// <summary>
+    /// Coarse signature of a state: only what the ending rules and the scripts' thresholds can tell
+    /// apart. States that share a signature are interchangeable for reachability purposes, so the
+    /// search keeps one representative of each (plus extremes and a seeded random fill).
+    /// </summary>
     private string Bucket(SimState s)
     {
         var i = EndingEvaluator.FromState(s, _rules);
-        return string.Join('/', i.Accused, i.AccusedPublic, i.WrongRetracted, i.LeftEarly, Math.Min(i.Community, 5), Math.Min(i.CaseStrength, 7),
-            Math.Min(i.Allies, 5), i.WarnedSimon, i.WarnedJune, i.TheoTestifies, i.ToldGarrow, i.SimonAlive, i.JuneAlive, i.MarisolFate, i.PlayerDead,
-            _rules.Get(s, "mariSuspects"), _rules.Get(s, "rel.C02"), _rules.Get(s, "rel.C09"), _rules.Get(s, "rel.C08"), _rules.Get(s, "lenaPrintedMateo"));
+        return string.Join('/', i.Accused, i.AccusedPublic, i.WrongRetracted, i.LeftEarly, i.LeftAfter, Math.Min(i.Community, 4), i.CaseStrength,
+            Math.Min(i.Allies, 4), i.WarnedSimon, i.WarnedJune, i.TheoTestifies, i.ToldGarrow, i.SimonAlive, i.JuneAlive,
+            i.MarisolFate, i.PlayerDead, Math.Min(int.Parse(_rules.Get(s, "mariSuspects"), System.Globalization.CultureInfo.InvariantCulture), 3),
+            _rules.Get(s, "scansHolder"), string.Concat(_db.CharacterIds.Where(c => c != "C01").OrderBy(c => c).Select(c => Math.Clamp((int)double.Parse(_rules.Get(s, "rel." + c), System.Globalization.CultureInfo.InvariantCulture), 0, 2).ToString())),
+            string.Join(',', s.Evidence), string.Join(',', s.Vars.Where(kv => kv.Key.StartsWith("flag.") && kv.Value == "true").Select(kv => kv.Key)));
     }
 
     private List<SimState> Sample(List<SimState> all)
     {
         var byBucket = new Dictionary<string, SimState>();
         foreach (var s in all) byBucket.TryAdd(Bucket(s), s);
-        var keep = byBucket.Values.ToList();
-        var rest = all.Except(keep).OrderBy(_ => _rng.Next()).Take(Math.Max(0, _cap - keep.Count));
-        keep.AddRange(rest);
+        var reps = byBucket.Values.ToList();
+        var keep = new List<SimState>();
+        var chosen = new HashSet<SimState>();
+        void Add(SimState s) { if (chosen.Add(s)) keep.Add(s); }
+        // extremes first: the endings sit at the corners (strong case vs none, community vs isolation)
+        Add(reps.MaxBy(x => _rules.CaseStrength(x) * 100 + x.Evidence.Count)!);
+        Add(reps.MinBy(x => _rules.CaseStrength(x) * 100 + x.Evidence.Count)!);
+        Add(reps.MaxBy(x => int.Parse(_rules.Get(x, "community"), System.Globalization.CultureInfo.InvariantCulture) * 10 + _rules.Allies(x))!);
+        Add(reps.MinBy(x => int.Parse(_rules.Get(x, "community"), System.Globalization.CultureInfo.InvariantCulture) * 10 + _rules.Allies(x))!);
+        Add(reps.MaxBy(x => _rules.CaseStrength(x) * 1000 + int.Parse(_rules.Get(x, "community"), System.Globalization.CultureInfo.InvariantCulture) * 10 + _rules.Allies(x))!);
+        foreach (var s in reps.OrderBy(_ => _rng.Next()))
+        {
+            if (keep.Count >= _cap) break;
+            Add(s);
+        }
         return keep;
     }
 

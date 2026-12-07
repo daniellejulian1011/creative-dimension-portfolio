@@ -1,0 +1,230 @@
+episode E10 "Nothing Unusual"
+season 2
+day "Saturday 3 October"
+summary "A bird count, a sketchbook opened for the first time in two weeks, and a dispatcher who finally says the words out loud."
+
+node start
+scene street morning clear
+music juniper_theme
+card "Episode 10" "Nothing Unusual"
+narr: Saturday. The first cold morning. Every lawn on Juniper Way has gone silver at the edges, and the maples have started to let go, one leaf at a time, as if they're trying not to be noticed.
+enter C02 lawn walk gentle_smile
+if mem.theo_birds -> count else no_count
+
+node count
+C02 (happy) [greet]: Bird count! You said yes. Before. In the before times. I'm holding you to it.
+narr: Theo gives you a clipboard with a printed grid on it and a pencil with a bird on the end. For forty minutes you stand in your own front yard and tick boxes.
+narr: Sparrow. Sparrow. Sparrow. Robin. Sparrow. One cardinal, which Theo greets out loud, by name, like an old friend.
+C02 (gentle_smile) [speaking]: See? Ninety per cent sparrows. I told you. You're very good at it. You've got the stillness. Most people fidget.
+goto count_after
+
+node no_count
+C02 (gentle_smile) [greet]: Morning. Bird count. Don't worry, I'm not recruiting. I'm just going to stand on your lawn and stare at your tree like a weirdo.
+narr: You watch him tick boxes for a while. Sparrow. Sparrow. One cardinal, which he greets out loud, by name.
+goto count_after
+
+node count_after
+C02 (withdrawn) [look_away]: Mari's — off with me. Since the dinner. Not mean. Just careful. Like she's carrying something full to the brim and I keep walking past too close.
+choice "Theo taps the pencil against the clipboard."
+- "“Has something happened between you?”" -> th_what
+- "“She's been through a lot. You both have.”" {rel.C02 += 1} -> th_gentle
+- "“Theo, is there anything you want to tell someone?”" [has(ev_theo_timeline)] -> th_deeper
+
+node th_what
+C02 (confused) [speaking]: No. Nothing happened. That's the thing. Nothing happened and everything's weird. She asks me where I'm going every time I go out. She never used to.
+goto th_after
+
+node th_gentle
+C02 (relieved) [relaxed]: Yeah. Yeah, that's — yeah. She raised me, kind of. After Dad. She's allowed to be weird for a bit.
+goto th_after
+
+node th_deeper
+C02 (frightened) [startled]: No. No. I told you a laundry thing. It was a laundry thing.
+C02 (sad) [look_away]: Please don't. Not yet. I can't think about it in the daytime. In the daytime it's just my sister.
+goto th_after
+
+node th_after
+exit C02 walk
+checkpoint
+goto afternoon
+
+node afternoon
+scene street afternoon clear
+card "Saturday" "Afternoon"
+enter C05 near walk withdrawn
+narr: June is sitting on your porch steps when you come back from the shop, with her sketchbook closed on her knees and both hands flat on top of it, like it might open on its own.
+C05 (withdrawn) [hold]: Hi. Sorry. I didn't want to sit at home. Grandpa's reading the same page of the paper over and over. He's worried about me. He's being worried at me.
+C05 (sad) [speaking]: I haven't opened it in two weeks. Since the Thursday. I keep thinking if I open it, I'll see it differently. The last thing I drew before — everything.
+choice "June is holding the sketchbook shut."
+- "“Can I see the drawing from that night?”" [rel.C05 >= 2 || flag.askedSketch] -> sk_ask
+- "“You don't have to open it.”" {rel.C05 += 1} -> sk_no
+- "“Draw something now. Anything. My porch.”" {rel.C05 += 1} -> sk_new
+
+node sk_ask
+C05 (worried) [nervous]: You want to see it? It's just the path. It's always the path.
+C05 (neutral) [speaking]: Okay. Okay. You look. I'll — I'll look at you looking. That's easier.
+narr: She opens the book on her knees and turns the pages back, through a month of porches and lamps and other people's lit windows, until she stops.
+puzzle p_sketch -> sk_done
+
+node sk_done
+narr: 17/9 — 23:55. The creek path from her window, quick lines, the buzzing lamp at the playground end. And on the path, coming toward the backs of the houses, a pale figure with its hair tied back, carrying something away from its body, the way you'd carry something wet.
+C05 (frightened) [startled]: I didn't — I thought it was someone walking home. I drew them because they were in the way of the lamp. I was annoyed. I was annoyed that they were in my drawing.
+C05 (terrified) [distress]: Five to midnight. That's — the police said around midnight. Oh my God. Oh my God, I drew them. I drew them and I didn't even —
+choice "June is staring at the page."
+- "“June. Breathe. You didn't know. Nobody could know.”" {rel.C05 += 1} -> sk_calm
+- "“We need to show this to Garrow.”" -> sk_garrow
+- "“Who on this street wears pale clothes at midnight?”" {flag.juneThinks = true} -> sk_who
+
+node sk_calm
+narr: You sit with her until her breathing slows. She keeps one hand flat on the page as if the figure might walk off it.
+C05 (sad) [speaking]: I'm going to keep it. I'm not giving it to anyone yet. It's — it's mine. Is that awful? I just need it to be mine for a bit.
+set flag.juneKeepsBook = true
+goto sk_after
+
+node sk_garrow
+C05 (frightened) [arms_crossed]: The police have decided it's Mateo. They'll look at this and see a hoodie. They'll see whatever they want.
+C05 (neutral) [speaking]: Let me — let me think. Let me photograph it, at least. Then it exists twice. That's what Grandpa says about documents. If it exists twice, it exists.
+goto sk_after
+
+node sk_who
+C05 (confused) [listening]: Pale? I don't — joggers? People in robes? Theo has a grey hoodie. Celeste has a white raincoat she wears like a cape. Marisol comes home in scrubs. Nurses wear —
+narr: She stops. She shakes her head, hard, like a dog coming out of water.
+C05 (angry) [arms_crossed]: No. That's — no. Half the street owns something pale. I'm not doing this. I'm not making a list of my neighbours.
+goto sk_after
+
+node sk_no
+C05 (relieved) [relaxed]: Thank you. Everyone keeps saying "art is healing". Art is mostly sitting on a porch holding a book you're scared of.
+goto june_after
+
+node sk_new
+narr: She looks at you. Then she opens the book at the back, at a clean page, and draws your porch, fast, with you on the step beside her, and the light doing something.
+C05 (gentle_smile) [speaking]: There. That's the first one since. You're in it. You're the first thing I drew after. Congratulations. It's a terrible honour.
+goto june_after
+
+node sk_after
+narr: You sit on the step a while longer. Down the street, Nadia's front door opens, and Nadia comes out in a coat, and walks toward you with a purpose she hasn't had in two weeks.
+goto june_after2
+
+node june_after
+narr: Down the street, Nadia's front door opens, and Nadia comes out in a coat, and walks toward you with a purpose she hasn't had in two weeks.
+goto june_after2
+
+node june_after2
+exit C05 walk
+enter C07 walk walk gentle_smile
+C07 (gentle_smile) [greet]: There you are. I've been meaning to say thank you. For the porch. For sitting. I've decided something and I wanted to tell someone who'd been there.
+C07 (neutral) [speaking]: I'm going to have the notebook copied. Simon said he'd scan it at the library on Monday, after closing. Then the real one can go somewhere safe, and the copy can go to the right person.
+C07 (relieved) [relaxed]: And someone from the hospital has been in touch. Someone who worked with Ruth. They want to help. They said they know what she was looking into. Isn't that — I didn't think anyone would.
+choice "Nadia looks lighter than she has since the funeral."
+- "“Who is it? Who from the hospital?”" -> na_who
+- "“Take the copy to Garrow. Please.”" {rel.C07 += 1} -> na_garrow
+- "“Don't meet anyone alone. Let me come with you.”" {rel.C07 += 1; flag.offeredToGo = true} -> na_come
+
+node na_who
+C07 (embarrassed) [look_away]: They asked me not to say. They're frightened. They work there; if it gets out they talked, they could lose everything. Ruth would understand that. She'd protect a source.
+C07 (gentle_smile) [speaking]: It's someone Ruth trusted. That's enough for me.
+goto na_after
+
+node na_garrow
+C07 (irritated) [arms_crossed]: The police have Mateo's name in the paper and nothing else. They're not interested in a pharmacy audit. I'll give it to someone who'll read it.
+C07 (sad) [speaking]: I'm sorry. I know you mean well. I just — I want to do what Ruth would do. Ruth would go to the person who knows.
+goto na_after
+
+node na_come
+C07 (gentle_smile) [listening]: You're kind. You're very kind. But they asked me to come alone — they're nervous. I'd hate to frighten them off. It's just tea. It's just a conversation.
+C07 (happy) [relaxed]: I'm forty-four. I've walked that creek path every morning for twenty years. I'll be fine. Ruth would laugh at us both.
+goto na_after
+
+node na_after
+C07 (gentle_smile) [leave]: Monday, the scan. Then a cup of tea with someone who wants to help. Then — then maybe I can sleep.
+exit C07 walk
+goto evening
+
+node evening
+scene street evening clear
+card "Saturday" "Evening"
+music off
+enter C11 walk walk worried
+narr: Lena Hart is on her front step at No. 10 with her laptop on her knees and the screen light making her look ill.
+C11 (worried) [speaking]: My editor wants a name. Any name. He keeps saying "the readers want closure", like closure is a thing you can print.
+C11 (neutral) [look_away]: Two sources. That's my rule. I've broken a lot of rules this year but I'm keeping that one. I'm keeping it like it's the last chair on the Titanic.
+choice "Lena closes the laptop halfway."
+- "“Good. Keep it.”" {rel.C11 += 1} -> le_keep
+- "“What if the two sources are wrong?”" -> le_wrong
+
+node le_keep
+C11 (gentle_smile) [relaxed]: Thanks. Nobody says that to a reporter. People say "how could you" or "can you put my bakery in".
+goto le_after
+
+node le_wrong
+C11 (sad) [listening]: Then I'm wrong in print, with my name on it, forever, on microfilm, in Simon's library. That's the job. That's the deal you make.
+goto le_after
+
+node le_after
+exit C11 walk
+enter C03 lawn walk worried
+narr: At seven, Graham's car backs out of No. 12 and heads toward the highway. Celeste stands on the lawn and watches it go, with her arms folded, in the white raincoat she wears like a cape.
+C03 (worried) [look_away]: He says it's a curriculum dinner. On a Saturday. In a jacket he hasn't worn since our anniversary.
+C03 (neutral) [speaking]: Don't mind me. I'm just standing on my lawn. One's allowed to stand on one's own lawn.
+choice "Celeste doesn't look at you."
+- "“Do you want company? Or quiet?”" {rel.C03 += 1} -> ce_company
+- "“That's a nice raincoat.”" -> ce_coat
+- "Leave her to her lawn." -> night
+
+node ce_company
+C03 (sad) [listening]: Quiet. But thank you. You're the first person on this street who's asked me a question that wasn't about a bylaw.
+C03 (withdrawn) [arms_crossed]: Twenty years. You think you know the shape of somebody. And then they start leaving the house in good jackets.
+goto night
+
+node ce_coat
+C03 (suspicious) [speaking]: It's my viewing coat. Clients trust a pale coat. It photographs well. Why?
+narr: You say nothing in particular. She looks at you a moment too long, then goes inside.
+goto night
+
+node night
+scene home.kitchen night clear
+if rel.C09 >= 2 -> imogen_talks else imogen_nod
+
+node imogen_talks
+sfx door_knock
+enter C09 doorway door withdrawn
+narr: Eleven. Imogen, at the back door, on her way to work, as she has been every week since the funeral. Tonight she comes all the way in and sits down at your table, which she has never done.
+C09 (withdrawn) [sit]: I'm going to tell you something and then I'm going to go to work and you're never going to say I told you. Okay?
+C09 (sad) [speaking]: I took a call that night. 23:52. An open line from a landline on Juniper Way. Nine seconds. Then it dropped.
+C09 (terrified) [distress]: Before it dropped I heard a woman. Not Ruth. Another woman. She said, "Ruth — please." Like that. Like she was asking. Like Ruth was the one being unreasonable.
+evidence ev_911_voice
+C09 (crying) [speaking]: I flagged it. We sent a car. They knocked, nobody answered, they drove away. Callback went to the machine. That's the procedure. I followed the procedure.
+choice "Imogen is holding the edge of your table with both hands."
+- "“You did everything right. It's not on you.”" {rel.C09 += 1} -> im_right
+- "“Have you told Garrow this?”" -> im_garrow
+- "“A woman. Would you know the voice again?”" {flag.imogenVoice = true} -> im_voice
+
+node im_right
+C09 (sad) [listening]: Everyone says that. You're the first one I nearly believe.
+goto im_after
+
+node im_garrow
+C09 (neutral) [speaking]: It's in the log. Garrow has the log. Garrow has the recording, such as it is: nine seconds of a kitchen and two words. She knows. She's sitting on it, or she's building something. She doesn't tell me which.
+goto im_after
+
+node im_voice
+C09 (frightened) [look_away]: I hear it every night. I'd know it. I'd know it anywhere. That's the worst part. I keep listening for it at the shop. At the gas station. On this street.
+goto im_after
+
+node im_after
+C09 (neutral) [leave]: I'm going to be late. Don't — don't look at me differently on Monday. I couldn't take it.
+exit C09 door
+goto end_ep
+
+node imogen_nod
+narr: At eleven you see Imogen's car leave No. 3 for the night shift. She slows as she passes your house. Then she keeps going.
+think: You've never once asked Imogen anything she could answer. Maybe that's why she slows down.
+goto end_ep
+
+node end_ep
+narr: You go to bed and don't sleep. You lie with the window open an inch, listening to the creek, which you can hear on cold nights when the wind is from the park.
+think: A pale figure on a path. A woman's voice saying "please". A nurse, a raincoat, a hoodie. Half the street owns something pale. June said so.
+narr: Somewhere near the playground, the lamp buzzes, and changes colour, and nobody draws it.
+narr: Midnight. The porch-light rota. All of Juniper Way, lit and watchful and blind.
+card "Saturday 3 October" "Nothing unusual."
+end
