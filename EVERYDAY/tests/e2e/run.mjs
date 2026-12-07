@@ -236,8 +236,11 @@ async function main() {
 
   await check('notebook opens with evidence, conclusions and people', async () => {
     await page.keyboard.press('KeyN');
-    await page.waitForFunction(() => /Established conclusions/.test(document.body.innerText), null, { timeout: 5000 });
+    await page.waitForSelector('#modal:not([hidden]) h2:has-text("Notebook")', { timeout: 5000 });
     await page.screenshot({ path: join(OUT, 'notebook.png') });
+    for (const tab of ['People', 'Case']) await page.click(`#modal button:has-text("${tab}")`);
+    await page.waitForFunction(() => /Established conclusions: \d+ of 7/.test(document.getElementById('modal')?.innerText ?? ''), null, { timeout: 5000 });
+    await page.screenshot({ path: join(OUT, 'notebook-case.png') });
     await page.keyboard.press('Escape');
   });
 

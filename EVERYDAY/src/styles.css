@@ -174,8 +174,8 @@ select, input[type="text"] { font: inherit; font-size: 20px; background: var(--i
 
 /* ---------------------------------------------------------------- ending */
 #ending .caption { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-size: 26px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(239,227,207,0.9); text-shadow: 0 2px 8px #000; }
-#ending .title { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
-#ending .title .n { font: 600 18px var(--sans); letter-spacing: 0.3em; color: var(--paper-dim); text-transform: uppercase; }
+#ending .title { position: absolute; left: 0; right: 0; top: 300px; padding: 30px 0 38px; text-align: center; background: linear-gradient(180deg, rgba(8,6,6,0) 0%, rgba(8,6,6,0.62) 22%, rgba(8,6,6,0.62) 78%, rgba(8,6,6,0) 100%); }
+#ending .title .n { font: 600 18px var(--sans); letter-spacing: 0.3em; color: var(--paper); text-transform: uppercase; text-shadow: 0 1px 6px #000; }
 #ending .title .t { font-size: 86px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--paper); text-shadow: 0 4px 20px #000; }
 .credits { position: absolute; inset: 0; overflow: hidden; background: rgba(0,0,0,0.86); }
 .credits .roll { position: absolute; left: 0; right: 0; top: 100%; text-align: center; display: flex; flex-direction: column; gap: 14px; }
