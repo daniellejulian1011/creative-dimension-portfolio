@@ -1,0 +1,222 @@
+episode E17 "Unanswered"
+season 3
+day "Monday 19 October"
+summary "Garrow's phone goes to voicemail all day. The street lights candles for two women. In the small hours, somebody tries your back door."
+
+node start
+scene street morning overcast
+music off
+card "Episode 17" "Unanswered"
+narr: Monday. You ring Garrow's mobile at eight. Voicemail. At nine, the direct line. A recorded voice: Detective Garrow is out of the office until Thursday. For urgent matters, please call 911.
+think: Thursday. Three days. You've got a notebook in a bread bin and nobody to give it to.
+enter C12 lawn walk withdrawn
+narr: Arthur is on his lawn in his coat with the secateurs, not cutting anything. He looks as if he hasn't slept since the funeral.
+C12 (withdrawn) [look_away]: Garrow's away. A family matter, the desk sergeant said. Her mother. They're all somebody's daughter, in the end, the police. One forgets.
+C12 (sad) [speaking]: I've been rereading a file. A very short file. One page of notes from a Friday afternoon in September, in my own handwriting. I've read it perhaps a hundred times. It doesn't get shorter.
+choice "Arthur is holding the secateurs like a pen."
+- "“Arthur, whatever Ruth told you — she'd want it said now.”" {rel.C12 += 1; flag.pushedArthur = true} -> ar_push
+- "“What would you tell a client in your position?”" {rel.C12 += 1} -> ar_client
+- "“You don't have to decide today.”" -> ar_today
+
+node ar_push
+C12 (sad) [listening]: Yes. She would. She'd be on this lawn telling me so, with a sign. ARTHUR, TELL THEM. I MEAN IT.
+C12 (withdrawn) [speaking]: Tomorrow. Give me until tomorrow. I want to sleep one more night as the man I've been for fifty years, before I stop being him.
+set flag.arthurReady = true
+goto ar_after
+
+node ar_client
+C12 (gentle_smile) [speaking]: I'd tell them: privilege survives death, but it isn't a suicide pact. The law allows disclosure to prevent a serious crime. The question is whether the crime is past or still coming.
+C12 (frightened) [look_away]: And then I'd look at this street, and at my granddaughter, and I'd say: it's still coming. Tomorrow. I'll decide tomorrow.
+set flag.arthurReady = true
+goto ar_after
+
+node ar_today
+C12 (relieved) [relaxed]: No. I don't. Thank you. Everyone else seems to think I should have decided in September.
+goto ar_after
+
+node ar_after
+exit C12 walk
+enter C02 near walk withdrawn
+narr: Theo passes on his way to the hardware store, head down, hood up, walking faster when he sees you.
+C02 (withdrawn) [look_away]: Please don't ask me about that night right now. Not on the street. Not in daylight. She can see the street from the kitchen.
+exit C02 walk
+checkpoint
+goto afternoon
+
+node afternoon
+scene street afternoon overcast
+card "Monday" "Afternoon"
+enter C11 walk walk worried
+narr: Lena finds you on your porch steps with your notebook. She sits down a step below you without asking, the way you sat below Arthur, a month and a lifetime ago.
+C11 (worried) [speaking]: I've got till Thursday. My editor's given me an ultimatum. Either I bring him something real on the Ellery case, or he gives it to the guy from Columbus who wrote "terror on a quiet street".
+C11 (neutral) [look_player]: You've got something. You've had something for a week. I can tell by how you hold that notebook. Like it's hot.
+C11 (sad) [speaking]: If you're right, I'm going to print it. If you're wrong, I'm going to print that too, eventually, and I'll have been part of it. I want to be on the right side of this one. I wasn't with Mateo.
+choice "Lena is looking at your notebook."
+- "“Not yet. When I'm sure, you'll be the first after the police.”" {rel.C11 += 1; flag.promisedLena = true} -> le_promise
+- "“You'll print a name and someone else will die. Wait.”" -> le_wait
+- "“I'm not giving you anything, Lena.”" {rel.C11 -= 1} -> le_no
+
+node le_promise
+C11 (relieved) [relaxed]: After the police. Okay. That's — that's fair. That's more than fair. I'll hold Columbus off with a stick.
+goto le_after
+
+node le_wait
+C11 (frightened) [startled]: Someone else — okay. Okay. You think it's still — okay. I'll wait. I'll wait. God.
+goto le_after
+
+node le_no
+C11 (neutral) [speaking]: Okay. I get it. I'm the Ledger. I'm the one who printed "out late". I'd not trust me either.
+goto le_after
+
+node le_after
+exit C11 walk
+enter C06 walk walk worried
+narr: Simon comes up the street from the bus stop two hours early, which for Simon is like a fire alarm. He sees you and changes course without slowing down.
+C06 (worried) [greet]: I closed the library early. I've never closed the library early. I put a sign on the door. I apologised on the sign.
+C06 (frightened) [nervous]: Marisol came in again. Today. She asked if I'd "kept anything" of Nadia's. She said it like it was about a library book. She smiled the whole time. I said no.
+C06 (worried) [look_away]: I lied to her. I've never lied to anyone in a library. It felt like setting off a sprinkler in a church.
+choice "Simon is holding his bag against his chest with both arms."
+- "“Simon, the scans. I think it's time someone read them.”" {flag.simonReady = true; rel.C06 += 1} -> sm_ready
+- "“You did the right thing. Don't go back to the library alone.”" {rel.C06 += 1; flag.simonCautioned = true} -> sm_alone
+- "“Why would she want Nadia's things from a library?”" -> sm_why
+
+node sm_ready
+C06 (frightened) [startled]: Read them. Yes. I think so too. I've been thinking so for a week and not saying it, because if I say it I have to do it.
+C06 (neutral) [speaking]: Tomorrow. After closing. Come to the flat — no, the library's safer, it has a lock and a camera that doesn't work. The flat has Graham.
+goto sm_after
+
+node sm_alone
+C06 (relieved) [relaxed]: Not alone. Okay. I'll — I'll take the bus with the man who reads Dickens aloud to himself. He's very large. Nobody bothers him.
+goto sm_after
+
+node sm_why
+C06 (confused) [listening]: I don't know. That's what's on the list. Under "odd". Underlined twice, which I've never done. I don't underline.
+goto sm_after
+
+node sm_after
+exit C06 walk
+if has(ev_graham_sighting) -> whitlocks else vigil
+
+node whitlocks
+enter C03 lawn walk withdrawn
+enter C08 near walk sad
+narr: On your way back in, the Whitlocks are standing together at the end of their drive, closer than you've ever seen them stand, not touching.
+C08 (sad) [speaking]: Celeste knows now. About the casino. About the money. I told her on Saturday night when I came back from the — from the car park.
+C03 (withdrawn) [arms_crossed]: Eleven thousand dollars. And a woman crossing a lawn at midnight that he didn't mention for a month because he was frightened of me.
+C03 (sad) [look_away]: I'm not sure which part is worse. That's a strange feeling. You'd think a person would know.
+choice "The Whitlocks are both looking at you."
+- "“You're still standing on the same drive. That's something.”" {rel.C03 += 1; rel.C08 += 1} -> wh_same
+- "“Has Graham told Garrow?”" -> wh_garrow
+- "Say nothing and let them be." -> wh_after
+
+node wh_same
+C03 (sad) [listening]: The same drive. Yes. It's a very good drive. I chose it. I've always been good at choosing drives.
+C08 (gentle_smile) [look_away]: She's always been good at choosing. It's me who's — anyway. Thank you.
+goto wh_after
+
+node wh_garrow
+C08 (worried) [speaking]: She's away. Until Thursday. I left a message. A long one. I suspect it was the longest message the Calloway Police Department has ever received.
+goto wh_after
+
+node wh_after
+exit C08 door
+exit C03 door
+goto vigil
+
+node vigil
+scene street evening clear
+card "Monday" "Seven o'clock"
+music grief
+narr: At six, June knocks on every door with a box of tea lights and a sheet of paper she's photocopied at the library. Simon did it for free. Simon did it four times, to get the margins right.
+inspect notepad "Tonight at 7. Porch lights on. A candle on the step. For Ruth and for Nadia. No speeches. — June (No. 9)"
+think: No speeches. Ruth would have approved of that. Nadia would have played something anyway.
+narr: At seven, June's idea: every porch on Juniper Way with its light on and a candle on the step, for Ruth and Nadia, one month and twelve days. No speeches. No meeting. Just lights.
+narr: By half past, it's not just porches. People come out and stand on the pavement with their candles. Nobody organises it. It just happens, the way frost does.
+enter C05 near walk sad
+enter C09 lawn walk withdrawn
+enter C06 by_mailbox walk sad
+enter C04 walk walk withdrawn
+C05 (sad) [hold]: I didn't think anyone would come out. I thought they'd just put the candles on the step and hide. Look at them.
+C06 (sad) [speaking]: I brought two candles. One each. I didn't know if that was the etiquette. I looked it up and there isn't any.
+C09 (withdrawn) [look_away]: I'm on at ten. I'll leave mine burning. It's the first time I've wanted to be on this street in a month.
+choice "The street is full of small lights."
+- "Go door to door with June and light the candles for people who live alone." {community += 1; rel.C05 += 1; rel.C06 += 1} -> vg_doors
+- "Stand with Imogen and Dom at the end of the street." {rel.C09 += 1; rel.C04 += 1} -> vg_stand
+- "Light yours and stay on your own step." -> vg_step
+
+node vg_doors
+narr: You and June go up and down the street with a lighter. Arthur's step. Simon's garage flat, where he's already lit his and is standing guard over it. Imogen's, for when she's gone to work. The Whitlocks', where Graham comes to the door and thanks you, and Celeste stands behind him with her hand on his back.
+narr: Nadia's step, where nobody lives now. Ruth's, under the papery hydrangeas with their blue ribbons. June lights those two herself, and you hold the wind off with your hands.
+goto vg_after
+
+node vg_stand
+C04 (withdrawn) [arms_crossed]: Look at this. A month ago this street would've had a petition about candle wax on the pavement.
+C09 (gentle_smile) [listening]: A month ago this street didn't know my name. Now three people have said "good night" to me at four in the morning. One of them's you, porch person.
+goto vg_after
+
+node vg_step
+narr: You sit on your step with your candle. From there you can see the whole street, both directions: every porch lit, every face lit from below, every neighbour looking down at a small flame as if it might explain something.
+goto vg_after
+
+node vg_after
+enter C01 lawn walk sad
+narr: Marisol comes out onto the Vances' lawn last of all, in her coat, with a candle in a jam jar. She lights it from Theo's. She holds it in both hands, her right palm round the glass, and she cries, quietly, the way she cried at the bench.
+narr: People go to her. Of course they do. Celeste. Graham. Simon, awkwardly, with his second candle. She thanks every one of them by name.
+think: She's not pretending. That's what you can't get past. She's not pretending to be sad. She's sad. She's just also the other thing.
+exit C01 walk
+narr: June comes and sits next to you on the kerb, with her candle between her shoes. She doesn't say anything for a long time. Then she opens her sketchbook on her knees, to a clean page, and starts to draw the street: all the small lights, all the faces.
+narr: She draws fast. She draws Arthur, and Dom with his arm round Mateo, and Imogen in her fleece, and Simon guarding his two candles. She draws the Vances' lawn last.
+narr: She draws a woman with a jam jar, crying. She looks at the drawing for a long time. Then she puts the pencil down and closes the book and holds it shut with both hands, the way she did on your porch, two weeks ago.
+think: June knows the walk. She told you: she keeps almost knowing it. She just drew it, standing still.
+goto night
+
+node night
+scene home.bedroom night clear
+music off
+narr: You fall asleep with the candles still burning outside. You wake at 2:14 a.m., and you don't know why, and then you do.
+if mariSuspects >= 3 -> latch else quiet
+
+node latch
+music dread
+narr: A sound from downstairs. Small. Metal on metal. The back door.
+sfx door
+narr: The latch. Someone is lifting the latch. Lift — and the bolt you shot at eleven holds — and the latch drops. Lift again. Slowly. Patiently. Like someone who knows it sticks. Like someone who's been told how it works.
+think: Lift, then turn. Everybody knows about your latch. Ruth knew. Arthur tells everyone.
+choice "The latch lifts again. The bolt holds."
+- "Turn on every light in the house." {flag.latchLights = true} -> lt_lights
+- "Stay completely still. Listen." -> lt_still
+- "Call 911." {flag.latch911 = true} -> lt_call
+
+node lt_lights
+sfx click
+narr: You hit the switch on the landing, and the hall, and the kitchen, flooding the house. From the kitchen doorway you see it: through the glass panel of the back door, a shape, already turning away. Gone into the dark of the garden.
+narr: By the time you reach the door, there's only the back gate swinging, and the creek path, and the playground lamp buzzing, orange, white, orange.
+goto lt_after
+
+node lt_still
+narr: You don't move. You don't breathe. The latch lifts once more. Then nothing. Then, after a very long time, the soft click of your back gate, and footsteps on the creek path, unhurried, going away toward the playground.
+jumpscare sting
+narr: Something hits your bedroom window. You almost scream. A moth. A big, pale moth, battering itself against the glass at the light from the street.
+goto lt_after
+
+node lt_call
+narr: You call 911 from the bathroom with the door locked, whispering your address. The dispatcher is calm, and kind, and not Imogen. Help is on the way, she says. She says it the way Imogen said they say it.
+narr: A patrol car comes in eleven minutes. Two officers walk round the garden with torches and find your back gate open and nothing else. They suggest a better lock. They suggest a motion light. They leave.
+goto lt_after
+
+node lt_after
+narr: In the morning, there's a mark on the back step. A single smudge of mud, from the creek path, at the foot of the door. And on the outside of the glass panel, at about the height of a hand, a palm print in the condensation, already fading as the sun comes up.
+think: Somebody wanted you to know they know about your latch.
+set flag.latchTried = true
+goto end_ep
+
+node quiet
+narr: Nothing. The house ticking as it cools. The candles outside, guttering. A car somewhere, far off, on Linden.
+narr: You lie awake till four and listen to Juniper Way not do anything at all, which is, it turns out, the most frightening thing a street can do.
+narr: At five you go down and check the back door. Bolted. You check it again. You stand in the kitchen in the dark with your hand flat on the glass panel, cold, and look out at the garden and the gate and the path.
+think: Nobody tried it tonight. That's not the same as nobody thinking about it.
+goto end_ep
+
+node end_ep
+card "Monday 19 October" "Nobody answered."
+end
