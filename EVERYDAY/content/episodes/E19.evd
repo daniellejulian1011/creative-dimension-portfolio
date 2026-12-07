@@ -1,0 +1,243 @@
+episode E19 "Consequences"
+season 4
+day "Wednesday 21 October"
+summary "Nadia's house goes up for sale. Your landlord offers you a way out. Everyone on Juniper Way is living with what they did, and didn't do, this autumn."
+
+node start
+scene street morning clear
+music off
+card "Season IV" "What Remains"
+card "Episode 19" "Consequences"
+prop for_sale_sign on
+narr: Wednesday. A FOR SALE sign outside No. 11. Not one of Celeste's. A Columbus agency, with a smiling man on it who has never been to Juniper Way and never will.
+narr: Nadia's sister has decided. You can't blame her. You stand at your gate with your coffee and look at the sign for a long time, the way the street looked at the tape.
+enter C12 near walk withdrawn
+narr: Arthur comes up your path with an envelope, and stops, and looks at the sign with you, and then hands you the envelope without a word.
+C12 (withdrawn) [hold]: Your lease. A release from it. Signed. Dated. No penalty. You can go at the end of the week, or tomorrow, or tonight, and I'll return the deposit with interest at a rate that will make the bank weep.
+C12 (sad) [speaking]: I'm not asking you to go. I want that understood. I'm saying that nobody signed up for this autumn. You came here for a porch and a maple and a quiet street. You've been given two funerals and a back door that somebody tried in the night.
+inspect sealed_letter "Arthur Penhallow, Attorney (ret.) — “I hereby release the tenant of No. 14 Juniper Way from all obligations under the lease dated 1 March, effective on any date of the tenant's choosing. — A.P.”"
+choice "The envelope is in your hand."
+- "“I'm staying, Arthur.”" {rel.C12 += 1} -> stay
+- "“Can I think about it?”" -> think_it
+- "Take it. Go. Tonight." {leftEarly = true} -> leave
+
+node stay
+C12 (relieved) [relaxed]: Good. Good. I'd have understood. I'd also have been very sad, which I'm told is unbecoming in a landlord.
+C12 (gentle_smile) [speaking]: Keep the envelope. A man should always have a door. That's not legal advice. That's just advice.
+exit C12 walk
+goto day
+
+node think_it
+C12 (gentle_smile) [listening]: Of course. Think. Thinking is underrated. Keep it in the drawer. Look at it when the house is quiet.
+exit C12 walk
+goto day
+
+node leave
+C12 (sad) [listening]: Tonight. Yes. I — yes. That's sensible. That's what sensible people do.
+C12 (gentle_smile) [speaking]: I'll tell June you said goodbye. You didn't, but I'll tell her you did. Lawyers are permitted one lie a year. I've been saving mine.
+exit C12 walk
+goto leaving
+
+node leaving
+scene home.bedroom evening clear
+music grief
+narr: It takes four hours to pack six months. Clothes. The library books you finally renewed. The photo of the lake with nobody in it, which you take after all, because leaving it felt rude.
+narr: You don't tell anyone else. You don't knock on any doors. You put the notebook from the bread bin in your bag, and then you take it out, and put it in an envelope, and write GARROW on it, and push it through Arthur's letterbox on the way to the car.
+narr: Juniper Way in the rear-view mirror. Every porch light on, per the rota. The hydrangeas outside No. 7, papery and blue. Somebody on the Vances' lawn, raking leaves in the dark, who stops and watches your car go all the way to the corner.
+think: Nobody signed up for this. That's what Arthur said. You didn't. You're allowed not to.
+card "Wednesday 21 October" "You left Juniper Way."
+ending
+
+node day
+checkpoint
+narr: The rest of Wednesday is the street, carrying on. That's the thing nobody tells you. It carries on.
+narr: The bin lorry comes at nine, as it always has. Somebody's sprinkler goes on at ten, as it always has. Celeste's newsletter lands on your mat with a pumpkin on the front and a paragraph headed "Healing Together" that nobody will read twice.
+think: Two women are dead, and the recycling still goes out on Wednesdays. You don't know whether that's the cruellest thing about Juniper Way or the kindest.
+enter C04 lawn walk neutral
+enter C10 near walk gentle_smile
+narr: Dom and Mateo are fitting a new back door at No. 16. Their own. A solid one, no glass panel. Dom fitting it, Mateo holding the level and narrating.
+C10 (gentle_smile) [speaking]: He's making it bombproof. I said "Uncle Dom, it's a back door, not a bunker." He said, "Tell that to Ruth's." Then he didn't talk for an hour.
+C04 (withdrawn) [look_away]: I wrote her nephew a letter. About the invoice. About what I said to her. I sent him the half she didn't pay, back. Money I'd been angry about since August.
+C04 (sad) [speaking]: I owed Ruth an apology. Now I owe it to a hydrangea and a man in Oregon. That's how it goes, I guess. You owe it to whoever's left.
+choice "Dom puts the drill down."
+- "“That's a good thing you did, Dom.”" {rel.C04 += 1} -> dm_good
+- "“Need a hand with the door?”" {rel.C04 += 1; rel.C10 += 1; community += 1} -> dm_help
+- "“Mateo — how are you really?”" {rel.C10 += 1} -> dm_mateo
+
+node dm_good
+C04 (embarrassed) [arms_crossed]: Don't make a thing of it. Mateo already made it a thing. He told Imogen. Imogen told the whole night shift.
+goto dm_after
+
+node dm_help
+narr: You hold the door while Dom shims it. It takes an hour. Nobody talks about anything except whether it's level, and it's the most restful hour you've had in a month.
+C04 (gentle_smile) [speaking]: Not bad. You don't touch anything you're not asked to touch. Most people can't do that.
+goto dm_after
+
+node dm_mateo
+C10 (neutral) [look_away]: Better. Weird. Garrow called me "mister". Mrs. Delaney on Fern gave me a forty-dollar tip and cried. People look at me now like they're sorry. It's almost worse.
+C10 (gentle_smile) [speaking]: Almost. It's not worse. It's better. I'm just not used to it.
+goto dm_after
+
+node dm_after
+exit C04 walk
+exit C10 walk
+goto afternoon
+
+node afternoon
+scene street afternoon clear
+card "Wednesday" "Afternoon"
+if lenaPrintedMateo -> lena_sorry else lena_plain
+
+node lena_sorry
+enter C11 walk walk sad
+narr: Lena stops you on the pavement. She's holding a copy of the Ledger from the end of September, folded small, the one with "out late" in it.
+C11 (sad) [hold]: I printed a correction. Page twelve, under the bowls results. "The Ledger regrets." Nobody reads page twelve. Mateo's name was on page one.
+C11 (withdrawn) [look_away]: I used you as my second source. You said "out late". I heard what I wanted. That's on me, not you. I wanted you to hear me say it.
+choice "Lena is holding out the old paper like evidence."
+- "“It's on both of us. I said it.”" {rel.C11 += 1} -> ls_both
+- "“Put the correction on page one, Lena.”" {rel.C10 += 1} -> ls_page
+
+node ls_both
+C11 (sad) [listening]: Okay. Both of us. Then both of us do better. That's the only kind of correction that counts.
+goto ls_after
+
+node ls_page
+C11 (neutral) [speaking]: Page one. My editor would — yeah. You're right. I'll fight him for it. I'll lose, probably. I'll fight him anyway.
+goto ls_after
+
+node ls_after
+exit C11 walk
+goto imogen
+
+node lena_plain
+enter C11 walk walk worried
+C11 (worried) [speaking]: Garrow's back tomorrow. I called the desk sergeant six times. He said, "Lena, she's back Thursday, if you call again I'll arrest you for being annoying." Which isn't a crime. I checked.
+C11 (neutral) [look_player]: If you promised me anything, I'm holding you to it. If you didn't — I'm holding you to it anyway. I'm the Ledger. It's what we do.
+exit C11 walk
+goto imogen
+
+node imogen
+enter C09 near walk withdrawn
+narr: Imogen is on her step at No. 3 in the afternoon sun, awake at the wrong time, with a mug and the look of someone who has decided something and is waiting to see if it holds.
+C09 (withdrawn) [speaking]: I swapped my shift. First time in four years. I'm going to sit here and be a person who's awake in the daytime and see what it's like.
+C09 (neutral) [look_away]: Garrow's back tomorrow. I've been thinking about what you asked. On record. Me, the dispatcher, the voice, the nine seconds.
+choice "Imogen turns the mug in her hands."
+- "“Only if you want to. It's your job, your name.”" {rel.C09 += 1} -> im_choice
+- "“It would matter, Imogen. Your voice is the only one that was in the room.”" -> im_matter
+- "“Don't. Keep your job. There's enough without it.”" -> im_dont
+
+node im_choice
+C09 (gentle_smile) [listening]: My name. Yeah. You're the only person who's said it like that. Like it's mine to spend.
+C09 (neutral) [speaking]: I'll talk to Garrow. On the record. If she asks the right question. She will. She always does, eventually.
+set flag.imogenRecord = true
+goto im_after
+
+node im_matter
+C09 (sad) [look_away]: The only one in the room. Nine seconds in Ruth's kitchen, through a phone line. Yeah. It would matter.
+C09 (withdrawn) [speaking]: Okay. Okay. Thursday. Before I lose my nerve. Before I go back to being the weirdo with the bleach.
+set flag.imogenRecord = true
+goto im_after
+
+node im_dont
+C09 (confused) [listening]: Huh. Everyone else has been telling me what I owe. You're telling me what I don't. That's — I'll think about it. That's actually helpful.
+goto im_after
+
+node im_after
+exit C09 walk
+enter C06 walk walk worried
+narr: Simon passes with his library bag, walking the long way round, by the main road, not the creek path. He lifts a hand. He's carrying a small torch on his keyring that you've never seen before.
+C06 (worried) [speaking]: I bought a torch. And a whistle. The man in the shop said, "Going camping?" I said, "No, I live on Juniper Way." He gave me a discount. He didn't say anything else.
+exit C06 walk
+enter C05 porch_door door neutral
+narr: June is on Ruth's porch. Not hers — Ruth's, at No. 7, sitting on the top step where Ruth used to sit with her crossword, with her sketchbook on her knees and her cardigan buttoned wrong.
+C05 (neutral) [sit]: The sister said I could. Until the sign comes down. Someone should sit here. A porch gets lonely.
+C05 (worried) [look_player]: I've been drawing the street from here. From Ruth's step. Do you know, you can see Marisol's kitchen window from this step. Clear as anything. I never thought about that before.
+choice "June turns a page so you can't see it."
+- "“What are you drawing, June?”" {rel.C05 += 1} -> j_draw
+- "“Don't sit out here after dark. Promise me.”" -> j_promise
+
+node j_draw
+C05 (gentle_smile) [hold]: Faces. Old habit. When you're a teacher you learn to watch faces, to see who's lying about the homework. It's never the ones who look guilty. It's the ones who look helpful.
+C05 (withdrawn) [look_away]: I'll show you. Not yet. When I'm sure. Ruth always said I drew too fast.
+goto j_after
+
+node j_promise
+C05 (amused) [speaking]: I'm seventy-nine. I've promised enough people enough things. I'll go in when it's cold. That's the only promise you get from me.
+goto j_after
+
+node j_after
+exit C05 walk
+goto evening
+
+node evening
+scene street evening clear
+card "Wednesday" "Evening"
+music unease
+enter C01 lawn walk neutral
+narr: On your way back from the corner, Marisol is waiting at your gate. Not passing. Waiting, with her hands in her coat pockets, in the dusk, the way Imogen waited at the gate on the night of the printout.
+C01 (neutral) [speaking]: Hey. I won't keep you. I just wanted to say — I know you've been talking to people. About me. It's okay. I'd be the same.
+C01 (sad) [look_away]: I've lost two friends this autumn. People look at me now like I'm — a question. Celeste won't meet my eye. Theo barely speaks to me. My own brother looks at me across the kitchen table like I'm a bird he can't identify.
+C01 (gentle_smile) [look_player]: Whatever you think you know — come and talk to me. Before you talk to anyone else. Give me that. One neighbour to another. Isn't that fair?
+choice "Marisol is standing at your gate in the dark."
+- "“Okay. I'll talk to you first.”" {mariSuspects -= 1} -> mv_agree
+- "“I think you know what I know, Marisol.”" {mariSuspects += 2; flag.challengedMari = true} -> mv_know
+- "“Good night, Marisol.”" -> mv_night
+
+node mv_agree
+C01 (relieved) [relaxed]: Thank you. That's all I'm asking. That's all anyone can ask.
+narr: She puts her hand on your arm, the right hand, and you feel the ridge of the scar through your sleeve.
+exit C01 walk
+goto night
+
+node mv_know
+narr: She looks at you for a long time. The porch-light rota comes on down the street, house by house, timers clicking, and her face goes gold, then grey, then gold.
+C01 (neutral) [speaking]: Then I suppose we both know something. Good night.
+exit C01 walk
+goto night
+
+node mv_night
+C01 (neutral) [leave]: Good night. Lock up.
+exit C01 walk
+goto night
+
+node night
+scene home.bedroom night clear
+music off
+narr: From your window: June's desk lamp at No. 9, high up. She isn't drawing the path tonight. She's drawing something on her knees, by the window, looking down the street at No. 5, then at the page, then at No. 5.
+narr: The Vances' kitchen light is on. Somebody is standing at the sink, very still, looking out at the dark garden, at the creek path, at the playground lamp.
+think: Two people at two windows, a street apart, looking at each other's houses. That used to be Ruth and June. You wish you didn't notice the difference.
+voice GARROW: It's Garrow. I'm back on shift at eight tomorrow. I've read every email in my inbox twice, including the ones I wish I hadn't. Don't do anything clever tonight. Lock up. I'll come by.
+think: Tomorrow. Everything is tomorrow. You can't sleep through tonight to get there.
+examine "Your bedroom. Arthur's envelope on the bedside table."
+- dresser "The envelope" -> n_env
+- photo "The lake photo" -> n_photo
+- books "The library books" -> n_books
+- lamp! "Turn off the lamp" -> n_sleep
+
+node n_env
+narr: You read the release again. "Effective on any date of the tenant's choosing." Arthur's handwriting is very small and very straight, like a man walking a line for a police officer.
+think: A door. He said a man should always have a door. Ruth had a back door. It didn't help.
+goto night_look
+
+node n_photo
+narr: The lake with nobody in it. The previous tenant left it. You've never known where the lake is. Tonight you'd like to know. You'd like to be there, at the edge, with nobody in the frame.
+goto night_look
+
+node n_books
+narr: Simon's library stamp on the inside cover, due date the 28th. A book about the history of the county, which you meant to read in September, when the history of the county seemed like a nice, quiet thing to know.
+think: Simon renewed them for you after Ruth died. You never asked him to. He just did it, the way he does things.
+goto night_look
+
+node night_look
+examine "The lamp is still on."
+- dresser "The envelope" -> n_env
+- photo "The lake photo" -> n_photo
+- books "The library books" -> n_books
+- lamp! "Turn off the lamp" -> n_sleep
+
+node n_sleep
+light off
+narr: You lie in bed in the dark with Arthur's envelope on the bedside table. A door. A way out. Signed and dated.
+think: You could still go. Tomorrow. The day after. Nobody would blame you. That's what makes it so hard.
+card "Wednesday 21 October" "You stayed."
+end

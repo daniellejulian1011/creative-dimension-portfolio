@@ -199,6 +199,17 @@
       "examines": 0,
       "puzzles": 2,
       "evidence": 3
+    },
+    {
+      "id": "E19",
+      "nodes": 34,
+      "lines": 70,
+      "words": 1848,
+      "choices": 6,
+      "options": 16,
+      "examines": 2,
+      "puzzles": 0,
+      "evidence": 0
     }
   ]
 }
