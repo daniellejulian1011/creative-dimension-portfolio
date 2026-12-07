@@ -1,8 +1,6 @@
 {
   "errors": [],
-  "warnings": [
-    "E17.evd:1: warning: E17 has only 69 lines of text \u2014 episodes must be substantial"
-  ],
+  "warnings": [],
   "episodes": [
     {
       "id": "E01",
@@ -183,13 +181,24 @@
     {
       "id": "E17",
       "nodes": 31,
-      "lines": 69,
-      "words": 1867,
+      "lines": 70,
+      "words": 1887,
       "choices": 6,
       "options": 18,
       "examines": 0,
       "puzzles": 0,
       "evidence": 0
+    },
+    {
+      "id": "E18",
+      "nodes": 37,
+      "lines": 70,
+      "words": 1706,
+      "choices": 5,
+      "options": 14,
+      "examines": 0,
+      "puzzles": 2,
+      "evidence": 3
     }
   ]
 }

@@ -1,0 +1,235 @@
+episode E18 "Someone Among Us"
+season 3
+day "Tuesday 20 October"
+summary "Arthur stops being the man he has been for fifty years. Simon brings forty-one pages to your kitchen table. Ruth's handwriting says what Ruth could not."
+
+node start
+scene street morning overcast
+music off
+card "Episode 18" "Someone Among Us"
+narr: The first hard frost. Every lawn on Juniper Way white and stiff, every car windscreen blind. Somebody's sprinkler, still on its summer timer, has frozen into a little fountain of glass.
+narr: Tuesday. Arthur is waiting at your gate at seven, in a suit. Not his cardigan. A suit, and a tie, and his good shoes, as if he's going to court.
+enter C12 near walk withdrawn
+if flag.arthurReady || rel.C12 >= 2 -> ar_breaks else ar_holds
+
+node ar_breaks
+C12 (withdrawn) [hold]: I've dressed for it. Forgive me. I find I can't do this in a cardigan.
+C12 (sad) [speaking]: On Friday the eleventh of September, Ruth Ellery came to my study and asked me a hypothetical question. What protection the law gives a person who reports a colleague — "a nurse currently on staff", she said — for falsifying controlled-drug records.
+C12 (sad) [look_away]: She said she'd found forged co-signatures on the waste logs. Medication documented as destroyed, that wasn't. She said she'd given the nurse a week to report herself. She said "herself".
+evidence ev_arthur_nurse
+C12 (withdrawn) [speaking]: I gave her a careful answer about whistleblower statutes. I did not ask the name. I made a point of not asking the name. I thought that was integrity. It was cowardice in a good suit.
+choice "Arthur has just broken fifty years of his own rule on your front path."
+- "“Thank you, Arthur. That took more than anything I've done.”" {rel.C12 += 1} -> ab_thanks
+- "“A nurse on staff. At Calloway General.”" -> ab_nurse
+- "“You'll need to tell Garrow this, word for word.”" {flag.arthurToGarrow = true} -> ab_garrow
+
+node ab_thanks
+C12 (sad) [listening]: Don't. It took a month and two funerals. It should have taken an afternoon.
+goto ab_after
+
+node ab_nurse
+C12 (neutral) [speaking]: At Calloway General. She audited the pharmacy two days a week. She'd know every nurse who signed for anything. And there are, I'm told, a great many nurses at Calloway General.
+C12 (withdrawn) [look_away]: And one of them lives on this street. And another used to. I'm not stupid. I've just been very careful not to be clever.
+goto ab_after
+
+node ab_garrow
+C12 (gentle_smile) [speaking]: I've written it out. Signed and dated. I'll give it to her on Thursday, in person, and then I'll go home and sit in my study and be ashamed in comfort.
+goto ab_after
+
+node ab_after
+exit C12 walk
+goto day
+
+node ar_holds
+C12 (withdrawn) [look_away]: I dressed to tell you something. I've been standing at your gate for ten minutes. I find I still can't.
+C12 (sad) [speaking]: Forgive me. Ask me again when you have something in your hand that makes my silence pointless. I'm an old lawyer. I need to be shown the document.
+exit C12 walk
+goto day
+
+node day
+scene street afternoon overcast
+card "Tuesday" "Afternoon"
+enter C05 near walk worried
+narr: June brings you a coffee you didn't order, at your door, in the middle of the afternoon, with her sketchbook under her arm, like she's started carrying it everywhere.
+C05 (worried) [speaking]: Grandpa came home and sat in his study and cried. I've never seen him cry. Not at Grandma's funeral. Not at Ruth's. He said he'd "done the right thing too late", and then he made me a sandwich.
+C05 (frightened) [look_away]: Something's happening, isn't it. Everyone on the street is walking differently. I can tell. I draw walks.
+choice "June is waiting for you to tell her something."
+- "“Something's happening. Stay close to people this week. Don't walk the path alone.”" {rel.C05 += 1; flag.juneCautioned = true} -> jd_warn
+- "“It's nearly over, June. I think it's nearly over.”" -> jd_over
+- "“Can I borrow your photo of the sketch? Just a copy.”" [has(ev_june_sketch)] {rel.C05 += 1} -> jd_copy
+
+node jd_warn
+C05 (sad) [listening]: Don't walk alone. You keep saying it. Theo's saying it. Grandpa's saying it. It's like being twelve.
+C05 (neutral) [speaking]: Okay. I'll stay close to people. I'm choosing which people very carefully, I'll tell you that.
+goto jd_after
+
+node jd_over
+C05 (skeptical) [arms_crossed]: "Nearly over" is what they say on the hospital shows right before the alarms go.
+goto jd_after
+
+node jd_copy
+C05 (gentle_smile) [hold]: It exists twice now. Three times. Grandpa's got one in his filing cabinet. I made it exist so many times nobody can make it not exist.
+goto jd_after
+
+node jd_after
+exit C05 walk
+enter C01 lawn walk gentle_smile
+narr: At four, Marisol is in her front garden in a sweater, raking leaves into a pile that the wind keeps rearranging. She waves you over with the rake.
+C01 (gentle_smile) [greet]: Hey, stranger. You've been everywhere this week except here. Simon says you've been at the library a lot. Research?
+C01 (neutral) [speaking]: Arthur went out in a suit at seven this morning. Arthur doesn't wear the suit for anything less than a funeral or a judge. Is somebody dead I don't know about?
+choice "Marisol leans on the rake. She is smiling. She is waiting."
+- "“Arthur's just tidying up Ruth's estate. Lawyer things.”" -> mr_lie
+- "“Nobody new, Marisol. Not yet.”" {mariSuspects += 1} -> mr_edge
+- "“Why do you want to know where Arthur goes in a suit?”" {mariSuspects += 2; flag.challengedMari = true} -> mr_push
+
+node mr_lie
+C01 (relieved) [relaxed]: Lawyer things. God, of course. Probate. The nephew. Poor Arthur — he'll be doing her paperwork till Christmas.
+narr: She goes back to raking. You walk home. You can feel her watching your back all the way to your door, the way you can feel the sun on it.
+goto mr_after
+
+node mr_edge
+C01 (neutral) [stop]: "Not yet." That's a strange thing to say.
+C01 (gentle_smile) [speaking]: You need to sleep. Honestly. You're starting to talk like the Ledger. Go home, eat something. I'll bring soup.
+goto mr_after
+
+node mr_push
+narr: The rake stops. For a second there's nothing at all in her face. No smile, no worry. Just a nurse, assessing.
+C01 (neutral) [speaking]: Because I live on this street. Because two of my friends are dead. Because I'm allowed to wonder why the man who was Ruth's lawyer is dressed for court.
+C01 (gentle_smile) [look_player]: Same reason you're allowed to wonder about me, I suppose. Isn't it? Go home. Lock up.
+goto mr_after
+
+node mr_after
+exit C01 walk
+enter C02 walk walk withdrawn
+narr: Theo comes past with a duffel bag over his shoulder and his binoculars round his neck again, for the first time in days.
+if flag.theoAway -> theo_jake else theo_home
+
+node theo_jake
+C02 (withdrawn) [look_away]: I'm going to Jake's. For a few nights. Like you said. I told her it's a fantasy football thing. She looked at me like she knew it wasn't, and she let me go.
+C02 (sad) [speaking]: She made me a sandwich for the road. Ham, no mustard. She knows I hate mustard. She always knows. That's — I don't know what that is any more.
+exit C02 walk
+checkpoint
+goto evening
+
+node theo_home
+C02 (withdrawn) [speaking]: I'm taking stuff to Jake's. Just — leaving some stuff there. In case. I don't know in case of what.
+narr: He goes. He comes back without the bag twenty minutes later, and goes into No. 5, and the door closes, and the shed light comes on.
+exit C02 walk
+checkpoint
+goto evening
+
+node evening
+scene home.kitchen evening overcast
+card "Tuesday" "Evening"
+music unease
+if flag.simonReady || rel.C06 >= 1 -> simon_comes else simon_not
+
+node simon_not
+scene street evening overcast
+narr: At eight you walk past the garage flat behind the Whitlocks'. Simon's light is on. Through the window you can see him at his desk, sitting very straight, looking at a laptop he isn't touching.
+narr: You knock. He comes to the door, sees it's you, and his face does three things at once.
+enter C06 porch_door door frightened
+C06 (frightened) [nervous]: I — sorry. I've been sitting here for two hours. I've got something on a stick. I've never shown it to anybody. I don't know if I'm allowed.
+choice "Simon is holding a USB stick like a live wasp."
+- "“Show me, Simon. Please. Nadia wanted it to exist twice for a reason.”" {rel.C06 += 1} -> read_walk
+- "“Don't show anyone. Take it to Garrow on Thursday.”" {scansHolder = simon} -> simon_keeps
+
+node simon_keeps
+C06 (relieved) [relaxed]: Thursday. Garrow. Yes. I'll keep it till then. I'm very good at keeping things. It's my whole personality.
+narr: He closes the door. The light stays on. You walk home with the feeling of having left something important on a train.
+exit C06 door
+goto night
+
+node read_walk
+exit C06 walk
+scene home.kitchen evening overcast
+enter C06 doorway door frightened
+narr: He follows you home with the laptop under his arm, walking half a step behind, checking the street over his shoulder like a man in a film he's seen too often.
+goto read
+
+node simon_comes
+sfx doorbell
+narr: Eight o'clock. Three evenly spaced rings. You'd know them anywhere.
+enter C06 doorway door frightened
+C06 (frightened) [hold]: I brought my laptop. And the stick. And I brought biscuits, because I didn't know what you bring to — to this. There's no etiquette. I looked it up.
+goto read
+
+node read
+narr: Forty-one pages. Ruth's handwriting on the screen at your kitchen table, enormous, every loop of it, every crossing-out. Simon scrolls with one finger. He doesn't read; he looks at the wall while you read.
+narr: Weather. Hydrangea feed. A note about the bins. And then, from the start of September, a different kind of writing: smaller, harder, pressed into the page.
+evidence ev_scans
+inspect folded_letter "R.E., 10 Sept: “Spoke to her tonight about the waste logs. 14 months. Witness signatures don't match the roster — S.P. left last year. She cried. She said it was her mother, the divorce, the house. I said I'm sorry, and I am, and I've given her until Friday 18th to report herself. If she doesn't, I will. — God help me, she brought me soup last winter.”"
+think: She brought me soup last winter.
+puzzle p_journal -> read_done
+
+node read_done
+narr: You read the last entry twice. Thursday the seventeenth, 9:15 p.m. "Asked the tenant at 14 to witness my statement tomorrow at 9. Sensible. Nadia vouches. Will ring." Then nothing. Then the pages are blank.
+C06 (sad) [look_away]: I scanned that. I scanned that page and I didn't read it. I turned the page and set the resolution. "Will ring." She rang you.
+C06 (frightened) [speaking]: Who's "her"? It doesn't say. It never says a name. Ruth was too — too careful. Or too kind.
+think: "She brought me soup last winter." You know exactly who brings soup.
+choice "The scans are on Simon's stick. Where should they be tomorrow?"
+- "“Keep it, Simon. Nobody knows you have it.”" {scansHolder = simon} -> h_simon
+- "“Copy it to my stick. Delete yours. I'll hold the only copy.”" {scansHolder = player; mariSuspects += 1} -> h_player
+- "“Email it to Garrow's police address, now, tonight. Then delete everything.”" {scansHolder = garrow} -> h_garrow
+
+node h_simon
+C06 (worried) [nervous]: Nobody knows. Right. Except — Marisol asked if I'd kept anything. Twice. And I said no. Twice.
+C06 (neutral) [speaking]: I'll keep it. I'll put it somewhere nobody would look. I'll put it in the library. In a book. Nobody's opened that book since 1994.
+goto h_after
+
+node h_player
+narr: Simon copies it. You watch the little bar fill. Then he deletes his, and empties the trash, and sits back as if he's put down something heavy he'd been carrying up a hill.
+C06 (relieved) [relaxed]: Now it's yours. I'm sorry. That sounds like I'm giving you a cold.
+goto h_after
+
+node h_garrow
+narr: You find Garrow's address on her card. Simon types it, very carefully, letter by letter. Subject line: ELLERY — R.E. NOTEBOOK — SCANS 5 OCT. You both look at the send button for a long time. You press it.
+narr: An automatic reply comes back in four seconds: out of office until Thursday. But it's there. On a police server. It exists, somewhere nobody on Juniper Way can reach.
+C06 (relieved) [relaxed]: Now it's not ours. Now it's evidence. I feel like I can breathe. I didn't know I'd stopped.
+goto h_after
+
+node h_after
+exit C06 door
+if !has(ev_arthur_nurse) -> arthur_doc else night
+
+node arthur_doc
+narr: You stand in your kitchen for a minute. Then you put your coat on and walk the three doors to No. 9 with Ruth's words on your phone, and knock, and Arthur answers in his cardigan.
+narr: You show him the page. "I've given her until Friday 18th to report herself." He reads it standing in his doorway. He reads it twice.
+voice RADIO: — clear and cold tonight, first hard frost —
+narr: Arthur's radio, behind him. He reaches back without looking and turns it off.
+narr: "A nurse currently on staff," he says. "That's what she said to me. On the Friday. Those were her words. You've shown me the document. I'll put it in writing for the detective."
+evidence ev_arthur_nurse
+goto night
+
+node night
+scene home.bedroom night overcast
+music off
+narr: Late. You lie in bed and put it together the way Simon puts the library to bed: in order, item by item, checking the spines.
+puzzle p_who_knew -> night_done
+
+node night_done
+think: Simon knew, because Nadia asked him to scan it. Celeste knew, because Nadia said it on the lawn. Marisol knew, because Celeste told her, in confidence, because she was "worried".
+think: And you knew, because Nadia told you herself, on her porch. Which means somebody might think you know everything.
+if scansHolder == player -> holder_you else holder_other
+
+node holder_other
+if scansHolder == garrow -> holder_garrow else holder_simon
+
+node holder_garrow
+think: It's on a police server. It's in an inbox nobody will open until Thursday. Two days. A copy in the future, waiting for somebody to come back from their mother's.
+narr: You check your sent folder at two in the morning to make sure it really went. It did. You check again at three.
+goto night_end
+
+node holder_simon
+think: Simon has it. In a book nobody's opened since 1994, in a library with a camera that doesn't work. Marisol asked him twice whether he'd kept anything.
+narr: From your window you can see the light in the garage flat behind the Whitlocks'. It's on at one. It's on at two. Simon doesn't sleep much either, now.
+goto night_end
+
+node holder_you
+narr: The stick is on your bedside table. You move it into your sock drawer. Then into the bread bin, with the notebook. Then back to the bedside table, where you can see it.
+think: The only copy. It's an honour, Simon said. It's a terrible honour.
+goto night_end
+
+node night_end
+card "Season III" "No Longer Familiar — End"
+end

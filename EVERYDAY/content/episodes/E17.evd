@@ -156,6 +156,7 @@ goto vg_after
 
 node vg_step
 narr: You sit on your step with your candle. From there you can see the whole street, both directions: every porch lit, every face lit from below, every neighbour looking down at a small flame as if it might explain something.
+think: One of these lights is lying. You can't tell which from here. That's the whole problem, and it always was.
 goto vg_after
 
 node vg_after
