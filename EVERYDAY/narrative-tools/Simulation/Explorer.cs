@@ -77,17 +77,16 @@ public sealed class Explorer
     }
 
     /// <summary>
-    /// Sampling stratum: everything the ending rules read (with community and allies capped at the
-    /// highest threshold any rule uses), plus the two story variables that gate late episodes.
-    /// Every ending-relevant combination that exists keeps at least one representative.
+    /// Sampling stratum: the ending the state would get if the story ended now, the case strength,
+    /// community and allies (capped at the highest threshold any rule uses), the ending flags that
+    /// late choices depend on, and the two variables that gate the last night.
     /// </summary>
     private string Stratum(SimState s)
     {
         var i = EndingEvaluator.FromState(s, _rules);
-        return string.Join('/', i.Accused, i.AccusedPublic, i.WrongRetracted, i.LeftEarly, i.LeftAfter, i.PlayerDead, i.MarisolFate,
-            i.SimonAlive, i.JuneAlive, i.TheoTestifies, i.ToldGarrow, i.WarnedSimon, i.WarnedJune,
-            i.CaseStrength, Math.Min(i.Community, 4), Math.Min(i.Allies, 4),
-            Math.Min(int.Parse(_rules.Get(s, "mariSuspects"), System.Globalization.CultureInfo.InvariantCulture), 4), _rules.Get(s, "scansHolder"));
+        return string.Join('/', EndingEvaluator.Evaluate(i), i.CaseStrength, Math.Min(i.Community, 4), Math.Min(i.Allies, 4),
+            i.TheoTestifies, i.ToldGarrow, i.WarnedSimon, i.WarnedJune, i.AccusedPublic,
+            int.Parse(_rules.Get(s, "mariSuspects"), System.Globalization.CultureInfo.InvariantCulture) >= 4, _rules.Get(s, "scansHolder"));
     }
 
     private List<SimState> Sample(List<SimState> all)
@@ -118,7 +117,8 @@ public sealed class Explorer
         // weak-case corners survive as well as the strong ones; random order inside each stratum
         var strata = reps.OrderBy(_ => _rng.Next())
             .GroupBy(Stratum)
-            .OrderBy(g => g.Key, StringComparer.Ordinal)
+            .OrderBy(g => g.Key, StringComparer.Ordinal).ToList()   // deterministic, then a seeded shuffle:
+            .OrderBy(_ => _rng.Next())                               // never truncate by key order
             .Select(g => new Queue<SimState>(g)).ToList();
         // one representative of every stratum even past the cap (bounded at 3x), then fill round-robin
         int limit = Math.Max(_cap, Math.Min(strata.Count + keep.Count, _cap * 3));
