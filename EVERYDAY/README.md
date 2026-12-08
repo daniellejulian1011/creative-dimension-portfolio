@@ -26,9 +26,10 @@ warn decides which of 15 endings you reach.
 
 ## Play it
 
-The build in `dist/` is a self-contained static web page. Open `dist/index.html` in a current
-browser (Chrome, Edge, Firefox or Safari), or upload the release ZIP to itch.io (see below). It
-needs no server and no network connection. All music and sound are synthesised in the browser.
+A built copy is committed at `release/everyday-1.0.0-web.zip`, with its SHA-256 beside it. Unzip
+it and open `index.html` in a current browser (Chrome, Edge, Firefox or Safari), or upload the ZIP
+to itch.io (see below). If you build it yourself, the same page is in `dist/`. It needs no server
+and no network connection. All music and sound are synthesised in the browser.
 
 ### Controls
 

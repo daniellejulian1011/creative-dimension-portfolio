@@ -70,4 +70,19 @@ history, contacts, camera, microphone, location or system details. The `__everyd
 
 ## Last recorded test run
 
-RESULTS_PLACEHOLDER
+Recorded on 8 December 2026 in a Linux container (Node 22.23.5, .NET SDK 8.0.134, headless
+Chromium through Playwright). Each line is the real output of the command named.
+
+| Command | Result |
+|---|---|
+| `npm run narrative` (C# compile, validate, simulate) | 24 episodes, **0 errors, 0 warnings**. **All 15 endings reachable**, each with a recorded witness path (between 205 and 10,968 sampled terminal states per ending). 5 min 54 s. |
+| `npm run typecheck` | Passed (engine and tests, no errors) |
+| `npm test` (TypeScript unit tests) | **56 of 56 passed**, 0 failed |
+| `npm run test:cs` (xUnit) | **48 of 48 passed**, 0 failed |
+| `npm run build` | `dist/`: 87 files, 3.80 MiB |
+| `npm run test:e2e` (Playwright, headless Chromium, `file://`) | **11 of 11 checks passed**: title screen (8 buttons, static, no characters), keyboard reach, exit confirmation, settings persist, endings gallery 5/5/5 locked, episode 1 through the real UI, autosave and Continue, slot save and load, notebook tabs, the episode-19 ending unlocks in the gallery, no console errors |
+| `npm run package` | `release/everyday-1.0.0-web.zip`: 87 files, 3.31 MiB zipped. SHA-256 `42737fbcd6b0a56ca6334e7e964e6a4751dcf0b047ec170eb3f8082b9631ea62` |
+| ZIP check (separate script) | Archive CRCs valid; `index.html` at the root; 83 WebP, 1 JS, 1 CSS, 1 HTML, 1 JSON. The extracted copy, opened from disk in Chromium, shows the 8-button menu and starts episode 1 with no console errors. |
+
+Not tested: a real itch.io upload, real GPUs, a physical DualSense or other controller, Firefox and
+Safari, and listening on speakers.
